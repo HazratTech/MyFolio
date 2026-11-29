@@ -26,6 +26,9 @@ export interface ILead {
     subreddit?: string;
     postedAt?: Date;
     dmPitch?: string;
+    sentAt?: Date;
+    sentVia?: string;
+    autoSendError?: string;
     notes?: string;
     createdAt?: Date;
     updatedAt?: Date;
@@ -64,6 +67,9 @@ const LeadSchema = new Schema<ILead>({
     subreddit: { type: String, default: '' },
     postedAt: { type: Date },
     dmPitch: { type: String, default: '' },
+    sentAt: { type: Date },
+    sentVia: { type: String, default: '' },
+    autoSendError: { type: String, default: '' },
     notes: { type: String, default: '' },
 }, { timestamps: true });
 

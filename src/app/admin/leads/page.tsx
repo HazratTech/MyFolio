@@ -35,6 +35,7 @@ import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { QuickRedditSearchModal } from "@/components/admin/QuickRedditSearchModal";
 import { MultiPlatformScoutModal } from "@/components/admin/MultiPlatformScoutModal";
+import { OutreachAutopilotCard } from "@/components/admin/OutreachAutopilotCard";
 
 interface Lead {
     _id: string;
@@ -591,6 +592,9 @@ export default function LeadsAdminPage() {
                     </button>
                 </div>
             )}
+
+            {/* Automated Daily Outreach Autopilot */}
+            <OutreachAutopilotCard channel="leads" onActionComplete={() => fetchLeads(true)} />
 
             {/* Metrics Ribbon (Attio / Axiom Clean High-Contrast Enterprise Cards) */}
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">

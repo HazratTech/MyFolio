@@ -34,6 +34,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { OutreachAutopilotCard } from "@/components/admin/OutreachAutopilotCard";
 
 function decodeEntities(str?: string): string {
     if (!str) return "";
@@ -565,6 +566,9 @@ export default function ShopifyPartnersPage() {
                     </button>
                 </div>
             )}
+
+            {/* Automated Daily Outreach Autopilot */}
+            <OutreachAutopilotCard channel="partners" onActionComplete={() => fetchPartners(true)} />
 
             {/* Metrics Ribbon */}
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">

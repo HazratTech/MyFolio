@@ -240,3 +240,32 @@ export async function sendRedditLeadAlerts(leads: RedditLeadAlertItem[]) {
         console.error("Failed to send Reddit lead alert to Discord:", err);
     }
 }
+
+export async function sendOutreachDigestWebhook(summary: {
+    title: string;
+    description: string;
+    fields?: { name: string; value: string; inline?: boolean }[];
+    color?: number;
+}) {
+    if (!DISCORD_WEBHOOK_URL) return;
+    try {
+        await fetch(DISCORD_WEBHOOK_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                embeds: [
+                    {
+                        title: summary.title,
+                        description: summary.description,
+                        color: summary.color ?? 0x10b981,
+                        fields: summary.fields || [],
+                        timestamp: new Date().toISOString(),
+                        footer: { text: "RelayWorks Outreach Autopilot" },
+                    },
+                ],
+            }),
+        });
+    } catch (err) {
+        console.error("Failed to send outreach digest webhook:", err);
+    }
+}
