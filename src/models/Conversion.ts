@@ -1,5 +1,17 @@
 import mongoose, { Schema, Document, Model } from "mongoose";
 
+export interface ISettlementHop {
+  hopType: "SWAP" | "TRANSFER";
+  platform: string;
+  fromAsset: string;
+  fromAmount: number;
+  toAsset: string;
+  toAmount: number;
+  feeAmount: number;
+  feeAsset: string;
+  txId: string;
+}
+
 export interface IConversion extends Document {
   paymentId?: mongoose.Types.ObjectId;
   paymentIds?: mongoose.Types.ObjectId[];
@@ -12,6 +24,7 @@ export interface IConversion extends Document {
   swapTxHash?: string;
   networkFeeCrypto?: number;
   networkFeeAsset?: string;
+  settlementHops?: ISettlementHop[];
   disposedAsset: string;
   disposedAmount: number;
   acquiredDate: string;
@@ -44,6 +57,19 @@ const ConversionSchema = new Schema<IConversion>(
     swapTxHash: { type: String, default: "" },
     networkFeeCrypto: { type: Number, default: 0 },
     networkFeeAsset: { type: String, default: "" },
+    settlementHops: [
+      {
+        hopType: { type: String, enum: ["SWAP", "TRANSFER"], default: "TRANSFER" },
+        platform: { type: String, default: "" },
+        fromAsset: { type: String, default: "" },
+        fromAmount: { type: Number, default: 0 },
+        toAsset: { type: String, default: "" },
+        toAmount: { type: Number, default: 0 },
+        feeAmount: { type: Number, default: 0 },
+        feeAsset: { type: String, default: "" },
+        txId: { type: String, default: "" },
+      },
+    ],
     disposedAsset: { type: String, required: true, default: "USDT" },
     disposedAmount: { type: Number, required: true },
     acquiredDate: { type: String, required: true },

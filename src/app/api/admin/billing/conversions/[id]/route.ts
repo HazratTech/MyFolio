@@ -25,6 +25,7 @@ export async function PUT(
     if (body.swapTxHash !== undefined) conversion.swapTxHash = body.swapTxHash;
     if (body.networkFeeCrypto !== undefined) conversion.networkFeeCrypto = Number(body.networkFeeCrypto) || 0;
     if (body.networkFeeAsset !== undefined) conversion.networkFeeAsset = body.networkFeeAsset;
+    if (Array.isArray(body.settlementHops)) conversion.settlementHops = body.settlementHops;
     if (body.exchangeFeeINR !== undefined) conversion.exchangeFeeINR = Number(body.exchangeFeeINR) || 0;
     if (body.disposedAsset) conversion.disposedAsset = body.disposedAsset;
     if (body.disposedAmount !== undefined) conversion.disposedAmount = Number(body.disposedAmount);

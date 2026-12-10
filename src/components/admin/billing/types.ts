@@ -84,6 +84,18 @@ export interface PaymentRecord {
   createdAt?: string;
 }
 
+export interface SettlementHop {
+  hopType: "SWAP" | "TRANSFER";
+  platform: string;
+  fromAsset: string;
+  fromAmount: number;
+  toAsset: string;
+  toAmount: number;
+  feeAmount: number;
+  feeAsset: string;
+  txId: string;
+}
+
 export interface ConversionRecord {
   _id: string;
   paymentId?: string;
@@ -97,6 +109,7 @@ export interface ConversionRecord {
   swapTxHash?: string;
   networkFeeCrypto?: number;
   networkFeeAsset?: string;
+  settlementHops?: SettlementHop[];
   disposedAsset: string;
   disposedAmount: number;
   acquiredDate: string;

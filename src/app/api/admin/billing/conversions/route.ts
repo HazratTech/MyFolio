@@ -66,6 +66,7 @@ export async function POST(req: Request) {
       swapTxHash: body.swapTxHash || "",
       networkFeeCrypto: Number(body.networkFeeCrypto) || 0,
       networkFeeAsset: body.networkFeeAsset || "",
+      settlementHops: Array.isArray(body.settlementHops) ? body.settlementHops : [],
       disposedAsset: primaryAsset,
       disposedAmount: Number(body.disposedAmount) || totalDisposedCrypto,
       acquiredDate: payments[0].transactionDate,

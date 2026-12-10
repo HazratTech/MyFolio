@@ -11,13 +11,28 @@ import {
   X,
   Loader2,
   Layers,
+  Plus,
+  Trash2,
 } from "lucide-react";
 import type {
   BusinessProfileRecord,
   ConversionRecord,
   InvoiceRecord,
   PaymentRecord,
+  SettlementHop,
 } from "./types";
+
+interface HopDraft {
+  hopType: "SWAP" | "TRANSFER";
+  platform: string;
+  fromAsset: string;
+  fromAmount: string;
+  toAsset: string;
+  toAmount: string;
+  feeAmount: string;
+  feeAsset: string;
+  txId: string;
+}
 
 interface ReconciliationBoardProps {
   payments: PaymentRecord[];
@@ -50,6 +65,7 @@ export default function ReconciliationBoard({
   const [swapTxHash, setSwapTxHash] = useState("");
   const [networkFeeCrypto, setNetworkFeeCrypto] = useState("0");
   const [networkFeeAsset, setNetworkFeeAsset] = useState("USDT");
+  const [settlementHops, setSettlementHops] = useState<HopDraft[]>([]);
   const [disposedAsset, setDisposedAsset] = useState("USDT");
   const [disposedAmount, setDisposedAmount] = useState("");
   const [p2pRate, setP2pRate] = useState("91.5");
@@ -129,7 +145,7 @@ export default function ReconciliationBoard({
     setSelectedIds(idsToReconcile);
     setEditingConversion(null);
     setConversionMode("BANK_TRANSFER");
-    setPlatform(isStable ? "Binance P2P" : "CoinDCX / Indian Exchange");
+    setPlatform(isStable ? "Binance P2P" : "WazirX / CoinDCX");
     setHasSwap(!isStable);
     setReceivedAsset(primaryAsset);
     setReceivedAmount(String(totalCrypto));
@@ -137,10 +153,45 @@ export default function ReconciliationBoard({
     setSwapTxHash("");
     setNetworkFeeCrypto("0");
     setNetworkFeeAsset("USDT");
-    setDisposedAsset(isStable ? primaryAsset : "USDT");
-    setDisposedAmount(String(defaultDisposed));
-    setP2pRate(String(defaultRate));
-    setReceivedINR(String(Math.round(defaultDisposed * defaultRate)));
+
+    if (!isStable) {
+      const estUsdt = totalAppliedUsd > 0 ? totalAppliedUsd : totalCrypto;
+      const netAfterTransfer = Number(Math.max(0, estUsdt - 1).toFixed(6));
+      setSettlementHops([
+        {
+          hopType: "SWAP",
+          platform: "Binance Spot",
+          fromAsset: primaryAsset,
+          fromAmount: String(totalCrypto),
+          toAsset: "USDT",
+          toAmount: String(estUsdt),
+          feeAmount: "0",
+          feeAsset: "USDT",
+          txId: "",
+        },
+        {
+          hopType: "TRANSFER",
+          platform: "Binance → Indian Exchange (TRC20)",
+          fromAsset: "USDT",
+          fromAmount: String(estUsdt),
+          toAsset: "USDT",
+          toAmount: String(netAfterTransfer),
+          feeAmount: "1",
+          feeAsset: "USDT",
+          txId: "",
+        },
+      ]);
+      setDisposedAsset("USDT");
+      setDisposedAmount(String(netAfterTransfer));
+      setP2pRate(String(defaultRate));
+      setReceivedINR(String(Math.round(netAfterTransfer * defaultRate)));
+    } else {
+      setSettlementHops([]);
+      setDisposedAsset(primaryAsset);
+      setDisposedAmount(String(defaultDisposed));
+      setP2pRate(String(defaultRate));
+      setReceivedINR(String(Math.round(defaultDisposed * defaultRate)));
+    }
     setBankAccount(savedBanks[0] || "HDFC Bank");
     setCustomBankAccount("");
     setBankUTR("");
@@ -169,6 +220,21 @@ export default function ReconciliationBoard({
     setSwapTxHash(conv.swapTxHash || "");
     setNetworkFeeCrypto(String(conv.networkFeeCrypto || 0));
     setNetworkFeeAsset(conv.networkFeeAsset || conv.disposedAsset || "USDT");
+    setSettlementHops(
+      Array.isArray(conv.settlementHops)
+        ? conv.settlementHops.map((h) => ({
+            hopType: h.hopType || "TRANSFER",
+            platform: h.platform || "",
+            fromAsset: h.fromAsset || "",
+            fromAmount: String(h.fromAmount ?? ""),
+            toAsset: h.toAsset || "",
+            toAmount: String(h.toAmount ?? ""),
+            feeAmount: String(h.feeAmount ?? "0"),
+            feeAsset: h.feeAsset || "",
+            txId: h.txId || "",
+          }))
+        : []
+    );
     setDisposedAsset(conv.disposedAsset || "USDT");
     setDisposedAmount(String(conv.disposedAmount));
     const derivedRate =
@@ -208,6 +274,89 @@ export default function ReconciliationBoard({
     }
   };
 
+  const syncDisposedFromHops = (hops: HopDraft[]) => {
+    if (hops.length === 0) {
+      setDisposedAsset(receivedAsset);
+      setDisposedAmount(receivedAmount);
+      const r = Number(p2pRate || 0);
+      if (r > 0 && receivedAmount) {
+        setReceivedINR(String(Math.round(Number(receivedAmount) * r)));
+      }
+      return;
+    }
+    const last = hops[hops.length - 1];
+    if (last.toAsset) setDisposedAsset(last.toAsset);
+    if (last.toAmount !== "") {
+      setDisposedAmount(last.toAmount);
+      const r = Number(p2pRate || 0);
+      if (r > 0) {
+        setReceivedINR(String(Math.round(Number(last.toAmount) * r)));
+      }
+    }
+  };
+
+  const addHop = (hopType: "SWAP" | "TRANSFER") => {
+    const prev = settlementHops[settlementHops.length - 1];
+    const fromAsset = prev ? prev.toAsset || receivedAsset : receivedAsset;
+    const fromAmount = prev ? prev.toAmount || receivedAmount : receivedAmount;
+    const numFrom = Number(fromAmount || 0);
+    const nextHop: HopDraft =
+      hopType === "TRANSFER"
+        ? {
+            hopType: "TRANSFER",
+            platform: "Wallet / Binance → Indian Exchange",
+            fromAsset,
+            fromAmount,
+            toAsset: fromAsset,
+            toAmount: numFrom > 1 ? String(Number((numFrom - 1).toFixed(6))) : fromAmount,
+            feeAmount: numFrom > 1 ? "1" : "0",
+            feeAsset: fromAsset,
+            txId: "",
+          }
+        : {
+            hopType: "SWAP",
+            platform: "Binance Spot",
+            fromAsset,
+            fromAmount,
+            toAsset: "USDT",
+            toAmount: disposedAmount || fromAmount,
+            feeAmount: "0",
+            feeAsset: "USDT",
+            txId: "",
+          };
+    const nextHops = [...settlementHops, nextHop];
+    setSettlementHops(nextHops);
+    setHasSwap(true);
+    syncDisposedFromHops(nextHops);
+  };
+
+  const updateHop = (idx: number, patch: Partial<HopDraft>) => {
+    const nextHops = settlementHops.map((h, i) => {
+      if (i !== idx) return h;
+      const updated = { ...h, ...patch };
+      if (
+        updated.hopType === "TRANSFER" &&
+        (patch.feeAmount !== undefined || patch.fromAmount !== undefined) &&
+        patch.toAmount === undefined
+      ) {
+        const net = Math.max(0, Number(updated.fromAmount || 0) - Number(updated.feeAmount || 0));
+        updated.toAmount = String(Number(net.toFixed(6)));
+      }
+      return updated;
+    });
+    setSettlementHops(nextHops);
+    if (idx === nextHops.length - 1) {
+      syncDisposedFromHops(nextHops);
+    }
+  };
+
+  const removeHop = (idx: number) => {
+    const nextHops = settlementHops.filter((_, i) => i !== idx);
+    setSettlementHops(nextHops);
+    if (nextHops.length === 0) setHasSwap(false);
+    syncDisposedFromHops(nextHops);
+  };
+
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
@@ -219,14 +368,45 @@ export default function ReconciliationBoard({
           ? customBankAccount || "Custom Bank Account"
           : bankAccount;
 
+      const normalizedHops: SettlementHop[] = settlementHops.map((h) => ({
+        hopType: h.hopType,
+        platform: h.platform,
+        fromAsset: h.fromAsset.toUpperCase(),
+        fromAmount: Number(h.fromAmount || 0),
+        toAsset: h.toAsset.toUpperCase(),
+        toAmount: Number(h.toAmount || 0),
+        feeAmount: Number(h.feeAmount || 0),
+        feeAsset: h.feeAsset.toUpperCase(),
+        txId: h.txId,
+      }));
+      const totalHopFee = normalizedHops.reduce((s, h) => s + (h.feeAmount || 0), 0);
+      const firstHopFeeAsset = normalizedHops.find((h) => h.feeAmount > 0)?.feeAsset || "";
+
       const payload = {
         paymentIds: editingConversion ? undefined : selectedIds,
         receivedAsset: receivedAsset || disposedAsset,
         receivedAmount: Number(receivedAmount || disposedAmount || 0),
-        swapPlatform: hasSwap ? swapPlatform : "",
-        swapTxHash: hasSwap ? swapTxHash : "",
-        networkFeeCrypto: Number(networkFeeCrypto || 0),
-        networkFeeAsset: Number(networkFeeCrypto || 0) > 0 ? networkFeeAsset || disposedAsset : "",
+        swapPlatform:
+          normalizedHops.length > 0
+            ? normalizedHops.map((h) => h.platform).filter(Boolean).join(" → ")
+            : hasSwap
+            ? swapPlatform
+            : "",
+        swapTxHash:
+          normalizedHops.length > 0
+            ? normalizedHops.map((h) => h.txId).filter(Boolean).join(", ")
+            : hasSwap
+            ? swapTxHash
+            : "",
+        networkFeeCrypto:
+          normalizedHops.length > 0 ? Number(totalHopFee.toFixed(6)) : Number(networkFeeCrypto || 0),
+        networkFeeAsset:
+          normalizedHops.length > 0
+            ? firstHopFeeAsset
+            : Number(networkFeeCrypto || 0) > 0
+            ? networkFeeAsset || disposedAsset
+            : "",
+        settlementHops: normalizedHops,
         disposedAsset,
         disposedAmount: Number(disposedAmount),
         disposedDate: bankCreditDate,
@@ -385,78 +565,41 @@ export default function ReconciliationBoard({
             No bank/cash reconciliations logged yet.
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="border-b border-slate-100 bg-slate-50/70 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
-                  <th className="py-3 px-5">Invoices</th>
-                  <th className="py-3 px-4">Disposed Crypto</th>
-                  <th className="py-3 px-4">Method & Account</th>
-                  <th className="py-3 px-4">Bank UTR / Ref</th>
-                  <th className="py-3 px-4 text-right">Realized INR</th>
-                  <th className="py-3 px-5 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 text-sm">
-                {conversions.map((c) => (
-                  <tr key={c._id} className="hover:bg-slate-50/70">
-                    <td className="py-3.5 px-5 font-mono text-xs font-semibold text-slate-900">
-                      {c.invoiceNumber}
-                      <div className="font-sans text-[11px] font-normal text-slate-400 tabular-nums mt-0.5">
-                        Credited {c.bankCreditDate}
+          <div className="divide-y divide-slate-100">
+            {conversions.map((c) => {
+              const hops = c.settlementHops || [];
+              const hasLegacySwap =
+                hops.length === 0 &&
+                ((c.receivedAsset && c.receivedAsset !== c.disposedAsset) ||
+                  Boolean(c.swapPlatform) ||
+                  Number(c.networkFeeCrypto || 0) > 0);
+              return (
+                <div key={c._id} className="p-5 hover:bg-slate-50/40 transition-colors">
+                  {/* Card Header */}
+                  <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
+                    <div>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="font-mono text-xs font-bold text-slate-900">
+                          {c.invoiceNumber}
+                        </span>
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-semibold">
+                          RECONCILED
+                        </span>
+                        <span className="text-[11px] text-slate-500 tabular-nums">
+                          Credited {c.bankCreditDate}
+                        </span>
                       </div>
-                    </td>
-                    <td className="py-3.5 px-4 font-mono text-xs font-medium text-slate-800 tabular-nums">
-                      {c.receivedAsset && c.receivedAsset !== c.disposedAsset ? (
-                        <div>
-                          <span className="text-slate-500">
-                            {c.receivedAmount} {c.receivedAsset} →{" "}
-                          </span>
-                          <span className="font-semibold text-slate-900">
-                            {c.disposedAmount} {c.disposedAsset}
-                          </span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <div className="text-right">
+                        <div className="text-sm font-bold text-emerald-700 tabular-nums">
+                          ₹{c.receivedINR.toLocaleString()}
                         </div>
-                      ) : (
-                        <div>
-                          {c.disposedAmount} {c.disposedAsset}
+                        <div className="text-[11px] text-slate-500 font-mono">
+                          UTR: {c.bankUTR}
                         </div>
-                      )}
-                      {(Number(c.networkFeeCrypto || 0) > 0 || Number(c.exchangeFeeINR || 0) > 0) && (
-                        <div className="font-sans text-[11px] text-amber-700 mt-0.5">
-                          Fee:{" "}
-                          {Number(c.networkFeeCrypto || 0) > 0
-                            ? `${c.networkFeeCrypto} ${c.networkFeeAsset || c.disposedAsset}`
-                            : ""}
-                          {Number(c.networkFeeCrypto || 0) > 0 && Number(c.exchangeFeeINR || 0) > 0
-                            ? " + "
-                            : ""}
-                          {Number(c.exchangeFeeINR || 0) > 0
-                            ? `₹${Number(c.exchangeFeeINR).toLocaleString()}`
-                            : ""}
-                        </div>
-                      )}
-                    </td>
-                    <td className="py-3.5 px-4">
-                      <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-800">
-                        {c.conversionMode === "CASH" ? (
-                          <Banknote className="w-3.5 h-3.5 text-emerald-600" />
-                        ) : (
-                          <Landmark className="w-3.5 h-3.5 text-blue-600" />
-                        )}
-                        {c.bankAccount}
-                      </span>
-                      <div className="text-[11px] text-slate-500">
-                        {c.platform}
                       </div>
-                    </td>
-                    <td className="py-3.5 px-4 font-mono text-xs text-slate-700">
-                      {c.bankUTR}
-                    </td>
-                    <td className="py-3.5 px-4 text-right font-semibold text-emerald-700 tabular-nums">
-                      ₹{c.receivedINR.toLocaleString()}
-                    </td>
-                    <td className="py-3.5 px-5 text-right">
-                      <div className="inline-flex items-center gap-1">
+                      <div className="inline-flex items-center gap-1 border-l border-slate-200 pl-3">
                         <button
                           onClick={() => openEditConversion(c)}
                           title="Edit Settlement"
@@ -472,11 +615,126 @@ export default function ReconciliationBoard({
                           <RotateCcw className="w-4 h-4" />
                         </button>
                       </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                    </div>
+                  </div>
+
+                  {/* Vertical Timeline Tree */}
+                  <div className="relative pl-6 space-y-3 before:content-[''] before:absolute before:left-[9px] before:top-2 before:bottom-2 before:w-px before:bg-slate-200">
+                    {/* Root Node: Client Receipt */}
+                    <div className="relative flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span className="absolute -left-6 top-0.5 w-[18px] h-[18px] rounded-full bg-slate-900 text-white flex items-center justify-center text-[9px] font-bold ring-4 ring-white">
+                        1
+                      </span>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="font-semibold text-slate-800">Client Receipt</span>
+                        <span className="font-mono text-slate-700 bg-slate-100 px-2 py-0.5 rounded">
+                          {c.receivedAmount ?? c.disposedAmount} {c.receivedAsset || c.disposedAsset}
+                        </span>
+                      </div>
+                      <span className="text-[11px] text-slate-400">Acquired {c.acquiredDate}</span>
+                    </div>
+
+                    {/* Dynamic Intermediate Hops */}
+                    {hops.map((h, idx) => (
+                      <div
+                        key={idx}
+                        className="relative flex flex-wrap items-center justify-between gap-2 text-xs bg-slate-50/80 border border-slate-200/70 rounded-lg px-3 py-2"
+                      >
+                        <span className="absolute -left-6 top-2.5 w-[18px] h-[18px] rounded-full bg-blue-600 text-white flex items-center justify-center text-[9px] font-bold ring-4 ring-white">
+                          {idx + 2}
+                        </span>
+                        <div className="space-y-0.5">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="font-semibold text-slate-900">
+                              {h.hopType === "SWAP" ? "Swap / Trade" : "Exchange Transfer"}
+                            </span>
+                            {h.platform && (
+                              <span className="text-[11px] text-slate-500">({h.platform})</span>
+                            )}
+                            <span className="font-mono text-slate-800">
+                              {h.fromAmount} {h.fromAsset} →{" "}
+                              <span className="font-semibold">{h.toAmount} {h.toAsset}</span>
+                            </span>
+                          </div>
+                          {h.txId && (
+                            <div className="font-mono text-[10px] text-slate-500">
+                              Tx / Order: {h.txId}
+                            </div>
+                          )}
+                        </div>
+                        {Number(h.feeAmount || 0) > 0 && (
+                          <span className="text-[11px] font-medium text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">
+                            Fee: {h.feeAmount} {h.feeAsset}
+                          </span>
+                        )}
+                      </div>
+                    ))}
+
+                    {/* Legacy Single Swap fallback if older record */}
+                    {hasLegacySwap && (
+                      <div className="relative flex flex-wrap items-center justify-between gap-2 text-xs bg-slate-50/80 border border-slate-200/70 rounded-lg px-3 py-2">
+                        <span className="absolute -left-6 top-2.5 w-[18px] h-[18px] rounded-full bg-blue-600 text-white flex items-center justify-center text-[9px] font-bold ring-4 ring-white">
+                          2
+                        </span>
+                        <div className="space-y-0.5">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="font-semibold text-slate-900">Swap / Transfer</span>
+                            {c.swapPlatform && (
+                              <span className="text-[11px] text-slate-500">({c.swapPlatform})</span>
+                            )}
+                            <span className="font-mono text-slate-800">
+                              {c.receivedAmount} {c.receivedAsset} → {c.disposedAmount} {c.disposedAsset}
+                            </span>
+                          </div>
+                          {c.swapTxHash && (
+                            <div className="font-mono text-[10px] text-slate-500">
+                              Tx / Order: {c.swapTxHash}
+                            </div>
+                          )}
+                        </div>
+                        {Number(c.networkFeeCrypto || 0) > 0 && (
+                          <span className="text-[11px] font-medium text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">
+                            Fee: {c.networkFeeCrypto} {c.networkFeeAsset || c.disposedAsset}
+                          </span>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Final Leaf Node: INR Off-Ramp & Bank Credit */}
+                    <div className="relative flex flex-wrap items-center justify-between gap-2 text-xs bg-emerald-50/50 border border-emerald-200/70 rounded-lg px-3 py-2">
+                      <span className="absolute -left-6 top-2.5 w-[18px] h-[18px] rounded-full bg-emerald-600 text-white flex items-center justify-center text-[9px] font-bold ring-4 ring-white">
+                        ✓
+                      </span>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="inline-flex items-center gap-1 font-semibold text-slate-900">
+                          {c.conversionMode === "CASH" ? (
+                            <Banknote className="w-3.5 h-3.5 text-emerald-600" />
+                          ) : (
+                            <Landmark className="w-3.5 h-3.5 text-blue-600" />
+                          )}
+                          {c.platform} → {c.bankAccount}
+                        </span>
+                        <span className="font-mono text-emerald-800 font-semibold">
+                          {c.disposedAmount} {c.disposedAsset} → ₹{c.receivedINR.toLocaleString()}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        {Number(c.exchangeFeeINR || 0) > 0 && (
+                          <span className="text-[11px] font-medium text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">
+                            Fee/TDS: ₹{Number(c.exchangeFeeINR).toLocaleString()}
+                          </span>
+                        )}
+                        {c.orderId && (
+                          <span className="font-mono text-[10px] text-slate-500">
+                            Order: {c.orderId}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         )}
       </div>
@@ -529,103 +787,180 @@ export default function ReconciliationBoard({
                 </button>
               </div>
 
-              {/* Swap / Transfer Chain Toggle */}
+              {/* Multi-Step Settlement Trail (Swap & Exchange Transfer Hops) */}
               <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-3">
-                <label className="flex items-center justify-between gap-3 cursor-pointer">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
                     <div className="text-xs font-semibold text-slate-900">
-                      Swapped / Transferred Before Selling (e.g. TRX → USDT)
+                      Intermediate Steps Before INR Sale (Swap / Transfer Hops)
                     </div>
                     <div className="text-[11px] text-slate-500">
                       Original receipt:{" "}
                       <span className="font-mono font-medium text-slate-700">
                         {receivedAmount || disposedAmount} {receivedAsset}
                       </span>{" "}
-                      → Enter net {disposedAsset} sold below after swap/transfer fees
+                      → Final asset sold:{" "}
+                      <span className="font-mono font-semibold text-slate-900">
+                        {disposedAmount || "0"} {disposedAsset}
+                      </span>
                     </div>
                   </div>
-                  <input
-                    type="checkbox"
-                    checked={hasSwap}
-                    onChange={(e) => {
-                      const next = e.target.checked;
-                      setHasSwap(next);
-                      if (next && disposedAsset === receivedAsset && receivedAsset !== "USDT") {
-                        setDisposedAsset("USDT");
-                      } else if (!next) {
-                        setDisposedAsset(receivedAsset);
-                        setDisposedAmount(receivedAmount);
-                      }
-                    }}
-                    className="h-4 w-4 rounded border-slate-300 text-slate-900"
-                  />
-                </label>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => addHop("SWAP")}
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[11px] font-medium text-slate-700"
+                    >
+                      <Plus className="w-3 h-3" />
+                      Swap Step
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => addHop("TRANSFER")}
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[11px] font-medium text-slate-700"
+                    >
+                      <Plus className="w-3 h-3" />
+                      Transfer Step
+                    </button>
+                  </div>
+                </div>
 
-                {hasSwap && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-200/80">
-                    <div>
-                      <label className="block text-[11px] font-medium text-slate-700 mb-1">
-                        Sold Asset (Off-Ramped)
-                      </label>
-                      <input
-                        type="text"
-                        value={disposedAsset}
-                        onChange={(e) => setDisposedAsset(e.target.value.toUpperCase())}
-                        placeholder="USDT"
-                        className="w-full px-2.5 py-1.5 text-xs font-mono rounded-lg border border-slate-200 bg-white text-slate-900"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-[11px] font-medium text-slate-700 mb-1">
-                        Swap / Transfer Platform
-                      </label>
-                      <input
-                        type="text"
-                        value={swapPlatform}
-                        onChange={(e) => setSwapPlatform(e.target.value)}
-                        placeholder="Binance Spot → CoinDCX"
-                        className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 bg-white text-slate-900"
-                      />
-                    </div>
-                    <div className="grid grid-cols-2 gap-2">
-                      <div>
-                        <label className="block text-[11px] font-medium text-slate-700 mb-1">
-                          Transfer / Swap Fee
-                        </label>
-                        <input
-                          type="number"
-                          step="any"
-                          min="0"
-                          value={networkFeeCrypto}
-                          onChange={(e) => setNetworkFeeCrypto(e.target.value)}
-                          className="w-full px-2.5 py-1.5 text-xs font-mono rounded-lg border border-slate-200 bg-white text-slate-900"
-                        />
+                {settlementHops.length === 0 ? (
+                  <div className="text-[11px] text-slate-500 bg-white border border-dashed border-slate-200 rounded-lg p-2.5">
+                    No intermediate steps added (direct sale, e.g. Binance P2P). Click{" "}
+                    <span className="font-semibold text-slate-700">+ Transfer Step</span> if you sent USDT to an Indian exchange with a network fee, or{" "}
+                    <span className="font-semibold text-slate-700">+ Swap Step</span> if you sold another coin to USDT first.
+                  </div>
+                ) : (
+                  <div className="relative pl-5 space-y-2.5 before:content-[''] before:absolute before:left-[7px] before:top-3 before:bottom-3 before:w-px before:bg-slate-200">
+                    {settlementHops.map((hop, idx) => (
+                      <div
+                        key={idx}
+                        className="relative rounded-lg border border-slate-200 bg-white p-3 space-y-2.5"
+                      >
+                        <span className="absolute -left-5 top-3.5 w-[15px] h-[15px] rounded-full bg-blue-600 text-white flex items-center justify-center text-[9px] font-bold ring-4 ring-slate-50">
+                          {idx + 1}
+                        </span>
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <select
+                              value={hop.hopType}
+                              onChange={(e) =>
+                                updateHop(idx, {
+                                  hopType: e.target.value as "SWAP" | "TRANSFER",
+                                })
+                              }
+                              className="text-xs font-semibold text-slate-800 bg-transparent border border-slate-200 rounded-md px-2 py-0.5"
+                            >
+                              <option value="SWAP">Swap / Trade (e.g. TRX → USDT)</option>
+                              <option value="TRANSFER">Transfer to Exchange / Wallet</option>
+                            </select>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => removeHop(idx)}
+                            className="p-1 rounded text-slate-400 hover:text-rose-600 hover:bg-rose-50"
+                            title="Remove step"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                          <div>
+                            <label className="block text-[10px] font-medium text-slate-600 mb-0.5">
+                              Platform / Route
+                            </label>
+                            <input
+                              type="text"
+                              value={hop.platform}
+                              onChange={(e) => updateHop(idx, { platform: e.target.value })}
+                              placeholder={
+                                hop.hopType === "SWAP"
+                                  ? "Binance Spot"
+                                  : "Binance → WazirX (TRC20)"
+                              }
+                              className="w-full px-2.5 py-1.5 text-xs rounded-md border border-slate-200 bg-white text-slate-900"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-[10px] font-medium text-slate-600 mb-0.5">
+                              Transaction / Order ID
+                            </label>
+                            <input
+                              type="text"
+                              value={hop.txId}
+                              onChange={(e) => updateHop(idx, { txId: e.target.value })}
+                              placeholder="Tx hash or Binance order ID"
+                              className="w-full px-2.5 py-1.5 text-xs font-mono rounded-md border border-slate-200 bg-white text-slate-900"
+                            />
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                          <div>
+                            <label className="block text-[10px] font-medium text-slate-600 mb-0.5">
+                              From ({hop.fromAsset || "Asset"})
+                            </label>
+                            <input
+                              type="number"
+                              step="any"
+                              value={hop.fromAmount}
+                              onChange={(e) => updateHop(idx, { fromAmount: e.target.value })}
+                              className="w-full px-2 py-1 text-xs font-mono rounded-md border border-slate-200 bg-white text-slate-900"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-[10px] font-medium text-slate-600 mb-0.5">
+                              Network / Trade Fee
+                            </label>
+                            <div className="flex gap-1">
+                              <input
+                                type="number"
+                                step="any"
+                                min="0"
+                                value={hop.feeAmount}
+                                onChange={(e) => updateHop(idx, { feeAmount: e.target.value })}
+                                className="w-full px-2 py-1 text-xs font-mono rounded-md border border-slate-200 bg-white text-slate-900"
+                              />
+                              <input
+                                type="text"
+                                value={hop.feeAsset}
+                                onChange={(e) =>
+                                  updateHop(idx, { feeAsset: e.target.value.toUpperCase() })
+                                }
+                                className="w-14 px-1.5 py-1 text-[11px] font-mono rounded-md border border-slate-200 bg-white text-slate-900"
+                              />
+                            </div>
+                          </div>
+                          <div>
+                            <label className="block text-[10px] font-medium text-slate-600 mb-0.5">
+                              To Asset
+                            </label>
+                            <input
+                              type="text"
+                              value={hop.toAsset}
+                              onChange={(e) =>
+                                updateHop(idx, { toAsset: e.target.value.toUpperCase() })
+                              }
+                              className="w-full px-2 py-1 text-xs font-mono rounded-md border border-slate-200 bg-white text-slate-900"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-[10px] font-medium text-slate-600 mb-0.5">
+                              Net Received ({hop.toAsset || "USDT"})
+                            </label>
+                            <input
+                              type="number"
+                              step="any"
+                              value={hop.toAmount}
+                              onChange={(e) => updateHop(idx, { toAmount: e.target.value })}
+                              className="w-full px-2 py-1 text-xs font-mono font-semibold rounded-md border border-slate-200 bg-white text-slate-900"
+                            />
+                          </div>
+                        </div>
                       </div>
-                      <div>
-                        <label className="block text-[11px] font-medium text-slate-700 mb-1">
-                          Fee Asset
-                        </label>
-                        <input
-                          type="text"
-                          value={networkFeeAsset}
-                          onChange={(e) => setNetworkFeeAsset(e.target.value.toUpperCase())}
-                          placeholder="USDT"
-                          className="w-full px-2.5 py-1.5 text-xs font-mono rounded-lg border border-slate-200 bg-white text-slate-900"
-                        />
-                      </div>
-                    </div>
-                    <div>
-                      <label className="block text-[11px] font-medium text-slate-700 mb-1">
-                        Swap / Transfer Tx Hash (Optional)
-                      </label>
-                      <input
-                        type="text"
-                        value={swapTxHash}
-                        onChange={(e) => setSwapTxHash(e.target.value)}
-                        placeholder="Internal transfer or swap ref"
-                        className="w-full px-2.5 py-1.5 text-xs font-mono rounded-lg border border-slate-200 bg-white text-slate-900"
-                      />
-                    </div>
+                    ))}
                   </div>
                 )}
               </div>
