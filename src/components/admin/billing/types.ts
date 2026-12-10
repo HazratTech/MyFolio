@@ -79,6 +79,7 @@ export interface PaymentRecord {
   rateSource?: string;
   payerWallet?: string;
   recipientWallet?: string;
+  batchGroupId?: string;
   notes?: string;
   createdAt?: string;
 }
@@ -90,6 +91,12 @@ export interface ConversionRecord {
   invoiceId?: string;
   invoiceIds?: string[];
   invoiceNumber: string;
+  receivedAsset?: string;
+  receivedAmount?: number;
+  swapPlatform?: string;
+  swapTxHash?: string;
+  networkFeeCrypto?: number;
+  networkFeeAsset?: string;
   disposedAsset: string;
   disposedAmount: number;
   acquiredDate: string;

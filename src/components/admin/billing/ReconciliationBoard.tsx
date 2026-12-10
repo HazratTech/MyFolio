@@ -43,6 +43,13 @@ export default function ReconciliationBoard({
     "BANK_TRANSFER"
   );
   const [platform, setPlatform] = useState("Binance P2P");
+  const [hasSwap, setHasSwap] = useState(false);
+  const [receivedAsset, setReceivedAsset] = useState("USDT");
+  const [receivedAmount, setReceivedAmount] = useState("");
+  const [swapPlatform, setSwapPlatform] = useState("");
+  const [swapTxHash, setSwapTxHash] = useState("");
+  const [networkFeeCrypto, setNetworkFeeCrypto] = useState("0");
+  const [networkFeeAsset, setNetworkFeeAsset] = useState("USDT");
   const [disposedAsset, setDisposedAsset] = useState("USDT");
   const [disposedAmount, setDisposedAmount] = useState("");
   const [p2pRate, setP2pRate] = useState("91.5");
@@ -100,17 +107,25 @@ export default function ReconciliationBoard({
       (sum, p) => sum + Number(p.amountCrypto || 0),
       0
     );
-    const primaryAsset = targetPayments[0].asset || "USDT";
+    const primaryAsset = (targetPayments[0].asset || "USDT").toUpperCase();
+    const isStable = ["USDT", "USDC", "USD", "BUSD", "DAI", "FDUSD"].includes(primaryAsset);
     const defaultRate = 91.5;
 
     setSelectedIds(idsToReconcile);
     setEditingConversion(null);
     setConversionMode("BANK_TRANSFER");
     setPlatform("Binance P2P");
-    setDisposedAsset(primaryAsset);
+    setHasSwap(!isStable);
+    setReceivedAsset(primaryAsset);
+    setReceivedAmount(String(totalCrypto));
+    setSwapPlatform(!isStable ? "Binance Spot Swap" : "");
+    setSwapTxHash("");
+    setNetworkFeeCrypto("0");
+    setNetworkFeeAsset("USDT");
+    setDisposedAsset(isStable ? primaryAsset : "USDT");
     setDisposedAmount(String(totalCrypto));
     setP2pRate(String(defaultRate));
-    setReceivedINR(String(Math.round(totalCrypto * defaultRate)));
+    setReceivedINR(isStable ? String(Math.round(totalCrypto * defaultRate)) : "");
     setBankAccount(savedBanks[0] || "HDFC Bank");
     setCustomBankAccount("");
     setBankUTR("");
@@ -126,6 +141,19 @@ export default function ReconciliationBoard({
     setEditingConversion(conv);
     setConversionMode(conv.conversionMode === "CASH" ? "CASH" : "BANK_TRANSFER");
     setPlatform(conv.platform || "Binance P2P");
+    const origAsset = conv.receivedAsset || conv.disposedAsset || "USDT";
+    const origAmt = conv.receivedAmount ?? conv.disposedAmount;
+    setReceivedAsset(origAsset);
+    setReceivedAmount(String(origAmt));
+    setHasSwap(
+      Boolean(conv.receivedAsset && conv.receivedAsset !== conv.disposedAsset) ||
+        Boolean(conv.swapPlatform) ||
+        Number(conv.networkFeeCrypto || 0) > 0
+    );
+    setSwapPlatform(conv.swapPlatform || "");
+    setSwapTxHash(conv.swapTxHash || "");
+    setNetworkFeeCrypto(String(conv.networkFeeCrypto || 0));
+    setNetworkFeeAsset(conv.networkFeeAsset || conv.disposedAsset || "USDT");
     setDisposedAsset(conv.disposedAsset || "USDT");
     setDisposedAmount(String(conv.disposedAmount));
     const derivedRate =
@@ -169,6 +197,12 @@ export default function ReconciliationBoard({
 
       const payload = {
         paymentIds: editingConversion ? undefined : selectedIds,
+        receivedAsset: receivedAsset || disposedAsset,
+        receivedAmount: Number(receivedAmount || disposedAmount || 0),
+        swapPlatform: hasSwap ? swapPlatform : "",
+        swapTxHash: hasSwap ? swapTxHash : "",
+        networkFeeCrypto: Number(networkFeeCrypto || 0),
+        networkFeeAsset: Number(networkFeeCrypto || 0) > 0 ? networkFeeAsset || disposedAsset : "",
         disposedAsset,
         disposedAmount: Number(disposedAmount),
         disposedDate: bankCreditDate,
@@ -349,7 +383,34 @@ export default function ReconciliationBoard({
                       </div>
                     </td>
                     <td className="py-3.5 px-4 font-mono text-xs font-medium text-slate-800 tabular-nums">
-                      {c.disposedAmount} {c.disposedAsset}
+                      {c.receivedAsset && c.receivedAsset !== c.disposedAsset ? (
+                        <div>
+                          <span className="text-slate-500">
+                            {c.receivedAmount} {c.receivedAsset} →{" "}
+                          </span>
+                          <span className="font-semibold text-slate-900">
+                            {c.disposedAmount} {c.disposedAsset}
+                          </span>
+                        </div>
+                      ) : (
+                        <div>
+                          {c.disposedAmount} {c.disposedAsset}
+                        </div>
+                      )}
+                      {(Number(c.networkFeeCrypto || 0) > 0 || Number(c.exchangeFeeINR || 0) > 0) && (
+                        <div className="font-sans text-[11px] text-amber-700 mt-0.5">
+                          Fee:{" "}
+                          {Number(c.networkFeeCrypto || 0) > 0
+                            ? `${c.networkFeeCrypto} ${c.networkFeeAsset || c.disposedAsset}`
+                            : ""}
+                          {Number(c.networkFeeCrypto || 0) > 0 && Number(c.exchangeFeeINR || 0) > 0
+                            ? " + "
+                            : ""}
+                          {Number(c.exchangeFeeINR || 0) > 0
+                            ? `₹${Number(c.exchangeFeeINR).toLocaleString()}`
+                            : ""}
+                        </div>
+                      )}
                     </td>
                     <td className="py-3.5 px-4">
                       <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-800">
@@ -442,6 +503,106 @@ export default function ReconciliationBoard({
                   <Banknote className="w-3.5 h-3.5" />
                   Cash Settlement
                 </button>
+              </div>
+
+              {/* Swap / Transfer Chain Toggle */}
+              <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-3">
+                <label className="flex items-center justify-between gap-3 cursor-pointer">
+                  <div>
+                    <div className="text-xs font-semibold text-slate-900">
+                      Swapped / Transferred Before Selling (e.g. TRX → USDT)
+                    </div>
+                    <div className="text-[11px] text-slate-500">
+                      Original receipt:{" "}
+                      <span className="font-mono font-medium text-slate-700">
+                        {receivedAmount || disposedAmount} {receivedAsset}
+                      </span>
+                    </div>
+                  </div>
+                  <input
+                    type="checkbox"
+                    checked={hasSwap}
+                    onChange={(e) => {
+                      const next = e.target.checked;
+                      setHasSwap(next);
+                      if (next && disposedAsset === receivedAsset && receivedAsset !== "USDT") {
+                        setDisposedAsset("USDT");
+                      } else if (!next) {
+                        setDisposedAsset(receivedAsset);
+                        setDisposedAmount(receivedAmount);
+                      }
+                    }}
+                    className="h-4 w-4 rounded border-slate-300 text-slate-900"
+                  />
+                </label>
+
+                {hasSwap && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-200/80">
+                    <div>
+                      <label className="block text-[11px] font-medium text-slate-700 mb-1">
+                        Sold Asset (Off-Ramped)
+                      </label>
+                      <input
+                        type="text"
+                        value={disposedAsset}
+                        onChange={(e) => setDisposedAsset(e.target.value.toUpperCase())}
+                        placeholder="USDT"
+                        className="w-full px-2.5 py-1.5 text-xs font-mono rounded-lg border border-slate-200 bg-white text-slate-900"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-medium text-slate-700 mb-1">
+                        Swap / Transfer Platform
+                      </label>
+                      <input
+                        type="text"
+                        value={swapPlatform}
+                        onChange={(e) => setSwapPlatform(e.target.value)}
+                        placeholder="Binance Spot → CoinDCX"
+                        className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 bg-white text-slate-900"
+                      />
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                      <div>
+                        <label className="block text-[11px] font-medium text-slate-700 mb-1">
+                          Transfer / Swap Fee
+                        </label>
+                        <input
+                          type="number"
+                          step="any"
+                          min="0"
+                          value={networkFeeCrypto}
+                          onChange={(e) => setNetworkFeeCrypto(e.target.value)}
+                          className="w-full px-2.5 py-1.5 text-xs font-mono rounded-lg border border-slate-200 bg-white text-slate-900"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-medium text-slate-700 mb-1">
+                          Fee Asset
+                        </label>
+                        <input
+                          type="text"
+                          value={networkFeeAsset}
+                          onChange={(e) => setNetworkFeeAsset(e.target.value.toUpperCase())}
+                          placeholder="USDT"
+                          className="w-full px-2.5 py-1.5 text-xs font-mono rounded-lg border border-slate-200 bg-white text-slate-900"
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-medium text-slate-700 mb-1">
+                        Swap / Transfer Tx Hash (Optional)
+                      </label>
+                      <input
+                        type="text"
+                        value={swapTxHash}
+                        onChange={(e) => setSwapTxHash(e.target.value)}
+                        placeholder="Internal transfer or swap ref"
+                        className="w-full px-2.5 py-1.5 text-xs font-mono rounded-lg border border-slate-200 bg-white text-slate-900"
+                      />
+                    </div>
+                  </div>
+                )}
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -566,7 +727,7 @@ export default function ReconciliationBoard({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                   <label className="block text-xs font-medium text-slate-700 mb-1">
                     P2P Order ID (Optional)
@@ -580,7 +741,20 @@ export default function ReconciliationBoard({
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-slate-700 mb-1">
-                    Counterparty Reference (Optional)
+                    Exchange / TDS Fee (₹)
+                  </label>
+                  <input
+                    type="number"
+                    step="any"
+                    min="0"
+                    value={exchangeFeeINR}
+                    onChange={(e) => setExchangeFeeINR(e.target.value)}
+                    className="w-full px-3 py-2 text-xs font-mono rounded-lg border border-slate-200 bg-white text-slate-900"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                    Counterparty Ref (Optional)
                   </label>
                   <input
                     type="text"

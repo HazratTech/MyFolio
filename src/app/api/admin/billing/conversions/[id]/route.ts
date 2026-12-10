@@ -19,6 +19,13 @@ export async function PUT(
       return NextResponse.json({ success: false, error: "Conversion record not found" }, { status: 404 });
     }
 
+    if (body.receivedAsset !== undefined) conversion.receivedAsset = body.receivedAsset;
+    if (body.receivedAmount !== undefined) conversion.receivedAmount = Number(body.receivedAmount);
+    if (body.swapPlatform !== undefined) conversion.swapPlatform = body.swapPlatform;
+    if (body.swapTxHash !== undefined) conversion.swapTxHash = body.swapTxHash;
+    if (body.networkFeeCrypto !== undefined) conversion.networkFeeCrypto = Number(body.networkFeeCrypto) || 0;
+    if (body.networkFeeAsset !== undefined) conversion.networkFeeAsset = body.networkFeeAsset;
+    if (body.exchangeFeeINR !== undefined) conversion.exchangeFeeINR = Number(body.exchangeFeeINR) || 0;
     if (body.disposedAsset) conversion.disposedAsset = body.disposedAsset;
     if (body.disposedAmount !== undefined) conversion.disposedAmount = Number(body.disposedAmount);
     if (body.receivedINR !== undefined) conversion.receivedINR = Number(body.receivedINR);

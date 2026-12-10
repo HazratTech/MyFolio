@@ -16,6 +16,7 @@ export interface IPayment extends Document {
   rateSource?: string;
   payerWallet?: string;
   recipientWallet?: string;
+  batchGroupId?: string;
   notes?: string;
   createdAt: Date;
   updatedAt: Date;
@@ -38,6 +39,7 @@ const PaymentSchema = new Schema<IPayment>(
     rateSource: { type: String, default: "Binance Spot / Market Rate" },
     payerWallet: { type: String, default: "" },
     recipientWallet: { type: String, default: "" },
+    batchGroupId: { type: String, default: "" },
     notes: { type: String, default: "" },
   },
   { timestamps: true }

@@ -6,6 +6,12 @@ export interface IConversion extends Document {
   invoiceId?: mongoose.Types.ObjectId;
   invoiceIds?: mongoose.Types.ObjectId[];
   invoiceNumber: string;
+  receivedAsset?: string;
+  receivedAmount?: number;
+  swapPlatform?: string;
+  swapTxHash?: string;
+  networkFeeCrypto?: number;
+  networkFeeAsset?: string;
   disposedAsset: string;
   disposedAmount: number;
   acquiredDate: string;
@@ -32,6 +38,12 @@ const ConversionSchema = new Schema<IConversion>(
     invoiceId: { type: Schema.Types.ObjectId, ref: "Invoice" },
     invoiceIds: [{ type: Schema.Types.ObjectId, ref: "Invoice" }],
     invoiceNumber: { type: String, required: true },
+    receivedAsset: { type: String, default: "" },
+    receivedAmount: { type: Number },
+    swapPlatform: { type: String, default: "" },
+    swapTxHash: { type: String, default: "" },
+    networkFeeCrypto: { type: Number, default: 0 },
+    networkFeeAsset: { type: String, default: "" },
     disposedAsset: { type: String, required: true, default: "USDT" },
     disposedAmount: { type: Number, required: true },
     acquiredDate: { type: String, required: true },

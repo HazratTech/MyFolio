@@ -75,6 +75,10 @@ export default function CryptoLedger({
 }: CryptoLedgerProps) {
   const [showModal, setShowModal] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [entryMode, setEntryMode] = useState<"single" | "multi">("single");
+  const [selectedClientName, setSelectedClientName] = useState("");
+  const [allocations, setAllocations] = useState<Record<string, string>>({});
+  const [allocationsManual, setAllocationsManual] = useState(false);
   const [coinSearch, setCoinSearch] = useState("");
   const [showCoinDropdown, setShowCoinDropdown] = useState(false);
 
@@ -151,6 +155,9 @@ export default function CryptoLedger({
   const openForInvoice = useCallback(
     (targetInv: InvoiceRecord | undefined) => {
       setEditingId(null);
+      setEntryMode("single");
+      setAllocationsManual(false);
+      setAllocations({});
       setPaymentMethod("crypto");
       setAsset("USDT");
       setNetwork("TRC20");
@@ -239,6 +246,7 @@ export default function CryptoLedger({
 
   const openEditModal = (p: PaymentRecord) => {
     setEditingId(p._id);
+    setEntryMode("single");
     setInvoiceId(p.invoiceId);
     setPaymentMethod(p.paymentMethod || "crypto");
     setAsset(p.asset);
@@ -275,10 +283,107 @@ export default function CryptoLedger({
     setShowModal(true);
   };
 
+  const clientOpenGroups = React.useMemo(() => {
+    const map = new Map<string, { clientName: string; totalDue: number; invoices: InvoiceRecord[] }>();
+    selectableInvoices.forEach((inv) => {
+      const bal = getInvoiceBalance(inv);
+      if (bal.remaining <= 0.01) return;
+      const existing = map.get(inv.clientName) || {
+        clientName: inv.clientName,
+        totalDue: 0,
+        invoices: [],
+      };
+      existing.totalDue = Number((existing.totalDue + bal.remaining).toFixed(2));
+      existing.invoices.push(inv);
+      map.set(inv.clientName, existing);
+    });
+    map.forEach((group) => {
+      group.invoices.sort((a, b) => a.issueDate.localeCompare(b.issueDate));
+    });
+    return Array.from(map.values());
+  }, [selectableInvoices, getInvoiceBalance]);
+
+  const activeClientGroup = clientOpenGroups.find(
+    (g) => g.clientName === selectedClientName
+  );
+
+  const runFifoAllocation = useCallback(
+    (clientName: string, poolTotal: number) => {
+      const group = clientOpenGroups.find((g) => g.clientName === clientName);
+      if (!group) {
+        setAllocations({});
+        return;
+      }
+      let remainingPool = Math.max(0, Number(poolTotal || 0));
+      const next: Record<string, string> = {};
+      group.invoices.forEach((inv) => {
+        const bal = getInvoiceBalance(inv);
+        const take = Math.min(bal.remaining, remainingPool);
+        next[inv._id] = take > 0 ? String(Number(take.toFixed(2))) : "0";
+        remainingPool = Number((remainingPool - take).toFixed(2));
+      });
+      setAllocations(next);
+    },
+    [clientOpenGroups, getInvoiceBalance]
+  );
+
+  useEffect(() => {
+    if (showModal && !editingId && entryMode === "multi" && selectedClientName && !allocationsManual) {
+      runFifoAllocation(selectedClientName, Number(appliedAmount || 0));
+    }
+  }, [showModal, editingId, entryMode, selectedClientName, appliedAmount, allocationsManual, runFifoAllocation]);
+
+  const totalAllocatedMulti = React.useMemo(() => {
+    return Object.values(allocations).reduce(
+      (sum, v) => sum + Number(v || 0),
+      0
+    );
+  }, [allocations]);
+
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
     try {
+      if (!editingId && entryMode === "multi") {
+        const allocList = Object.entries(allocations)
+          .map(([id, val]) => ({ invoiceId: id, appliedAmount: Number(val || 0) }))
+          .filter((a) => a.appliedAmount > 0);
+        if (allocList.length === 0) {
+          alert("Allocate > 0 to at least one invoice before saving.");
+          setSaving(false);
+          return;
+        }
+        const batchPayload = {
+          paymentMethod,
+          asset: paymentMethod === "crypto" ? asset.toUpperCase() : asset,
+          network,
+          amountCrypto: Number(amountCrypto),
+          rateINRAtReceipt: Number(rateINRAtReceipt),
+          fiatValueINRAtReceipt:
+            Number(amountCrypto || 0) * Number(rateINRAtReceipt || 0),
+          transactionDate,
+          txHash,
+          blockchainExplorerUrl: explorerUrl,
+          payerWallet,
+          recipientWallet,
+          notes,
+          allocations: allocList,
+        };
+        const res = await fetch("/api/admin/billing/payments/batch", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(batchPayload),
+        });
+        const data = await res.json();
+        if (data.success) {
+          setShowModal(false);
+          onRefresh();
+        } else {
+          alert(data.error || "Failed to save batch payment");
+        }
+        return;
+      }
+
       const payload = {
         invoiceId,
         paymentMethod,
@@ -518,6 +623,48 @@ export default function CryptoLedger({
             </div>
             <form onSubmit={handleSave} className="p-5 space-y-4">
               {!editingId && (
+                <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-100">
+                  <button
+                    type="button"
+                    onClick={() => setEntryMode("single")}
+                    className={`py-1.5 rounded-lg text-xs font-medium transition ${
+                      entryMode === "single"
+                        ? "bg-white text-slate-900 shadow-2xs"
+                        : "text-slate-600 hover:text-slate-900"
+                    }`}
+                  >
+                    Single Invoice
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEntryMode("multi");
+                      const fallbackClient =
+                        selectedInvoice?.clientName &&
+                        clientOpenGroups.some(
+                          (g) => g.clientName === selectedInvoice.clientName
+                        )
+                          ? selectedInvoice.clientName
+                          : clientOpenGroups[0]?.clientName || "";
+                      setSelectedClientName(fallbackClient);
+                      setAllocationsManual(false);
+                      runFifoAllocation(
+                        fallbackClient,
+                        Number(appliedAmount || amountCrypto || 0)
+                      );
+                    }}
+                    className={`py-1.5 rounded-lg text-xs font-medium transition ${
+                      entryMode === "multi"
+                        ? "bg-white text-slate-900 shadow-2xs"
+                        : "text-slate-600 hover:text-slate-900"
+                    }`}
+                  >
+                    Multi-Invoice (Client Lump Sum)
+                  </button>
+                </div>
+              )}
+
+              {!editingId && entryMode === "single" && (
                 <div>
                   <label className="block text-xs font-medium text-slate-700 mb-1">
                     Linked Invoice
@@ -565,8 +712,8 @@ export default function CryptoLedger({
                 </div>
               )}
 
-              {/* Live Installment Tracker Box */}
-              {selectedInvoice && (
+              {/* Live Installment Tracker Box (Single Mode) */}
+              {entryMode === "single" && selectedInvoice && (
                 <div
                   className={`rounded-xl border p-3.5 text-xs space-y-1.5 ${
                     willFullySettle
@@ -601,6 +748,127 @@ export default function CryptoLedger({
                         : `Remaining after this: ${selectedInvoice.currency} ${projectedRemaining.toLocaleString()} (PARTIAL)`}
                     </span>
                   </div>
+                </div>
+              )}
+
+              {/* Multi-Invoice Client & FIFO Allocation Box */}
+              {!editingId && entryMode === "multi" && (
+                <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
+                  <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                    <div className="flex-1">
+                      <label className="block text-xs font-medium text-slate-700 mb-1">
+                        Client with Open Invoices
+                      </label>
+                      <select
+                        value={selectedClientName}
+                        onChange={(e) => {
+                          setSelectedClientName(e.target.value);
+                          setAllocationsManual(false);
+                          runFifoAllocation(
+                            e.target.value,
+                            Number(appliedAmount || amountCrypto || 0)
+                          );
+                        }}
+                        className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white text-slate-900"
+                      >
+                        <option value="">Select Client...</option>
+                        {clientOpenGroups.map((g) => (
+                          <option key={g.clientName} value={g.clientName}>
+                            {g.clientName} ({g.invoices.length} open · USD{" "}
+                            {g.totalDue.toLocaleString()} due)
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAllocationsManual(false);
+                        runFifoAllocation(
+                          selectedClientName,
+                          Number(appliedAmount || amountCrypto || 0)
+                        );
+                      }}
+                      className="px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium whitespace-nowrap"
+                    >
+                      Auto-Allocate (FIFO)
+                    </button>
+                  </div>
+
+                  {activeClientGroup && activeClientGroup.invoices.length > 0 ? (
+                    <div className="space-y-2">
+                      {activeClientGroup.invoices.map((inv) => {
+                        const bal = getInvoiceBalance(inv);
+                        const allocVal = Number(allocations[inv._id] || 0);
+                        const afterRem = Math.max(
+                          0,
+                          Number((bal.remaining - allocVal).toFixed(2))
+                        );
+                        const willPay = allocVal > 0 && afterRem <= 0.01;
+                        return (
+                          <div
+                            key={inv._id}
+                            className="flex items-center justify-between gap-3 bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs"
+                          >
+                            <div className="min-w-0">
+                              <div className="font-semibold text-slate-900">
+                                {inv.invoiceNumber}{" "}
+                                <span className="font-normal text-slate-500">
+                                  ({inv.issueDate})
+                                </span>
+                              </div>
+                              <div className="text-[11px] text-slate-500 tabular-nums">
+                                Due: {inv.currency} {bal.remaining.toLocaleString()} ·{" "}
+                                {willPay ? (
+                                  <span className="text-emerald-700 font-semibold">
+                                    Will mark PAID
+                                  </span>
+                                ) : allocVal > 0 ? (
+                                  <span className="text-blue-700 font-semibold">
+                                    Partial ({inv.currency} {afterRem.toLocaleString()} left)
+                                  </span>
+                                ) : (
+                                  <span>Unchanged</span>
+                                )}
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-1.5 shrink-0">
+                              <span className="text-[11px] text-slate-500">
+                                {inv.currency}
+                              </span>
+                              <input
+                                type="number"
+                                step="any"
+                                min="0"
+                                max={bal.remaining}
+                                value={allocations[inv._id] ?? "0"}
+                                onChange={(e) => {
+                                  setAllocationsManual(true);
+                                  setAllocations((prev) => ({
+                                    ...prev,
+                                    [inv._id]: e.target.value,
+                                  }));
+                                }}
+                                className="w-24 px-2 py-1 text-right text-xs font-mono rounded-md border border-slate-200 bg-white text-slate-900"
+                              />
+                            </div>
+                          </div>
+                        );
+                      })}
+                      <div className="flex items-center justify-between pt-1 text-[11px] font-medium text-slate-700 tabular-nums">
+                        <span>
+                          Total Allocated: USD {totalAllocatedMulti.toFixed(2)}
+                        </span>
+                        <span>
+                          Pool (Applied): USD {Number(appliedAmount || 0).toFixed(2)}
+                        </span>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="text-xs text-slate-500">
+                      No open invoices found for this client.
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -872,6 +1140,8 @@ export default function CryptoLedger({
                   {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   {editingId
                     ? "Save Changes"
+                    : entryMode === "multi"
+                    ? "Allocate & Record Batch"
                     : willFullySettle
                     ? "Record Final Payment"
                     : "Record Installment"}

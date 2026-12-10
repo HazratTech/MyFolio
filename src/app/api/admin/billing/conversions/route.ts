@@ -57,6 +57,15 @@ export async function POST(req: Request) {
       invoiceId: payments[0].invoiceId,
       invoiceIds: invoiceIds.map((id) => new mongoose.Types.ObjectId(id)),
       invoiceNumber: invoiceNumberStr,
+      receivedAsset: body.receivedAsset || payments[0].asset,
+      receivedAmount:
+        body.receivedAmount !== undefined && body.receivedAmount !== ""
+          ? Number(body.receivedAmount)
+          : totalDisposedCrypto,
+      swapPlatform: body.swapPlatform || "",
+      swapTxHash: body.swapTxHash || "",
+      networkFeeCrypto: Number(body.networkFeeCrypto) || 0,
+      networkFeeAsset: body.networkFeeAsset || "",
       disposedAsset: primaryAsset,
       disposedAmount: Number(body.disposedAmount) || totalDisposedCrypto,
       acquiredDate: payments[0].transactionDate,
