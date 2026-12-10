@@ -103,29 +103,44 @@ export default function ReconciliationBoard({
     );
     if (targetPayments.length === 0) return;
 
-    const totalCrypto = targetPayments.reduce(
+    const totalCryptoRaw = targetPayments.reduce(
       (sum, p) => sum + Number(p.amountCrypto || 0),
       0
+    );
+    const totalCrypto = Number(totalCryptoRaw.toFixed(6));
+    const totalAppliedUsd = Number(
+      targetPayments
+        .reduce(
+          (sum, p) =>
+            sum +
+            Number(
+              p.appliedAmount ??
+                (p.fiatValueINRAtReceipt ? p.fiatValueINRAtReceipt / 87.5 : p.amountCrypto || 0)
+            ),
+          0
+        )
+        .toFixed(2)
     );
     const primaryAsset = (targetPayments[0].asset || "USDT").toUpperCase();
     const isStable = ["USDT", "USDC", "USD", "BUSD", "DAI", "FDUSD"].includes(primaryAsset);
     const defaultRate = 91.5;
+    const defaultDisposed = isStable ? totalCrypto : totalAppliedUsd > 0 ? totalAppliedUsd : totalCrypto;
 
     setSelectedIds(idsToReconcile);
     setEditingConversion(null);
     setConversionMode("BANK_TRANSFER");
-    setPlatform("Binance P2P");
+    setPlatform(isStable ? "Binance P2P" : "CoinDCX / Indian Exchange");
     setHasSwap(!isStable);
     setReceivedAsset(primaryAsset);
     setReceivedAmount(String(totalCrypto));
-    setSwapPlatform(!isStable ? "Binance Spot Swap" : "");
+    setSwapPlatform(!isStable ? "Binance Spot (TRX → USDT)" : "");
     setSwapTxHash("");
     setNetworkFeeCrypto("0");
     setNetworkFeeAsset("USDT");
     setDisposedAsset(isStable ? primaryAsset : "USDT");
-    setDisposedAmount(String(totalCrypto));
+    setDisposedAmount(String(defaultDisposed));
     setP2pRate(String(defaultRate));
-    setReceivedINR(isStable ? String(Math.round(totalCrypto * defaultRate)) : "");
+    setReceivedINR(String(Math.round(defaultDisposed * defaultRate)));
     setBankAccount(savedBanks[0] || "HDFC Bank");
     setCustomBankAccount("");
     setBankUTR("");
@@ -181,6 +196,15 @@ export default function ReconciliationBoard({
     const numRate = Number(rate);
     if (!Number.isNaN(numAmt) && !Number.isNaN(numRate) && numRate > 0) {
       setReceivedINR(String(Math.round(numAmt * numRate)));
+    }
+  };
+
+  const handleRealizedINRChange = (inrStr: string) => {
+    setReceivedINR(inrStr);
+    const numInr = Number(inrStr);
+    const numAmt = Number(disposedAmount);
+    if (!Number.isNaN(numInr) && numInr > 0 && !Number.isNaN(numAmt) && numAmt > 0) {
+      setP2pRate((numInr / numAmt).toFixed(2));
     }
   };
 
@@ -516,7 +540,8 @@ export default function ReconciliationBoard({
                       Original receipt:{" "}
                       <span className="font-mono font-medium text-slate-700">
                         {receivedAmount || disposedAmount} {receivedAsset}
-                      </span>
+                      </span>{" "}
+                      → Enter net {disposedAsset} sold below after swap/transfer fees
                     </div>
                   </div>
                   <input
@@ -644,7 +669,7 @@ export default function ReconciliationBoard({
                     step="any"
                     required
                     value={receivedINR}
-                    onChange={(e) => setReceivedINR(e.target.value)}
+                    onChange={(e) => handleRealizedINRChange(e.target.value)}
                     className="w-full px-3 py-2 text-sm font-semibold tabular-nums rounded-lg border border-slate-200 bg-white text-slate-900"
                   />
                 </div>
