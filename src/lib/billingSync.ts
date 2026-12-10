@@ -78,6 +78,7 @@ export async function recalculateInvoicePaymentState(invoiceId: any) {
 
     const convertedIds = new Set<string>();
     conversions.forEach((c) => {
+      if (c.status && c.status !== "RECONCILED") return;
       if (c.paymentId) convertedIds.add(c.paymentId.toString());
       if (c.paymentIds) {
         c.paymentIds.forEach((pid: any) => convertedIds.add(pid.toString()));

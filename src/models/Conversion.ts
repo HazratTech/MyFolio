@@ -38,7 +38,7 @@ export interface IConversion extends Document {
   bankUTR: string;
   bankCreditDate: string;
   exchangeFeeINR?: number;
-  status: "RECONCILED";
+  status: "PENDING" | "PROCESSING" | "ON_HOLD" | "RECONCILED";
   notes?: string;
   createdAt: Date;
   updatedAt: Date;
@@ -80,10 +80,14 @@ const ConversionSchema = new Schema<IConversion>(
     orderId: { type: String, default: "" },
     buyerSellerReference: { type: String, default: "" },
     bankAccount: { type: String, required: true, default: "Primary Bank Account" },
-    bankUTR: { type: String, required: true },
-    bankCreditDate: { type: String, required: true },
+    bankUTR: { type: String, default: "" },
+    bankCreditDate: { type: String, default: "" },
     exchangeFeeINR: { type: Number, default: 0 },
-    status: { type: String, default: "RECONCILED" },
+    status: {
+      type: String,
+      enum: ["PENDING", "PROCESSING", "ON_HOLD", "RECONCILED"],
+      default: "RECONCILED",
+    },
     notes: { type: String, default: "" },
   },
   { timestamps: true }

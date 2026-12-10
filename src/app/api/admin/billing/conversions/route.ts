@@ -51,6 +51,11 @@ export async function POST(req: Request) {
     const invoiceIds = Array.from(invoiceIdsSet);
     const invoiceNumberStr = Array.from(invoiceNumbersSet).join(", ");
 
+    const nextStatus =
+      body.status && ["PENDING", "PROCESSING", "ON_HOLD", "RECONCILED"].includes(body.status)
+        ? body.status
+        : "RECONCILED";
+
     const conversion = await Conversion.create({
       paymentId: payments[0]._id,
       paymentIds: payments.map((p) => p._id),
@@ -77,10 +82,16 @@ export async function POST(req: Request) {
       orderId: body.orderId || "",
       buyerSellerReference: body.buyerSellerReference || "",
       bankAccount: body.bankAccount || (body.conversionMode === "CASH" ? "Cash in Hand" : "HDFC Bank"),
-      bankUTR: body.bankUTR || (body.conversionMode === "CASH" ? `CASH-${Date.now().toString().slice(-6)}` : "UTR-UNSPECIFIED"),
-      bankCreditDate: body.bankCreditDate || new Date().toISOString().split("T")[0],
+      bankUTR:
+        nextStatus !== "RECONCILED"
+          ? body.bankUTR || ""
+          : body.bankUTR || (body.conversionMode === "CASH" ? `CASH-${Date.now().toString().slice(-6)}` : "UTR-UNSPECIFIED"),
+      bankCreditDate:
+        nextStatus !== "RECONCILED"
+          ? body.bankCreditDate || ""
+          : body.bankCreditDate || new Date().toISOString().split("T")[0],
       exchangeFeeINR: Number(body.exchangeFeeINR) || 0,
-      status: "RECONCILED",
+      status: nextStatus,
       notes: body.notes || "",
     });
 

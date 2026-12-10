@@ -123,7 +123,7 @@ export interface ConversionRecord {
   bankUTR: string;
   bankCreditDate: string;
   exchangeFeeINR?: number;
-  status: "RECONCILED";
+  status: "PENDING" | "PROCESSING" | "ON_HOLD" | "RECONCILED";
   notes?: string;
   createdAt?: string;
 }

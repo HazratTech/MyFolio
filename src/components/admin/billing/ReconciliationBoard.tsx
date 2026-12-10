@@ -57,6 +57,9 @@ export default function ReconciliationBoard({
   const [conversionMode, setConversionMode] = useState<"BANK_TRANSFER" | "CASH">(
     "BANK_TRANSFER"
   );
+  const [payoutStatus, setPayoutStatus] = useState<
+    "RECONCILED" | "PROCESSING" | "PENDING" | "ON_HOLD"
+  >("RECONCILED");
   const [platform, setPlatform] = useState("Binance P2P");
   const [hasSwap, setHasSwap] = useState(false);
   const [receivedAsset, setReceivedAsset] = useState("USDT");
@@ -145,6 +148,7 @@ export default function ReconciliationBoard({
     setSelectedIds(idsToReconcile);
     setEditingConversion(null);
     setConversionMode("BANK_TRANSFER");
+    setPayoutStatus("RECONCILED");
     setPlatform(isStable ? "Binance P2P" : "WazirX / CoinDCX");
     setHasSwap(!isStable);
     setReceivedAsset(primaryAsset);
@@ -203,9 +207,13 @@ export default function ReconciliationBoard({
     setShowModal(true);
   };
 
-  const openEditConversion = (conv: ConversionRecord) => {
+  const openEditConversion = (
+    conv: ConversionRecord,
+    forceStatus?: "RECONCILED" | "PROCESSING" | "PENDING" | "ON_HOLD"
+  ) => {
     setEditingConversion(conv);
     setConversionMode(conv.conversionMode === "CASH" ? "CASH" : "BANK_TRANSFER");
+    setPayoutStatus(forceStatus || conv.status || "RECONCILED");
     setPlatform(conv.platform || "Binance P2P");
     const origAsset = conv.receivedAsset || conv.disposedAsset || "USDT";
     const origAmt = conv.receivedAmount ?? conv.disposedAmount;
@@ -247,7 +255,10 @@ export default function ReconciliationBoard({
     setBankAccount(matchingBank);
     setCustomBankAccount(matchingBank === "__CUSTOM__" ? conv.bankAccount : "");
     setBankUTR(conv.bankUTR || "");
-    setBankCreditDate(conv.bankCreditDate || "");
+    setBankCreditDate(
+      conv.bankCreditDate ||
+        (forceStatus === "RECONCILED" ? new Date().toISOString().split("T")[0] : "")
+    );
     setOrderId(conv.orderId || "");
     setBuyerSellerReference(conv.buyerSellerReference || "");
     setExchangeFeeINR(String(conv.exchangeFeeINR || 0));
@@ -420,10 +431,13 @@ export default function ReconciliationBoard({
         buyerSellerReference,
         bankAccount: resolvedBank,
         bankUTR:
-          conversionMode === "CASH" && !bankUTR.trim()
+          payoutStatus !== "RECONCILED"
+            ? bankUTR.trim()
+            : conversionMode === "CASH" && !bankUTR.trim()
             ? `CASH-${Date.now().toString().slice(-6)}`
             : bankUTR,
-        bankCreditDate,
+        bankCreditDate: payoutStatus === "RECONCILED" ? bankCreditDate : "",
+        status: payoutStatus,
         exchangeFeeINR: Number(exchangeFeeINR || 0),
         notes,
       };
@@ -582,21 +596,41 @@ export default function ReconciliationBoard({
                         <span className="font-mono text-xs font-bold text-slate-900">
                           {c.invoiceNumber}
                         </span>
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-semibold">
-                          RECONCILED
+                        <span
+                          className={`px-2 py-0.5 rounded-full border text-[10px] font-semibold ${
+                            !c.status || c.status === "RECONCILED"
+                              ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                              : c.status === "PROCESSING"
+                              ? "bg-blue-50 text-blue-700 border-blue-200"
+                              : c.status === "ON_HOLD"
+                              ? "bg-rose-50 text-rose-700 border-rose-200"
+                              : "bg-amber-50 text-amber-700 border-amber-200"
+                          }`}
+                        >
+                          {(c.status || "RECONCILED").replace("_", " ")}
                         </span>
                         <span className="text-[11px] text-slate-500 tabular-nums">
-                          Credited {c.bankCreditDate}
+                          {!c.status || c.status === "RECONCILED"
+                            ? `Credited ${c.bankCreditDate}`
+                            : "Awaiting bank credit"}
                         </span>
                       </div>
                     </div>
                     <div className="flex items-center gap-3">
+                      {c.status && c.status !== "RECONCILED" && (
+                        <button
+                          onClick={() => openEditConversion(c, "RECONCILED")}
+                          className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold transition-colors"
+                        >
+                          Confirm Bank Credit
+                        </button>
+                      )}
                       <div className="text-right">
                         <div className="text-sm font-bold text-emerald-700 tabular-nums">
                           ₹{c.receivedINR.toLocaleString()}
                         </div>
                         <div className="text-[11px] text-slate-500 font-mono">
-                          UTR: {c.bankUTR}
+                          {c.bankUTR ? `UTR: ${c.bankUTR}` : "UTR pending"}
                         </div>
                       </div>
                       <div className="inline-flex items-center gap-1 border-l border-slate-200 pl-3">
@@ -701,9 +735,21 @@ export default function ReconciliationBoard({
                     )}
 
                     {/* Final Leaf Node: INR Off-Ramp & Bank Credit */}
-                    <div className="relative flex flex-wrap items-center justify-between gap-2 text-xs bg-emerald-50/50 border border-emerald-200/70 rounded-lg px-3 py-2">
-                      <span className="absolute -left-6 top-2.5 w-[18px] h-[18px] rounded-full bg-emerald-600 text-white flex items-center justify-center text-[9px] font-bold ring-4 ring-white">
-                        ✓
+                    <div
+                      className={`relative flex flex-wrap items-center justify-between gap-2 text-xs rounded-lg px-3 py-2 border ${
+                        !c.status || c.status === "RECONCILED"
+                          ? "bg-emerald-50/50 border-emerald-200/70"
+                          : "bg-amber-50/60 border-amber-200/80"
+                      }`}
+                    >
+                      <span
+                        className={`absolute -left-6 top-2.5 w-[18px] h-[18px] rounded-full text-white flex items-center justify-center text-[9px] font-bold ring-4 ring-white ${
+                          !c.status || c.status === "RECONCILED"
+                            ? "bg-emerald-600"
+                            : "bg-amber-500"
+                        }`}
+                      >
+                        {!c.status || c.status === "RECONCILED" ? "✓" : "…"}
                       </span>
                       <div className="flex items-center gap-2 flex-wrap">
                         <span className="inline-flex items-center gap-1 font-semibold text-slate-900">
@@ -1010,6 +1056,46 @@ export default function ReconciliationBoard({
                 </div>
               </div>
 
+              {/* Bank Payout Status */}
+              <div>
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                  Bank Payout Status
+                </label>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-1 rounded-xl bg-slate-100">
+                  {(
+                    [
+                      { id: "RECONCILED", label: "Credited (Have UTR)" },
+                      { id: "PROCESSING", label: "Processing" },
+                      { id: "PENDING", label: "Pending" },
+                      { id: "ON_HOLD", label: "On Hold" },
+                    ] as const
+                  ).map((st) => (
+                    <button
+                      key={st.id}
+                      type="button"
+                      onClick={() => {
+                        setPayoutStatus(st.id);
+                        if (st.id === "RECONCILED" && !bankCreditDate) {
+                          setBankCreditDate(new Date().toISOString().split("T")[0]);
+                        }
+                      }}
+                      className={`py-1.5 px-2 rounded-lg text-[11px] font-semibold transition-all ${
+                        payoutStatus === st.id
+                          ? "bg-white text-slate-900 shadow-xs"
+                          : "text-slate-600 hover:text-slate-900"
+                      }`}
+                    >
+                      {st.label}
+                    </button>
+                  ))}
+                </div>
+                {payoutStatus !== "RECONCILED" && (
+                  <p className="mt-1.5 text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
+                    Saved as <strong>{payoutStatus.replace("_", " ")}</strong> — Bank UTR &amp; Credit Date will be asked once you click <strong>Confirm Bank Credit</strong> after INR arrives.
+                  </p>
+                )}
+              </div>
+
               {conversionMode === "BANK_TRANSFER" && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
@@ -1044,19 +1130,21 @@ export default function ReconciliationBoard({
                       />
                     </div>
                   )}
-                  <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1">
-                      Bank UTR / IMPS Reference
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={bankUTR}
-                      onChange={(e) => setBankUTR(e.target.value)}
-                      placeholder="e.g. 421908112233"
-                      className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-200 bg-white text-slate-900"
-                    />
-                  </div>
+                  {payoutStatus === "RECONCILED" && (
+                    <div>
+                      <label className="block text-xs font-medium text-slate-700 mb-1">
+                        Bank UTR / IMPS Reference
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={bankUTR}
+                        onChange={(e) => setBankUTR(e.target.value)}
+                        placeholder="e.g. 421908112233"
+                        className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-200 bg-white text-slate-900"
+                      />
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -1073,18 +1161,20 @@ export default function ReconciliationBoard({
                     className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-white text-slate-900"
                   />
                 </div>
-                <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
-                    Credit / Settlement Date
-                  </label>
-                  <input
-                    type="date"
-                    required
-                    value={bankCreditDate}
-                    onChange={(e) => setBankCreditDate(e.target.value)}
-                    className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-white text-slate-900"
-                  />
-                </div>
+                {payoutStatus === "RECONCILED" && (
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
+                      Credit / Settlement Date
+                    </label>
+                    <input
+                      type="date"
+                      required
+                      value={bankCreditDate}
+                      onChange={(e) => setBankCreditDate(e.target.value)}
+                      className="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-white text-slate-900"
+                    />
+                  </div>
+                )}
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -1139,7 +1229,9 @@ export default function ReconciliationBoard({
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold disabled:opacity-60"
                 >
                   {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-                  Confirm Reconciliation
+                  {payoutStatus === "RECONCILED"
+                    ? "Confirm Reconciliation"
+                    : `Save as ${payoutStatus.replace("_", " ")}`}
                 </button>
               </div>
             </form>

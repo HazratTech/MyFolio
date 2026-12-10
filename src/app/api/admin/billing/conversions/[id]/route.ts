@@ -36,10 +36,23 @@ export async function PUT(
     if (body.buyerSellerReference !== undefined) conversion.buyerSellerReference = body.buyerSellerReference;
     if (body.bankAccount) conversion.bankAccount = body.bankAccount;
     if (body.bankUTR !== undefined) conversion.bankUTR = body.bankUTR;
-    if (body.bankCreditDate) conversion.bankCreditDate = body.bankCreditDate;
+    if (body.bankCreditDate !== undefined) conversion.bankCreditDate = body.bankCreditDate;
+    if (body.status && ["PENDING", "PROCESSING", "ON_HOLD", "RECONCILED"].includes(body.status)) {
+      conversion.status = body.status;
+    }
     if (body.notes !== undefined) conversion.notes = body.notes;
 
     await conversion.save();
+
+    const invoiceIds: string[] = [];
+    if (conversion.invoiceIds && conversion.invoiceIds.length > 0) {
+      conversion.invoiceIds.forEach((iid: any) => invoiceIds.push(iid.toString()));
+    } else if (conversion.invoiceId) {
+      invoiceIds.push(conversion.invoiceId.toString());
+    }
+    if (invoiceIds.length > 0) {
+      await Promise.all(invoiceIds.map((iid) => recalculateInvoicePaymentState(iid)));
+    }
 
     await AuditLog.create({
       action: "CONVERSION_UPDATED",
