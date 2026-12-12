@@ -44,7 +44,6 @@ const TABS: {
 }[] = [
   { id: "dashboard", label: "Overview", icon: LayoutGrid },
   { id: "invoices", label: "Invoices", icon: FileText },
-  { id: "new-invoice", label: "New Invoice", icon: PlusCircle },
   { id: "crypto-payments", label: "Crypto Ledger", icon: Coins },
   { id: "reconciliation", label: "UTR Reconciliation", icon: ArrowRightLeft },
   { id: "expenses", label: "Expenses", icon: Receipt },
@@ -54,13 +53,16 @@ const TABS: {
   { id: "settings", label: "Business Settings", icon: Settings },
 ];
 
+const isValidBillingTab = (t: string | null): t is BillingTab =>
+  Boolean(t && (t === "new-invoice" || TABS.some((tab) => tab.id === t)));
+
 export default function BillingWorkspace() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const initialTab = (searchParams.get("tab") as BillingTab) || "dashboard";
+  const rawInitialTab = searchParams.get("tab");
 
   const [activeTab, setActiveTabState] = useState<BillingTab>(
-    TABS.some((t) => t.id === initialTab) ? initialTab : "dashboard"
+    isValidBillingTab(rawInitialTab) ? rawInitialTab : "dashboard"
   );
 
   const [loading, setLoading] = useState(true);
@@ -84,8 +86,8 @@ export default function BillingWorkspace() {
   };
 
   useEffect(() => {
-    const paramTab = searchParams.get("tab") as BillingTab | null;
-    if (paramTab && TABS.some((t) => t.id === paramTab)) {
+    const paramTab = searchParams.get("tab");
+    if (isValidBillingTab(paramTab)) {
       setActiveTabState(paramTab);
     }
   }, [searchParams]);
