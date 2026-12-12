@@ -519,14 +519,17 @@ async function fetchHackerNewsHiring(): Promise<PlatformDiscoveredLead[]> {
 
   const urls = [
     `https://hn.algolia.com/api/v1/search_by_date?query=${encodeURIComponent(
-      "hiring contractor remote"
-    )}&tags=comment&hitsPerPage=20`,
+      "freelance"
+    )}&tags=(story,comment)&hitsPerPage=25`,
     `https://hn.algolia.com/api/v1/search_by_date?query=${encodeURIComponent(
-      "looking for freelance developer"
+      "contractor"
+    )}&tags=(story,comment)&hitsPerPage=25`,
+    `https://hn.algolia.com/api/v1/search_by_date?query=${encodeURIComponent(
+      "hiring bot"
     )}&tags=(story,comment)&hitsPerPage=20`,
     `https://hn.algolia.com/api/v1/search_by_date?query=${encodeURIComponent(
-      "hiring discord bot OR ai agent OR android"
-    )}&advancedSyntax=true&tags=(story,comment)&hitsPerPage=20`,
+      "hiring python"
+    )}&tags=(story,comment)&hitsPerPage=20`,
   ];
 
   const responses = await Promise.all(
@@ -556,8 +559,14 @@ async function fetchHackerNewsHiring(): Promise<PlatformDiscoveredLead[]> {
     const fullText = `${title}\n${rawBody}`;
     if (rawBody.length < 40) continue;
     if (isDisqualifiedGeneric(fullText)) continue;
+    if (/\b(willing to relocate|résumé|resume:|who wants to be hired|looking for work)\b/i.test(fullText)) {
+      continue;
+    }
+    if (/\b(willing to relocate|résumé|resume:|who wants to be hired|looking for work)\b/i.test(fullText)) {
+      continue;
+    }
 
-    if (!/\b(hiring|looking for|need a|freelance|contractor|contract|remote)\b/i.test(fullText)) {
+    if (!/\b(hiring|looking for|need a|freelance|contractor|contract)\b/i.test(fullText)) {
       continue;
     }
     const cat = classifySoftwareCategory(title, rawBody);
