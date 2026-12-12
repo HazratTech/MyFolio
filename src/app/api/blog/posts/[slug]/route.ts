@@ -2,12 +2,29 @@ import { NextRequest, NextResponse } from "next/server";
 import dbConnect from "@/lib/db";
 import Post from "@/models/Post";
 
+const BOT_USER_AGENT_RE =
+    /bot|crawl|spider|slurp|mediapartners|headless|phantom|playwright|puppeteer|selenium|curl|wget|python|axios|node-fetch|go-http-client|java|php|ruby|scrapy|lighthouse|pagespeed|gtmetrix|pingdom|uptimerobot|statuscake|ahrefs|semrush|mj12bot|dotbot|bytespider|gptbot|chatgpt|claudebot|anthropic|perplexity|facebookexternalhit|twitterbot|linkedinbot|discordbot|slackbot|whatsapp|telegrambot|applebot|yandex|baidu|bingpreview|google-inspectiontool|googleother/i;
+
+function isLikelyBotRequest(req: NextRequest): boolean {
+    const ua = req.headers.get("user-agent") || "";
+    if (!ua.trim() || BOT_USER_AGENT_RE.test(ua)) {
+        return true;
+    }
+    const purpose = req.headers.get("purpose") || req.headers.get("sec-purpose") || "";
+    if (/prefetch|preview/i.test(purpose)) {
+        return true;
+    }
+    return false;
+}
+
 export async function GET(req: NextRequest, { params }: { params: { slug: string } }) {
     try {
         await dbConnect();
         const { slug } = params;
 
-        // Server-side unique view tracking via cookies
+        const isBot = isLikelyBotRequest(req);
+
+        // Server-side unique human view tracking via cookies
         const cookieStore = req.cookies;
         const viewedPostsCookie = cookieStore.get('viewed_posts');
         let viewedPosts: string[] = [];
@@ -20,10 +37,10 @@ export async function GET(req: NextRequest, { params }: { params: { slug: string
         const hasViewed = viewedPosts.includes(slug);
         let post;
 
-        if (!hasViewed) {
+        if (!isBot && !hasViewed) {
             post = await Post.findOneAndUpdate(
                 { slug },
-                { $inc: { views: 1 } }, // Increment view count
+                { $inc: { views: 1 } }, // Increment human view count only
                 { new: true }
             );
         } else {
@@ -36,7 +53,7 @@ export async function GET(req: NextRequest, { params }: { params: { slug: string
 
         const response = NextResponse.json(post);
 
-        if (!hasViewed) {
+        if (!isBot && !hasViewed) {
             viewedPosts.push(slug);
             // Keep array size manageable
             if (viewedPosts.length > 50) {
