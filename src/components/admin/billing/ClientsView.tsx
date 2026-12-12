@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import {
   Plus,
   Users,
@@ -11,17 +11,81 @@ import {
   X,
   Loader2,
   Mail,
+  Copy,
+  Check,
 } from "lucide-react";
-import type { ClientRecord } from "./types";
+import type { ClientRecord, InvoiceRecord } from "./types";
 
 interface ClientsViewProps {
   clients: ClientRecord[];
+  invoices?: InvoiceRecord[];
   onRefresh: () => void;
 }
 
-export default function ClientsView({ clients, onRefresh }: ClientsViewProps) {
+export default function ClientsView({
+  clients,
+  invoices = [],
+  onRefresh,
+}: ClientsViewProps) {
   const [showModal, setShowModal] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [copiedClientId, setCopiedClientId] = useState<string | null>(null);
+
+  const clientStatsMap = useMemo(() => {
+    const map = new Map<
+      string,
+      { totalBilled: number; count: number; lastDate: string; lastInvNum: string; daysSince: number | null }
+    >();
+    const nowMs = Date.now();
+
+    clients.forEach((c) => {
+      const clientInvs = invoices.filter(
+        (inv) => inv.clientId === c._id || inv.clientName === c.legalName
+      );
+      if (clientInvs.length === 0) {
+        map.set(c._id, {
+          totalBilled: 0,
+          count: 0,
+          lastDate: "",
+          lastInvNum: "",
+          daysSince: null,
+        });
+        return;
+      }
+      const sorted = [...clientInvs].sort((a, b) =>
+        (b.issueDate || "").localeCompare(a.issueDate || "")
+      );
+      const last = sorted[0];
+      const totalBilled = clientInvs.reduce(
+        (s, i) => s + Number(i.totalAmount || 0),
+        0
+      );
+      const parsedMs = Date.parse(last.issueDate);
+      const daysSince =
+        parsedMs && !Number.isNaN(parsedMs)
+          ? Math.max(0, Math.floor((nowMs - parsedMs) / 86400000))
+          : null;
+
+      map.set(c._id, {
+        totalBilled: Number(totalBilled.toFixed(2)),
+        count: clientInvs.length,
+        lastDate: last.issueDate,
+        lastInvNum: last.invoiceNumber,
+        daysSince,
+      });
+    });
+    return map;
+  }, [clients, invoices]);
+
+  const copyReferralCheckin = (c: ClientRecord) => {
+    const firstName = (c.legalName || "there").split(/\s+/)[0].replace(/[^\w]/g, "") || c.legalName;
+    const stats = clientStatsMap.get(c._id);
+    const refNote = stats?.lastInvNum ? ` since ${stats.lastInvNum}` : "";
+    const msg = `Hey ${firstName}, quick check-in${refNote} -- I have sprint capacity open next week if you need any new features, fixes, or automations.\n\nAlso, if anyone in your network needs a custom Discord/Telegram bot, Android app, or backend API directly (outside freelance platforms), I'm offering 10% off or a bonus feature sprint for introductions.\n\nHazrat | Telegram: @hazratummar | https://relayworks.dev/estimate`;
+    navigator.clipboard.writeText(msg);
+    setCopiedClientId(c._id);
+    setTimeout(() => setCopiedClientId(null), 2500);
+  };
 
   const [legalName, setLegalName] = useState("");
   const [clientType, setClientType] = useState<"Company" | "Individual">(
@@ -148,7 +212,10 @@ export default function ClientsView({ clients, onRefresh }: ClientsViewProps) {
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {clients.map((c) => (
+          {clients.map((c) => {
+            const cStats = clientStatsMap.get(c._id);
+            const isDormant = cStats?.daysSince !== null && cStats?.daysSince !== undefined && cStats.daysSince >= 45;
+            return (
             <div
               key={c._id}
               className="rounded-xl border border-slate-200/90 bg-white p-5 flex flex-col justify-between shadow-[0_1px_2px_rgba(15,23,42,0.03)]"
@@ -170,16 +237,31 @@ export default function ClientsView({ clients, onRefresh }: ClientsViewProps) {
                       <p className="text-xs text-slate-500">{c.country}</p>
                     </div>
                   </div>
-                  <span
-                    className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border ${
-                      c.isForeign
-                        ? "bg-blue-50 text-blue-700 border-blue-200"
-                        : "bg-slate-100 text-slate-700 border-slate-200"
-                    }`}
-                  >
-                    <Globe className="w-2.5 h-2.5" />
-                    {c.isForeign ? "Foreign Export" : "Domestic"}
-                  </span>
+                  <div className="flex flex-col items-end gap-1">
+                    <span
+                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border ${
+                        c.isForeign
+                          ? "bg-blue-50 text-blue-700 border-blue-200"
+                          : "bg-slate-100 text-slate-700 border-slate-200"
+                      }`}
+                    >
+                      <Globe className="w-2.5 h-2.5" />
+                      {c.isForeign ? "Foreign Export" : "Domestic"}
+                    </span>
+                    {cStats && cStats.count > 0 && (
+                      <span
+                        className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${
+                          isDormant
+                            ? "bg-amber-50 text-amber-800 border-amber-200"
+                            : "bg-emerald-50 text-emerald-700 border-emerald-200"
+                        }`}
+                      >
+                        {isDormant
+                          ? `Follow up (${cStats.daysSince}d ago)`
+                          : `${cStats.count} inv · $${cStats.totalBilled.toLocaleString()}`}
+                      </span>
+                    )}
+                  </div>
                 </div>
 
                 {c.email && (
@@ -200,10 +282,24 @@ export default function ClientsView({ clients, onRefresh }: ClientsViewProps) {
                 )}
               </div>
 
-              <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-                <span className="text-[11px] text-slate-400 font-mono">
-                  {c.taxId ? `Tax ID: ${c.taxId}` : c.clientType}
-                </span>
+              <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => copyReferralCheckin(c)}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-medium text-slate-700 transition-colors cursor-pointer"
+                >
+                  {copiedClientId === c._id ? (
+                    <>
+                      <Check className="w-3 h-3 text-emerald-600" />
+                      Copied Check-In
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3 h-3" />
+                      Check-In / Referral
+                    </>
+                  )}
+                </button>
                 <div className="flex items-center gap-1">
                   <button
                     onClick={() => openEdit(c)}
@@ -220,7 +316,8 @@ export default function ClientsView({ clients, onRefresh }: ClientsViewProps) {
                 </div>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       )}
 

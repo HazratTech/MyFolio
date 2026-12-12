@@ -8,6 +8,7 @@ import {
 export type PlatformId =
   | "github-bounties"
   | "freelancer"
+  | "hackernews"
   | "weworkremotely"
   | "himalayas"
   | "job-boards"
@@ -69,7 +70,7 @@ function classifySoftwareCategory(title: string, text = ""): LeadCategory | null
 function isDisqualifiedGeneric(text: string): boolean {
   const lower = text.toLowerCase();
   if (
-    /\b(seeking work|for hire|open to work|available for work|here is my portfolio|us citizenship required|security clearance|w-?2 only|onsite only|unpaid)\b/i.test(
+    /\b(seeking work|for hire|open to work|available for work|here is my portfolio|us citizenship required|security clearance|w-?2 only|onsite only|unpaid|willing to relocate|technologies:.*résumé|resume\/cv)\b/i.test(
       lower
     )
   ) {
@@ -512,6 +513,80 @@ async function fetchMastodonTechHiring(): Promise<PlatformDiscoveredLead[]> {
   return out;
 }
 
+async function fetchHackerNewsHiring(): Promise<PlatformDiscoveredLead[]> {
+  const out: PlatformDiscoveredLead[] = [];
+  const seen = new Set<string>();
+
+  const urls = [
+    `https://hn.algolia.com/api/v1/search_by_date?query=${encodeURIComponent(
+      "hiring contractor remote"
+    )}&tags=comment&hitsPerPage=20`,
+    `https://hn.algolia.com/api/v1/search_by_date?query=${encodeURIComponent(
+      "looking for freelance developer"
+    )}&tags=(story,comment)&hitsPerPage=20`,
+    `https://hn.algolia.com/api/v1/search_by_date?query=${encodeURIComponent(
+      "hiring discord bot OR ai agent OR android"
+    )}&advancedSyntax=true&tags=(story,comment)&hitsPerPage=20`,
+  ];
+
+  const responses = await Promise.all(
+    urls.map(async (endpoint) => {
+      try {
+        const res = await fetch(endpoint, {
+          headers: { "User-Agent": UA },
+          signal: AbortSignal.timeout(8000),
+        });
+        if (!res.ok) return [];
+        const data = await res.json();
+        return Array.isArray(data?.hits) ? data.hits : [];
+      } catch {
+        return [];
+      }
+    })
+  );
+
+  for (const hit of responses.flat()) {
+    const objectId = String(hit.objectID || "");
+    if (!objectId) continue;
+    const itemUrl = `https://news.ycombinator.com/item?id=${objectId}`;
+    if (seen.has(itemUrl)) continue;
+
+    const rawBody = stripHtmlKeepNewlines(String(hit.comment_text || hit.story_text || ""));
+    const title = String(hit.story_title || hit.title || rawBody.split("\n")[0] || "HN Thread").slice(0, 110);
+    const fullText = `${title}\n${rawBody}`;
+    if (rawBody.length < 40) continue;
+    if (isDisqualifiedGeneric(fullText)) continue;
+
+    if (!/\b(hiring|looking for|need a|freelance|contractor|contract|remote)\b/i.test(fullText)) {
+      continue;
+    }
+    const cat = classifySoftwareCategory(title, rawBody);
+    if (!cat) continue;
+
+    seen.add(itemUrl);
+    const email = extractValidEmail(rawBody);
+    out.push({
+      id: `hn-${objectId}`,
+      platform: "hackernews",
+      title,
+      rawText: fullText.slice(0, 1600),
+      author: String(hit.author || "hn_founder"),
+      source: "Hacker News",
+      sourceUrl: itemUrl,
+      extractedEmail: email,
+      defaultCategory: cat,
+      rawTitle: title,
+      rawTags: [cat, "Hacker News"],
+      budget: email ? "Direct Email · HN" : "Contract / HN",
+      postedAt: hit.created_at || new Date().toISOString(),
+      ageLabel: formatAgeFromDate(hit.created_at),
+      metaBadge: email ? `HN · ${email}` : "HN Hiring",
+    });
+  }
+
+  return out;
+}
+
 export async function fetchMultiPlatformCandidates(options?: {
   platforms?: PlatformId[];
 }): Promise<PlatformDiscoveredLead[]> {
@@ -521,6 +596,7 @@ export async function fetchMultiPlatformCandidates(options?: {
       : [
           "github-bounties",
           "freelancer",
+          "hackernews",
           "weworkremotely",
           "himalayas",
           "job-boards",
@@ -531,6 +607,7 @@ export async function fetchMultiPlatformCandidates(options?: {
   const tasks: Promise<PlatformDiscoveredLead[]>[] = [];
   if (enabled.has("github-bounties")) tasks.push(fetchGitHubBounties());
   if (enabled.has("freelancer")) tasks.push(fetchFreelancerProjects());
+  if (enabled.has("hackernews")) tasks.push(fetchHackerNewsHiring());
   if (enabled.has("weworkremotely")) tasks.push(fetchWeWorkRemotely());
   if (enabled.has("himalayas") || enabled.has("job-boards")) {
     tasks.push(fetchHimalayasAndBoards());

@@ -184,10 +184,14 @@ YOUR THIRD JOB — COMPACT HIGH-VALUE PEER PITCH (ZERO SLOP):
 - "subject": Write a natural, crisp 3 to 6 word subject line referencing their REAL company name and actual project (e.g., "Discord bot build for Substrate Labs", "FastAPI & RAG support for Pond AI", "Android app build for Xolvio"). NEVER insert broken sentence fragments.
 - "body": 70 to 105 words max (compact yet complete with concrete commercial value), formatted with clean double-newline paragraph breaks:
   1. Start with a brief human greeting ("Hi [Name]," or "Hi [Company] team,") and speak directly in 2nd person ("you" / "your") about what they are looking to build right now—NEVER recite their company bio like "[Company] builds X platform." and NEVER use dangling modifiers ("Based in NYC, you...").
-  2. Concrete value proposition: highlight solo senior engineering execution (no agency bloat, direct repo/code handover from day one, reliable production architecture matching their need—e.g. ClutchBot/Clipping Club for bots, FastAPI/LangGraph/pgvector for AI, or Kotlin/KMP APK builds for mobile).
+  2. Concrete proof-first value proposition matching their category:
+     - Discord Bots -> mention shipped economy/shift/RPG bots (OPShop, Clock In N Out, ClutchBot) and include https://relayworks.dev/discord-bot
+     - Mobile Apps -> mention shipped offline-first Android/Kotlin/KMP apps (ZeroLedger, OneDrop) and include https://relayworks.dev/mobile-app-development
+     - AI & Chatbots -> mention production Python FastAPI + LangGraph/RAG bots and include https://relayworks.dev/ai-chatbot-development
+     - Backend -> mention shipped Ktor/FastAPI/MongoDB APIs and include https://relayworks.dev/projects
   3. Low-friction closing question + full sign-off on its own lines:
      Hazrat Ummar
-     https://relayworks.dev | Telegram: @hazratummar
+     https://relayworks.dev | Telegram: @hazratummar | Discord: @ihazratummar
   - STRICTLY ZERO dollar amounts or sprint prices ($0 quotes).
   - NO em-dashes (—). NO buzzwords ("robust", "synergy", "seamless", "leverage", "streamline", "game-changer"). NO fake flattery ("impressed by", "aligns perfectly").
 
@@ -204,7 +208,7 @@ RETURN JSON ONLY:
   "engagementType": "Contract / Freelance",
   "subject": "3 to 6 word subject line",
   "body": "Email body text",
-  "dmPitch": "3 to 4 crisp peer sentences for a quick Reddit DM or comment reply referencing their stated task (NO dollar amounts, NO em-dashes, NO buzzwords), ending with Hazrat | https://relayworks.dev | Telegram: @hazratummar"
+  "dmPitch": "3 crisp human peer sentences for a quick Reddit/HN/Discord DM referencing their stated task AND linking one matching proof URL (discord-bot, mobile-app-development, ai-chatbot-development, or projects). NO dollar amounts, NO em-dashes, NO buzzwords. End with Hazrat | Telegram: @hazratummar | Discord: @ihazratummar"
 }`;
 
 export async function qualifyAndExtractLead(candidate: RawLeadCandidate): Promise<QualifiedLeadResult | null> {

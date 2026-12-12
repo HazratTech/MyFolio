@@ -162,6 +162,7 @@ export interface RedditLeadAlertItem {
     redditAuthor: string;
     sourceUrl: string;
     dmUrl?: string;
+    email?: string;
     budget?: string;
     painSignal: string;
     dmPitch?: string;
@@ -177,16 +178,17 @@ export async function sendRedditLeadAlerts(leads: RedditLeadAlertItem[]) {
         const postedUnix = lead.postedAt
             ? Math.floor(new Date(lead.postedAt).getTime() / 1000)
             : Math.floor(Date.now() / 1000);
+        const isReddit = lead.subreddit.toLowerCase().startsWith("r/") || lead.sourceUrl.includes("reddit.com");
         const dmLink =
             lead.dmUrl ||
-            (lead.redditAuthor
+            (isReddit && lead.redditAuthor
                 ? `https://www.reddit.com/message/compose/?to=${encodeURIComponent(lead.redditAuthor.replace(/^u\//i, ""))}&subject=${encodeURIComponent(`Re: ${lead.category} build`)}`
                 : "");
 
         const fields = [
             {
-                name: "Subreddit & Author",
-                value: `${lead.subreddit} · u/${lead.redditAuthor} · <t:${postedUnix}:R>`,
+                name: "Source & Poster",
+                value: `${lead.subreddit} · ${lead.redditAuthor} · <t:${postedUnix}:R>`,
                 inline: true,
             },
             {
@@ -201,29 +203,39 @@ export async function sendRedditLeadAlerts(leads: RedditLeadAlertItem[]) {
             },
         ];
 
+        if (lead.email) {
+            fields.push({
+                name: "Direct Email Found",
+                value: lead.email,
+                inline: true,
+            });
+        }
+
         if (lead.dmPitch) {
             fields.push({
-                name: "Ready-to-Send DM Draft",
-                value: `\`\`\`\n${lead.dmPitch.slice(0, 700)}\n\`\`\``,
+                name: "Ready-to-Send Proof Pitch",
+                value: `\`\`\`\n${lead.dmPitch.slice(0, 750)}\n\`\`\``,
                 inline: false,
             });
         }
 
-        if (dmLink) {
-            fields.push({
-                name: "Quick Actions",
-                value: `[Open Reddit Thread](${lead.sourceUrl}) · [Send Reddit PM](${dmLink})`,
-                inline: false,
-            });
-        }
+        const actions = [`[Open Live Signal](${lead.sourceUrl})`];
+        if (dmLink) actions.push(`[Send Reddit PM](${dmLink})`);
+        if (lead.email) actions.push(`[Email](mailto:${lead.email})`);
+
+        fields.push({
+            name: "Quick Actions",
+            value: actions.join(" · "),
+            inline: false,
+        });
 
         return {
             title: `🎯 [${lead.category}] ${lead.company}`.slice(0, 250),
             url: lead.sourceUrl,
-            color: 0x2563eb,
+            color: isReddit ? 0x2563eb : 0x10b981,
             fields,
             timestamp: new Date().toISOString(),
-            footer: { text: "RelayWorks Reddit Job Radar" },
+            footer: { text: "RelayWorks Live Signal Radar" },
         };
     });
 
@@ -232,14 +244,16 @@ export async function sendRedditLeadAlerts(leads: RedditLeadAlertItem[]) {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-                content: `🚨 **${leads.length} New Reddit Hiring Lead${leads.length > 1 ? "s" : ""} Found!** Reply fast for highest conversion:`,
+                content: `🚨 **${leads.length} New Live Hiring Signal${leads.length > 1 ? "s" : ""} Found!** Reply first (<15m) with proof:`,
                 embeds,
             }),
         });
     } catch (err) {
-        console.error("Failed to send Reddit lead alert to Discord:", err);
+        console.error("Failed to send live signal alert to Discord:", err);
     }
 }
+
+export const sendLiveSignalAlerts = sendRedditLeadAlerts;
 
 export async function sendOutreachDigestWebhook(summary: {
     title: string;

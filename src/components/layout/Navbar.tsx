@@ -258,6 +258,15 @@ export const Navbar = () => {
                             Projects
                         </Link>
                         <Link
+                            href="/estimate"
+                            className={cn(
+                                "text-sm font-medium transition-colors hover:text-primary py-1 px-1",
+                                pathname === "/estimate" ? "text-primary font-semibold" : isLightMode ? "text-slate-600" : "text-[#dbdee1]"
+                            )}
+                        >
+                            Estimator
+                        </Link>
+                        <Link
                             href="/about"
                             className={cn(
                                 "text-sm font-medium transition-colors hover:text-primary py-1 px-1",

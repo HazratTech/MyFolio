@@ -295,6 +295,7 @@ export default function BillingWorkspace() {
           {activeTab === "clients" && (
             <ClientsView
               clients={clients}
+              invoices={invoices}
               onRefresh={() => fetchAllData(true)}
             />
           )}

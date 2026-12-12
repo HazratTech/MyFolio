@@ -18,6 +18,7 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 
 const PLATFORMS = [
   { id: "all", label: "All Platforms" },
+  { id: "hackernews", label: "Hacker News Hiring" },
   { id: "github-bounties", label: "GitHub Paid Bounties" },
   { id: "freelancer", label: "Freelancer (Low-Bid $150+)" },
   { id: "weworkremotely", label: "WeWorkRemotely Contract" },

@@ -6,7 +6,7 @@ const AutoBlogConfigSchema = new Schema({
         type: [String], 
         default: ["python", "kotlin", "compose", "android", "android os", "ios dev", "android dev", "fastapi"] 
     },
-    isActive: { type: Boolean, default: true }
+    isActive: { type: Boolean, default: false }
 }, { timestamps: true });
 
 const AutoBlogConfig = models.AutoBlogConfig || model('AutoBlogConfig', AutoBlogConfigSchema);

@@ -20,7 +20,7 @@ const PRESET_TOPICS = [
 ];
 
 export function AutoBlogConfigSection() {
-    const [isActive, setIsActive] = useState(true);
+    const [isActive, setIsActive] = useState(false);
     const [selectedPresets, setSelectedPresets] = useState<string[]>([]);
     const [customTopics, setCustomTopics] = useState<string[]>([]);
     const [newTopic, setNewTopic] = useState("");
@@ -34,7 +34,7 @@ export function AutoBlogConfigSection() {
                 const res = await fetch("/api/admin/auto-blog-config", { cache: "no-store" });
                 if (res.ok) {
                     const data = await res.json();
-                    setIsActive(data.isActive ?? true);
+                    setIsActive(data.isActive ?? false);
 
                     const topics: string[] = data.allowedTopics || [];
                     const presets = topics.filter(t => PRESET_TOPICS.some(p => p.id === t));
@@ -165,6 +165,11 @@ export function AutoBlogConfigSection() {
             </CardHeader>
 
             <CardContent className="p-6">
+                {!isActive && (
+                    <div className="mb-5 rounded-xl border border-amber-200 bg-amber-50/70 px-4 py-3 text-xs text-amber-900">
+                        <strong>Paused by design:</strong> Generic Dev.to coding tutorials attract fellow developers rather than paying buyers. Keep this paused to save AI tokens and use <strong>Case Studies</strong> + <code>/estimate</code> for buyer-intent conversion.
+                    </div>
+                )}
                 <form onSubmit={handleSave} className="space-y-6">
                     {/* Preset Topics */}
                     <div className="space-y-3">
