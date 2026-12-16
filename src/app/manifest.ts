@@ -7,11 +7,11 @@ export default function manifest(): MetadataRoute.Manifest {
         description: 'Neatline is a custom software agency specializing in Discord bots, mobile apps, backend APIs, and AI chatbots.',
         start_url: '/',
         display: 'standalone',
-        background_color: '#090a0f',
-        theme_color: '#3b82f6',
+        background_color: '#080e1a',
+        theme_color: '#080e1a',
         icons: [
             {
-                src: '/logo-brand.png',
+                src: '/icon-192.png',
                 sizes: '192x192',
                 type: 'image/png',
             },

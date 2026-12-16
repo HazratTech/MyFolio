@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LazyMotion, domAnimation, m, AnimatePresence } from "framer-motion";
 import { 
-    Menu, X, BookOpen, ChevronDown, Bot, Sparkles, Smartphone, Server, ArrowRight 
+    Menu, X, ChevronDown, Bot, Sparkles, Smartphone, Server, ArrowRight 
 } from "lucide-react";
 import Image from "next/image";
 import { HireMeModal } from "@/components/modals/HireMeModal";
@@ -91,25 +91,8 @@ export const Navbar = () => {
                         <Link href="/" className="hover:opacity-90 transition-opacity flex items-center gap-2.5">
                             <Image src="/icon.png" alt="Neatline Logo" width={28} height={28} className="h-7 w-7 object-contain" priority />
                             <span className={cn("text-xl font-bold font-heading tracking-tighter", isLightMode ? "text-slate-900" : "text-white")}>
-                                Relay<span className="text-primary">Works</span>
+                                Neat<span className="text-primary">line</span>
                             </span>
-                        </Link>
-                        <span className={isLightMode ? "text-slate-300" : "text-white/20"}>|</span>
-                        <Link 
-                            href="/blog" 
-                            className={cn(
-                                "flex items-center gap-1.5 text-xs px-2.5 py-0.5 rounded-full font-semibold transition-colors",
-                                pathname.startsWith("/blog")
-                                    ? isLightMode
-                                        ? "bg-blue-50 text-blue-700 border border-blue-200 font-bold"
-                                        : "bg-primary/20 text-primary border border-primary/40 font-bold"
-                                    : isLightMode
-                                        ? "bg-slate-100 text-slate-600 border border-slate-200 hover:bg-blue-50 hover:text-blue-600"
-                                        : "bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20"
-                            )}
-                        >
-                            <BookOpen className="w-3 h-3" />
-                            Blog
                         </Link>
                     </div>
 
@@ -274,15 +257,6 @@ export const Navbar = () => {
                             )}
                         >
                             About
-                        </Link>
-                        <Link
-                            href="/blog"
-                            className={cn(
-                                "text-sm font-medium transition-colors hover:text-primary py-1 px-1",
-                                pathname.startsWith("/blog") ? "text-primary font-semibold" : isLightMode ? "text-slate-600" : "text-[#dbdee1]"
-                            )}
-                        >
-                            Blog
                         </Link>
                         <Link
                             href="/contact"
@@ -462,15 +436,15 @@ export const Navbar = () => {
                                 About
                             </Link>
                             <Link
-                                href="/blog"
+                                href="/estimate"
                                 onClick={() => setIsMobileMenuOpen(false)}
                                 className={cn(
                                     "text-lg font-bold py-2 border-b",
                                     isLightMode ? "border-slate-200" : "border-white/5",
-                                    pathname.startsWith("/blog") ? "text-primary" : isLightMode ? "text-slate-900" : "text-white"
+                                    pathname === "/estimate" ? "text-primary" : isLightMode ? "text-slate-900" : "text-white"
                                 )}
                             >
-                                Blog
+                                Cost Estimator
                             </Link>
                             <Link
                                 href="/contact"

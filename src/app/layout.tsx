@@ -18,9 +18,6 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://neatline.dev"),
   alternates: {
     canonical: "https://neatline.dev",
-    types: {
-      "application/rss+xml": "https://neatline.dev/blog/feed.xml",
-    },
   },
   title: "Neatline — Production Mobile Apps, Scalable Backends & AI Systems",
   description: "Work directly with senior engineer Hazrat Ummar Shaikh. We engineer production-grade Android & KMP mobile apps, resilient cloud backends, and custom automations with verified code and transparent sprint milestones.",
@@ -39,7 +36,11 @@ export const metadata: Metadata = {
   authors: [{ name: "Neatline", url: "https://neatline.dev" }],
   creator: "Neatline",
   icons: {
-    icon: '/favicon-brand.ico',
+    icon: [
+      { url: '/favicon-brand.ico' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+    ],
+    apple: '/apple-touch-icon.png',
   },
   other: {
     "google-adsense-account": "ca-pub-2489956198626091"
@@ -99,10 +100,9 @@ const jsonLd = {
       "@id": "https://neatline.dev/#organization",
       "name": "Neatline",
       "alternateName": [
-        "Relay Works",
+        "Neatline",
         "neatline.dev",
-        "Relaywork",
-        "RelayWork"
+        "Neatline Studio"
       ],
       "url": "https://neatline.dev",
       "logo": {

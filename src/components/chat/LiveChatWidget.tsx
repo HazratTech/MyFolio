@@ -219,8 +219,8 @@ export const LiveChatWidget = () => {
                         >
                             <div className="flex items-center gap-3">
                                 <div className="relative">
-                                    <div className="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center shrink-0 border border-white/20">
-                                        <MessageSquare className="w-4 h-4 text-white" />
+                                    <div className="w-9 h-9 rounded-full bg-[#080e1a] flex items-center justify-center shrink-0 border border-white/25 overflow-hidden">
+                                        <img src="/logo-brand.png" alt="Neatline Avatar" className="w-9 h-9 object-cover" />
                                     </div>
                                     <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-400 border-2 border-blue-600 rounded-full" />
                                 </div>

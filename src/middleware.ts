@@ -17,11 +17,17 @@ export async function middleware(request: NextRequest) {
         pathname !== '/app-ads.txt' &&
         pathname !== '/ads.txt'
     ) {
+        const destPath = pathname === '/blog' || pathname.startsWith('/blog/') ? '/projects' : pathname;
         const targetUrl = new URL(
-            `${pathname}${request.nextUrl.search}`,
+            `${destPath}${request.nextUrl.search}`,
             'https://neatline.dev'
         );
         return NextResponse.redirect(targetUrl, 301);
+    }
+
+    // Redirect archived /blog routes cleanly to /projects
+    if (pathname === '/blog' || pathname.startsWith('/blog/')) {
+        return NextResponse.redirect(new URL('/projects', request.url), 301);
     }
 
     // Only run auth check on /admin routes

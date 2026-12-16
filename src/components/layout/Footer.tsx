@@ -55,7 +55,7 @@ export const Footer = async () => {
                                 className="h-8 w-8 object-contain" 
                             />
                             <span className="text-2xl font-black font-heading tracking-tight text-slate-950">
-                                Relay<span style={{ color: "#2563eb" }}>Works</span>
+                                Neat<span style={{ color: "#2563eb" }}>line</span>
                             </span>
                         </Link>
                         
@@ -132,44 +132,44 @@ export const Footer = async () => {
                         </ul>
                     </div>
 
-                    {/* Col 3: Flagship Architecture Guides (Internal Linking Engine) */}
+                    {/* Col 3: Specialized Client Tracks */}
                     <div style={{ flex: "1 1 200px", minWidth: "200px" }} className="space-y-4">
                         <div className="text-xs font-bold uppercase tracking-wider text-slate-900">
-                            Engineering Guides
+                            Client Solutions &amp; Tools
                         </div>
                         <ul className="space-y-2.5 text-xs text-slate-600">
                             <li>
-                                <Link href="/blog/fixing-android-native-crashes-in-react-native-app" className="hover:text-blue-600 transition-colors line-clamp-1">
-                                    Android Native Crashes in React Native
+                                <Link href="/estimate" className="hover:text-blue-600 transition-colors line-clamp-1 font-semibold text-blue-600">
+                                    Project Cost &amp; Scope Estimator
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/blog/five-bugs-in-my-llm-app-that-never-threw-an-error" className="hover:text-blue-600 transition-colors line-clamp-1">
-                                    5 Silent Bugs in Production LLMs
+                                <Link href="/discord-bot" className="hover:text-blue-600 transition-colors line-clamp-1">
+                                    Custom Discord &amp; Community Bots
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/blog/cloud-run-cpu-throttling-unraveling-serverless-performance-mysteries" className="hover:text-blue-600 transition-colors line-clamp-1">
-                                    Cloud Run CPU Throttling Mysteries
+                                <Link href="/mobile-app-development" className="hover:text-blue-600 transition-colors line-clamp-1">
+                                    Android &amp; KMP Mobile Apps
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/blog/mastering-discord-py-building-resilient-scalable-discord-bots" className="hover:text-blue-600 transition-colors line-clamp-1">
-                                    Resilient Discord Bots in Python
+                                <Link href="/ai-chatbot-development" className="hover:text-blue-600 transition-colors line-clamp-1">
+                                    AI Agents &amp; RAG Chatbots
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/blog/mastering-modern-android-architecture-a-practical-guide-for-robust-apps" className="hover:text-blue-600 transition-colors line-clamp-1">
-                                    Modern Android Architecture Guide
+                                <Link href="/projects" className="hover:text-blue-600 transition-colors line-clamp-1">
+                                    Shipped Production Projects
                                 </Link>
                             </li>
                             <li className="pt-1 flex items-center justify-between">
-                                <Link href="/blog" className="text-blue-600 hover:text-blue-700 font-semibold inline-flex items-center gap-1">
-                                    <span>All 50 Dispatches</span>
+                                <Link href="/contact" className="text-blue-600 hover:text-blue-700 font-semibold inline-flex items-center gap-1">
+                                    <span>Book Feasibility Call</span>
                                     <span aria-hidden="true">&rarr;</span>
                                 </Link>
                                 <Link href="/sitemap" className="text-slate-500 hover:text-blue-600 font-medium text-xs">
-                                    Archive
+                                    Index
                                 </Link>
                             </li>
                         </ul>

@@ -35,7 +35,6 @@ import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { QuickRedditSearchModal } from "@/components/admin/QuickRedditSearchModal";
 import { MultiPlatformScoutModal } from "@/components/admin/MultiPlatformScoutModal";
-import { OutreachAutopilotCard } from "@/components/admin/OutreachAutopilotCard";
 
 interface Lead {
     _id: string;
@@ -135,9 +134,6 @@ export default function LeadsAdminPage() {
     const [activePreset, setActivePreset] = useState<"technical" | "concise" | "caseStudy">("technical");
     const [isGeneratingPitch, setIsGeneratingPitch] = useState(false);
     const [recipientEmail, setRecipientEmail] = useState("");
-    const [zohoStatus, setZohoStatus] = useState<{ configured: boolean; senderEmail: string | null }>({ configured: false, senderEmail: null });
-    const [isSendingZoho, setIsSendingZoho] = useState(false);
-    const [zohoFeedback, setZohoFeedback] = useState<{ type: "success" | "error"; text: string } | null>(null);
     const [isSaving, setIsSaving] = useState(false);
     const [saveSuccess, setSaveSuccess] = useState(false);
     const [copiedField, setCopiedField] = useState<string | null>(null);
@@ -180,15 +176,6 @@ export default function LeadsAdminPage() {
     useEffect(() => {
         fetchLeads();
     }, [selectedCategory, selectedStatus, filterNewlyAdded, filterSprintOnly, sortBy]);
-
-    useEffect(() => {
-        fetch("/api/admin/email-status", { cache: "no-store" })
-            .then(r => r.ok ? r.json() : null)
-            .then(data => {
-                if (data) setZohoStatus({ configured: !!data.configured, senderEmail: data.senderEmail || null });
-            })
-            .catch(() => {});
-    }, []);
 
     const handleSearch = (e: React.FormEvent) => {
         e.preventDefault();
@@ -285,43 +272,6 @@ export default function LeadsAdminPage() {
         setActivePreset("technical");
         setActiveTab("edit");
         setSaveSuccess(false);
-        setZohoFeedback(null);
-    };
-
-    const handleSendLeadViaZoho = async () => {
-        if (!selectedLead) return;
-        if (!recipientEmail.trim()) {
-            setZohoFeedback({ type: "error", text: "Enter a recipient email address above before sending." });
-            return;
-        }
-        try {
-            setIsSendingZoho(true);
-            setZohoFeedback(null);
-            const res = await fetch(`/api/admin/leads/${selectedLead._id}/send`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    to: recipientEmail.trim(),
-                    subject: editableSubject,
-                    body: editableBody,
-                }),
-            });
-            const data = await res.json();
-            if (res.ok && data.success) {
-                setZohoFeedback({ type: "success", text: data.message || "Sent via Zoho Mail!" });
-                if (editableStatus === "New") {
-                    setEditableStatus("Contacted");
-                    updateLeadStatus(selectedLead._id, "Contacted");
-                }
-                fetchLeads(true);
-            } else {
-                setZohoFeedback({ type: "error", text: data.error || "Failed to send via Zoho Mail" });
-            }
-        } catch (err: any) {
-            setZohoFeedback({ type: "error", text: err.message || "Network error sending via Zoho Mail" });
-        } finally {
-            setIsSendingZoho(false);
-        }
     };
 
     // Dynamic Tone / Preset Generator
@@ -592,9 +542,6 @@ export default function LeadsAdminPage() {
                     </button>
                 </div>
             )}
-
-            {/* Automated Daily Outreach Autopilot */}
-            <OutreachAutopilotCard channel="leads" onActionComplete={() => fetchLeads(true)} />
 
             {/* Metrics Ribbon (Attio / Axiom Clean High-Contrast Enterprise Cards) */}
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
@@ -1185,41 +1132,20 @@ export default function LeadsAdminPage() {
 
                                 {activeTab === "edit" ? (
                                     <>
-                                        {/* Recipient Email & Zoho Status */}
+                                        {/* Contact Reference (Direct Signal Only) */}
                                         <div className="space-y-1">
-                                            <div className="flex items-center justify-between gap-2">
-                                                <label className="text-xs font-semibold text-slate-900 flex items-center gap-1.5">
-                                                    <Mail className="w-3 h-3 text-blue-600" />
-                                                    <span>Recipient Email (To)</span>
-                                                </label>
-                                                {zohoStatus.configured ? (
-                                                    <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                                        Zoho Mail Ready: {zohoStatus.senderEmail}
-                                                    </span>
-                                                ) : (
-                                                    <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
-                                                        Zoho SMTP not configured in .env.local
-                                                    </span>
-                                                )}
-                                            </div>
+                                            <label className="text-xs font-semibold text-slate-900 flex items-center gap-1.5">
+                                                <Mail className="w-3 h-3 text-blue-600" />
+                                                <span>Contact Email / Handle</span>
+                                            </label>
                                             <Input
                                                 type="email"
-                                                placeholder="Enter recipient email address..."
+                                                placeholder="Optional contact email..."
                                                 value={recipientEmail}
                                                 onChange={(e) => setRecipientEmail(e.target.value)}
                                                 className="h-9 text-xs rounded-xl font-mono bg-white border-slate-300"
                                             />
                                         </div>
-
-                                        {zohoFeedback && (
-                                            <div className={`p-2.5 rounded-xl text-xs font-medium border ${
-                                                zohoFeedback.type === "success"
-                                                    ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-                                                    : "bg-rose-50 border-rose-200 text-rose-800"
-                                            }`}>
-                                                {zohoFeedback.text}
-                                            </div>
-                                        )}
 
                                         {/* Editable Subject */}
                                         <div className="space-y-1">
@@ -1474,20 +1400,6 @@ export default function LeadsAdminPage() {
                                             </Button>
                                         </a>
                                     ) : null}
-
-                                    <Button
-                                        type="button"
-                                        onClick={handleSendLeadViaZoho}
-                                        disabled={isSendingZoho}
-                                        className="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs h-8 px-4 rounded-xl shadow-xs flex items-center gap-1.5 cursor-pointer"
-                                    >
-                                        {isSendingZoho ? (
-                                            <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                                        ) : (
-                                            <Send className="w-3.5 h-3.5" />
-                                        )}
-                                        <span>{isSendingZoho ? "Sending..." : "Send via Zoho Mail"}</span>
-                                    </Button>
                                 </div>
                             </div>
                         </div>

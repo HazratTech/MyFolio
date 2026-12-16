@@ -533,7 +533,7 @@ export const DiscordBotLanding = () => {
                                             Over the past <strong>4+ years</strong>, I have specialized as a dedicated software engineer constructing custom Discord automation platforms, high-throughput webhook routers, and payment gatekeepers.
                                         </p>
                                         <p className="text-slate-600 mt-2 text-sm leading-relaxed">
-                                            Every bot is engineered with modular Cogs, async SQLite/PostgreSQL/MongoDB backends, and full Linux VPS deployment setups. Explore my architectural deep dives on the <a href="/blog" className="text-blue-600 font-bold hover:underline">technical blog</a> or inspect my public work on <a href="https://github.com/ihazratummar" target="_blank" rel="noreferrer" className="text-blue-600 font-bold hover:underline">GitHub</a>.
+                                            Every bot is engineered with modular Cogs, async SQLite/PostgreSQL/MongoDB backends, and full Linux VPS deployment setups. Explore shipped builds in my <a href="/projects" className="text-blue-600 font-bold hover:underline">projects showcase</a> or inspect my public work on <a href="https://github.com/ihazratummar" target="_blank" rel="noreferrer" className="text-blue-600 font-bold hover:underline">GitHub</a>.
                                         </p>
                                     </div>
                                     <div className="flex flex-wrap gap-2.5 pt-1">
@@ -809,7 +809,7 @@ export const DiscordBotLanding = () => {
                                             <div className="space-y-1.5 flex-1">
                                                 <div className="flex items-center gap-2">
                                                     <span className="font-bold text-sm text-slate-900">
-                                                        {msg.sender === "user" ? "ClientAdmin#0001" : "RelayBot"}
+                                                        {msg.sender === "user" ? "ClientAdmin#0001" : "NeatBot"}
                                                     </span>
                                                     {msg.sender === "bot" && (
                                                         <span style={{ backgroundColor: "#2563eb", color: "#ffffff" }} className="text-[9px] px-1.5 py-0.5 rounded font-black uppercase tracking-wider">

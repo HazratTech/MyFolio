@@ -88,7 +88,7 @@ export const TechDNA = () => {
                     >
                         <h3 className="text-sm font-semibold text-white mb-2">About Neatline</h3>
                         <p className="text-xs text-[#949ba4] leading-relaxed">
-                            Neatline (also searched as Relay Works, Relaywork, RelayWork, Neatline, neatline, relaywork, or Realy Works / realyworks) is a specialized software agency delivering custom Discord bot development, automated backends, and full-stack solutions. By partnering with our team, you get secure, high-performance integrations tailored specifically to optimize your community workflows.
+                            Neatline (neatline.dev) is a specialized software engineering studio founded by Hazrat Ummar Shaikh, delivering custom Discord &amp; Telegram bot development, offline-first Android apps, automated backends, and full-stack AI solutions with clean code handover from day one.
                         </p>
                     </m.div>
                 </LazyMotion>

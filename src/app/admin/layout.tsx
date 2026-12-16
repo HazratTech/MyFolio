@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import {
     LayoutDashboard,
@@ -12,10 +13,8 @@ import {
     User,
     Menu,
     FileText,
-    Command,
     Image as ImageIcon,
     Globe,
-    Handshake,
     Receipt,
     ArrowRightLeft,
     Users,
@@ -43,7 +42,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         }
     }, [pathname]);
 
-    // Don't show layout on login page
     if (pathname === "/admin/login") {
         return <>{children}</>;
     }
@@ -71,18 +69,15 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             ],
         },
         {
-            label: "Outreach & Pipeline",
+            label: "Client Acquisition",
             items: [
-                { name: "Lead Radar", href: "/admin/leads", icon: Target },
-                { name: "Shopify Partners", href: "/admin/partners", icon: Handshake },
+                { name: "Live Signals", href: "/admin/leads", icon: Target },
             ],
         },
         {
-            label: "Portfolio & Content",
+            label: "Portfolio & Brand",
             items: [
                 { name: "Projects", href: "/admin/projects", icon: FolderKanban },
-                { name: "Blog Posts", href: "/admin/blog", icon: FileText },
-                { name: "Categories", href: "/admin/categories", icon: Command },
                 { name: "Media", href: "/admin/media", icon: ImageIcon },
                 { name: "Testimonials", href: "/admin/testimonials", icon: MessageSquare },
                 { name: "Socials", href: "/admin/socials", icon: User },
@@ -95,8 +90,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <div className="flex flex-col h-full bg-white text-slate-900">
             <div className="px-5 py-5 border-b border-slate-200/80 flex items-center justify-between">
                 <div>
-                    <Link href="/" className="text-xl font-bold font-heading tracking-tight text-slate-950">
-                        Relay<span className="text-blue-600">Works</span>
+                    <Link href="/" className="inline-flex items-center gap-2 text-xl font-bold font-heading tracking-tight text-slate-950">
+                        <Image src="/icon.png" alt="Neatline Logo" width={22} height={22} className="w-5 h-5 object-contain" />
+                        <span>
+                            Neat<span className="text-blue-600">line</span>
+                        </span>
                     </Link>
                     <p className="text-[11px] text-slate-500 mt-0.5 font-medium">Operations &amp; Finance OS</p>
                 </div>
@@ -142,8 +140,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
             <div className="p-3 border-t border-slate-200/80">
                 <div className="flex items-center gap-2.5 px-3 py-2 mb-2 rounded-lg bg-slate-50 border border-slate-200/80">
-                    <div className="w-7 h-7 rounded-full bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-700 shrink-0">
-                        <User className="w-3.5 h-3.5" />
+                    <div className="w-7 h-7 rounded-full bg-[#080e1a] flex items-center justify-center overflow-hidden shrink-0">
+                        <Image src="/logo-brand.png" alt="Neatline Avatar" width={28} height={28} className="w-7 h-7 object-cover" />
                     </div>
                     <div className="overflow-hidden">
                         <p className="text-xs font-semibold text-slate-900 truncate">Admin</p>
@@ -166,8 +164,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <div className="flex h-screen bg-slate-50 overflow-hidden text-slate-900">
             {/* Mobile Header & Sidebar */}
             <div className="md:hidden fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 p-4 flex items-center justify-between">
-                <Link href="/" className="text-xl font-bold font-heading tracking-tighter text-slate-950">
-                    Relay<span className="text-blue-600">Works</span>
+                <Link href="/" className="inline-flex items-center gap-2 text-xl font-bold font-heading tracking-tighter text-slate-950">
+                    <Image src="/icon.png" alt="Neatline Logo" width={22} height={22} className="w-5 h-5 object-contain" />
+                    <span>
+                        Neat<span className="text-blue-600">line</span>
+                    </span>
                 </Link>
                 <Sheet open={isMobileOpen} onOpenChange={setIsMobileOpen}>
                     <SheetTrigger asChild>
