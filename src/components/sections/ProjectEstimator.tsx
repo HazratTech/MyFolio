@@ -15,15 +15,15 @@ import {
   ExternalLink,
   Loader2,
 } from "lucide-react";
+import { usePricingConfig } from "@/lib/usePricingConfig";
+import { AddonKey, TrackKey } from "@/lib/pricing";
 
-type ServiceKey = "discord" | "mobile" | "ai" | "backend";
+type ServiceKey = TrackKey;
 
-interface ServiceSpec {
+interface ServiceMeta {
   id: ServiceKey;
   label: string;
   tagline: string;
-  minUsd: number;
-  maxUsd: number;
   minWeeks: number;
   maxWeeks: number;
   monthlyOps: string;
@@ -32,13 +32,11 @@ interface ServiceSpec {
   icon: React.ComponentType<{ className?: string }>;
 }
 
-const SERVICES: ServiceSpec[] = [
+const SERVICES_META: ServiceMeta[] = [
   {
     id: "discord",
     label: "Discord / Telegram Bot",
     tagline: "Economy, shop, moderation, payouts, role gates & dashboards",
-    minUsd: 125,
-    maxUsd: 250,
     minWeeks: 1,
     maxWeeks: 1.5,
     monthlyOps: "~$4/mo Hetzner VPS",
@@ -50,12 +48,10 @@ const SERVICES: ServiceSpec[] = [
     id: "mobile",
     label: "Android / KMP Mobile App",
     tagline: "Native Kotlin, Jetpack Compose, offline-first SQLDelight & iOS KMP",
-    minUsd: 350,
-    maxUsd: 700,
     minWeeks: 2,
     maxWeeks: 3,
     monthlyOps: "$0 offline-first · $5–15/mo API",
-    proofLabel: "See ZeroLedger & OneDrop Android apps",
+    proofLabel: "See KarigoJobs, ZeroLedger & OneDrop Android apps",
     proofHref: "/mobile-app-development",
     icon: Smartphone,
   },
@@ -63,8 +59,6 @@ const SERVICES: ServiceSpec[] = [
     id: "ai",
     label: "AI Agent & RAG Chatbot",
     tagline: "Guardrailed LLM workflows, Shopify/CRM support, knowledge retrieval",
-    minUsd: 150,
-    maxUsd: 400,
     minWeeks: 1,
     maxWeeks: 2,
     monthlyOps: "~$3–10/mo OpenAI / Gemini API",
@@ -76,8 +70,6 @@ const SERVICES: ServiceSpec[] = [
     id: "backend",
     label: "Backend API / Scraper / Automation",
     tagline: "FastAPI, Ktor, MongoDB/Redis pipelines, webhooks & custom ETL",
-    minUsd: 150,
-    maxUsd: 300,
     minWeeks: 1,
     maxWeeks: 2,
     monthlyOps: "$5–12/mo Docker / DB",
@@ -87,59 +79,48 @@ const SERVICES: ServiceSpec[] = [
   },
 ];
 
-interface FeatureAddon {
-  id: string;
+interface AddonMeta {
+  id: AddonKey;
   label: string;
   detail: string;
-  minUsd: number;
-  maxUsd: number;
   extraWeeks: number;
 }
 
-const ADDONS: FeatureAddon[] = [
+const ADDONS_META: AddonMeta[] = [
   {
     id: "payments",
     label: "Stripe / Crypto Payments & Webhooks",
     detail: "Automated checkout, subscriptions, escrow or payout ledger",
-    minUsd: 75,
-    maxUsd: 150,
     extraWeeks: 0.5,
   },
   {
     id: "dashboard",
     label: "Admin Web Dashboard",
     detail: "Next.js control panel for managing users, orders & analytics",
-    minUsd: 100,
-    maxUsd: 225,
     extraWeeks: 1,
   },
   {
     id: "offline",
     label: "Offline-First Sync / Biometric Auth",
     detail: "Local SQLite/Room persistence with encrypted cloud delta sync",
-    minUsd: 75,
-    maxUsd: 175,
     extraWeeks: 0.5,
   },
   {
     id: "integrations",
     label: "Third-Party APIs / Scraping Pipelines",
     detail: "Shopify, Discord, Google Workspace, Slack, or live feed ingestion",
-    minUsd: 75,
-    maxUsd: 150,
     extraWeeks: 0.5,
   },
   {
     id: "express",
     label: "7-Day Priority Sprint Delivery",
     detail: "Dedicated fast-track delivery with daily builds & TestFlight/APK drops",
-    minUsd: 100,
-    maxUsd: 175,
     extraWeeks: -0.5,
   },
 ];
 
 export default function ProjectEstimator() {
+  const { config: pricing } = usePricingConfig();
   const [selectedService, setSelectedService] = useState<ServiceKey>("discord");
   const [selectedAddons, setSelectedAddons] = useState<string[]>(["payments"]);
   const [clientName, setClientName] = useState("");
@@ -149,6 +130,24 @@ export default function ProjectEstimator() {
   const [sending, setSending] = useState(false);
   const [sentSuccess, setSentSuccess] = useState(false);
   const [submitError, setSubmitError] = useState("");
+
+  const SERVICES = useMemo(
+    () =>
+      SERVICES_META.map((m) => ({
+        ...m,
+        ...pricing.tracks[m.id],
+      })),
+    [pricing]
+  );
+
+  const ADDONS = useMemo(
+    () =>
+      ADDONS_META.map((m) => ({
+        ...m,
+        ...pricing.addons[m.id],
+      })),
+    [pricing]
+  );
 
   const activeService = SERVICES.find((s) => s.id === selectedService) || SERVICES[0];
 
@@ -173,7 +172,7 @@ export default function ProjectEstimator() {
       maxWeeks: Math.max(1, Number(maxW.toFixed(1))),
       chosenAddons,
     };
-  }, [activeService, selectedAddons]);
+  }, [activeService, selectedAddons, ADDONS]);
 
   const toggleAddon = (id: string) => {
     setSelectedAddons((prev) =>
@@ -424,13 +423,12 @@ ${notes.trim() ? `\nProject Notes: ${notes.trim()}` : ""}`;
               </div>
             </div>
 
-            <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-xs space-y-1">
+            <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-xs space-y-1.5">
               <div className="font-semibold text-slate-800">
-                Transparent Monthly Operating Cost
+                Transparent Monthly Operating Cost &amp; B2B Safeguards
               </div>
-              <div className="text-slate-600">
-                {activeService.monthlyOps} · Plus <strong>30 days free bug fixes</strong>{" "}
-                after launch.
+              <div className="text-slate-600 leading-relaxed">
+                {activeService.monthlyOps} · <strong>30 days free bug fixes</strong> after launch · Mutual NDA ready &amp; formal GST/Export LUT invoicing included.
               </div>
             </div>
 

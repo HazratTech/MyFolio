@@ -41,6 +41,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { trackEvent } from "@/lib/analytics";
+import { usePricingConfig } from "@/lib/usePricingConfig";
+import { formatInr } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
 
 // --- Types & Data ---
@@ -346,6 +348,7 @@ const comparisonData = [
 
 const sprintPricing = [
     {
+        tierKey: "minUsd" as const,
         name: "Starter Assistant Sprint",
         usdPrice: "$350",
         inrPrice: "₹29,000",
@@ -363,6 +366,7 @@ const sprintPricing = [
         highlighted: false,
     },
     {
+        tierKey: "growthUsd" as const,
         name: "Growth Automation Sprint",
         badge: "Most Selected for Businesses",
         usdPrice: "$750",
@@ -383,6 +387,7 @@ const sprintPricing = [
         highlighted: true,
     },
     {
+        tierKey: "enterpriseUsd" as const,
         name: "Enterprise Agent Architecture",
         usdPrice: "$1,600+",
         inrPrice: "₹1,32,000+",
@@ -595,6 +600,7 @@ export const AIChatbotLanding = () => {
     const [selectedScenarioIndex, setSelectedScenarioIndex] = useState(0);
     const [currency, setCurrency] = useState<"USD" | "INR">("USD");
     const [openFaq, setOpenFaq] = useState<number | null>(0);
+    const { config: pricing } = usePricingConfig();
 
     useEffect(() => {
         document.documentElement.classList.remove("dark");
@@ -1121,7 +1127,13 @@ export const AIChatbotLanding = () => {
 
                                         <div className="mt-4 flex items-baseline gap-2">
                                             <span className="font-heading text-4xl font-extrabold text-slate-950">
-                                                {currency === "USD" ? tier.usdPrice : tier.inrPrice}
+                                                {(() => {
+                                                    const usd = pricing.tracks.ai[tier.tierKey];
+                                                    const suffix = tier.tierKey === "enterpriseUsd" ? "+" : "";
+                                                    return currency === "USD"
+                                                        ? `$${usd.toLocaleString()}${suffix}`
+                                                        : `${formatInr(usd, pricing.usdToInr)}${suffix}`;
+                                                })()}
                                             </span>
                                             <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
                                                 One-Time Sprint

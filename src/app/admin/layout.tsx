@@ -19,6 +19,7 @@ import {
     ArrowRightLeft,
     Users,
     FileArchive,
+    DollarSign,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -77,6 +78,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         {
             label: "Portfolio & Brand",
             items: [
+                { name: "Services & Pricing", href: "/admin/services", icon: DollarSign },
                 { name: "Projects", href: "/admin/projects", icon: FolderKanban },
                 { name: "Media", href: "/admin/media", icon: ImageIcon },
                 { name: "Testimonials", href: "/admin/testimonials", icon: MessageSquare },

@@ -5,9 +5,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Plus, Pencil, Trash2, X } from "lucide-react";
+import { Plus, Pencil, Trash2, X, DollarSign, Save, Loader2, CheckCircle2 } from "lucide-react";
 import * as LucideIcons from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { DEFAULT_PRICING_CONFIG, PricingConfigData, TrackKey, AddonKey } from "@/lib/pricing";
 
 interface Service {
     _id: string;
@@ -25,10 +26,64 @@ export default function ServicesAdmin() {
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [currentService, setCurrentService] = useState<Partial<Service>>({ features: [] });
     const [newFeature, setNewFeature] = useState("");
+    const [pricing, setPricing] = useState<PricingConfigData>(DEFAULT_PRICING_CONFIG);
+    const [savingPricing, setSavingPricing] = useState(false);
+    const [pricingSaved, setPricingSaved] = useState(false);
 
     useEffect(() => {
         fetchServices();
+        fetch("/api/pricing")
+            .then((r) => (r.ok ? r.json() : null))
+            .then((data) => {
+                if (data?.tracks && data?.addons) setPricing(data);
+            })
+            .catch(() => {});
     }, []);
+
+    const updateTrackField = (track: TrackKey, field: "minUsd" | "maxUsd" | "growthUsd" | "enterpriseUsd", value: string) => {
+        const parsed = Math.max(0, Number(value) || 0);
+        setPricing((prev) => ({
+            ...prev,
+            tracks: {
+                ...prev.tracks,
+                [track]: { ...prev.tracks[track], [field]: parsed },
+            },
+        }));
+    };
+
+    const updateAddonField = (addon: AddonKey, field: "minUsd" | "maxUsd", value: string) => {
+        const parsed = Math.max(0, Number(value) || 0);
+        setPricing((prev) => ({
+            ...prev,
+            addons: {
+                ...prev.addons,
+                [addon]: { ...prev.addons[addon], [field]: parsed },
+            },
+        }));
+    };
+
+    const handleSavePricing = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setSavingPricing(true);
+        setPricingSaved(false);
+        try {
+            const res = await fetch("/api/pricing", {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(pricing),
+            });
+            if (res.ok) {
+                const payload = await res.json();
+                if (payload?.data) setPricing(payload.data);
+                setPricingSaved(true);
+                setTimeout(() => setPricingSaved(false), 3000);
+            }
+        } catch (err) {
+            console.error("Failed to save pricing config", err);
+        } finally {
+            setSavingPricing(false);
+        }
+    };
 
     const fetchServices = async () => {
         try {
@@ -113,14 +168,101 @@ export default function ServicesAdmin() {
     if (loading) return <div>Loading...</div>;
 
     return (
-        <div className="space-y-6">
-            <div className="flex justify-between items-center">
-                <h1 className="text-3xl font-bold font-heading">Services</h1>
-                <Button onClick={openNewDialog} className="bg-primary hover:bg-primary/90 text-white">
+        <div className="space-y-8">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h1 className="text-3xl font-bold font-heading text-slate-950">Services &amp; Live Pricing</h1>
+                    <p className="text-sm text-slate-500 mt-1">
+                        Control starting rates for /estimate, /services, and dedicated landing pages from one place.
+                    </p>
+                </div>
+                <Button onClick={openNewDialog} style={{ backgroundColor: "#2563eb", color: "#ffffff" }} className="hover:opacity-90 text-white shrink-0">
                     <Plus className="w-4 h-4 mr-2" />
                     Add Service
                 </Button>
             </div>
+
+            {/* Live Pricing Matrix & Cost Estimator Controls */}
+            <form onSubmit={handleSavePricing} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                    <div className="flex items-center gap-2.5">
+                        <div className="p-2 rounded-xl bg-blue-50 border border-blue-100 text-blue-600">
+                            <DollarSign className="w-5 h-5" />
+                        </div>
+                        <div>
+                            <h2 className="text-lg font-bold text-slate-950 font-heading">Estimator &amp; Track Rates (USD)</h2>
+                            <p className="text-xs text-slate-500">Syncs live across /estimate, /services, /discord-bot, /mobile-app-development, and /ai-chatbot-development.</p>
+                        </div>
+                    </div>
+                    <div className="flex items-center gap-3">
+                        <label className="text-xs font-semibold text-slate-600 flex items-center gap-2">
+                            <span>USD→INR Rate:</span>
+                            <Input
+                                type="number"
+                                value={pricing.usdToInr}
+                                onChange={(e) => setPricing((p) => ({ ...p, usdToInr: Number(e.target.value) || 84 }))}
+                                className="w-20 h-9 text-xs font-mono bg-slate-50 border-slate-200"
+                            />
+                        </label>
+                        <Button type="submit" disabled={savingPricing} style={{ backgroundColor: "#0f172a", color: "#ffffff" }} className="h-9 px-4 text-xs font-semibold rounded-xl">
+                            {savingPricing ? <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" /> : pricingSaved ? <CheckCircle2 className="w-3.5 h-3.5 mr-1.5 text-emerald-400" /> : <Save className="w-3.5 h-3.5 mr-1.5" />}
+                            {pricingSaved ? "Saved Live!" : "Save Pricing"}
+                        </Button>
+                    </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {([
+                        ["discord", "Discord / Telegram Bot"],
+                        ["mobile", "Mobile App (Android / KMP)"],
+                        ["ai", "AI Agent & RAG Chatbot"],
+                        ["backend", "Backend API / Automation"],
+                    ] as [TrackKey, string][]).map(([key, label]) => (
+                        <div key={key} className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-3">
+                            <div className="text-xs font-bold uppercase tracking-wider text-slate-800">{label}</div>
+                            <div className="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label className="text-[11px] text-slate-500 block mb-1">Starter Min ($)</label>
+                                    <Input type="number" value={pricing.tracks[key].minUsd} onChange={(e) => updateTrackField(key, "minUsd", e.target.value)} className="h-8 text-xs font-mono bg-white" />
+                                </div>
+                                <div>
+                                    <label className="text-[11px] text-slate-500 block mb-1">Starter Max ($)</label>
+                                    <Input type="number" value={pricing.tracks[key].maxUsd} onChange={(e) => updateTrackField(key, "maxUsd", e.target.value)} className="h-8 text-xs font-mono bg-white" />
+                                </div>
+                                <div>
+                                    <label className="text-[11px] text-slate-500 block mb-1">Growth Tier ($)</label>
+                                    <Input type="number" value={pricing.tracks[key].growthUsd} onChange={(e) => updateTrackField(key, "growthUsd", e.target.value)} className="h-8 text-xs font-mono bg-white" />
+                                </div>
+                                <div>
+                                    <label className="text-[11px] text-slate-500 block mb-1">Enterprise ($+)</label>
+                                    <Input type="number" value={pricing.tracks[key].enterpriseUsd} onChange={(e) => updateTrackField(key, "enterpriseUsd", e.target.value)} className="h-8 text-xs font-mono bg-white" />
+                                </div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+
+                <div>
+                    <div className="text-xs font-bold uppercase tracking-wider text-slate-600 mb-3">Estimator Module Add-Ons (USD)</div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                        {([
+                            ["payments", "Payments / Escrow"],
+                            ["dashboard", "Admin Web Panel"],
+                            ["offline", "Offline Sync / Auth"],
+                            ["integrations", "APIs / Scraping"],
+                            ["express", "7-Day Express"],
+                        ] as [AddonKey, string][]).map(([key, label]) => (
+                            <div key={key} className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+                                <div className="text-xs font-semibold text-slate-800">{label}</div>
+                                <div className="grid grid-cols-2 gap-1.5">
+                                    <Input type="number" aria-label={`${label} min`} value={pricing.addons[key].minUsd} onChange={(e) => updateAddonField(key, "minUsd", e.target.value)} className="h-8 text-xs font-mono bg-white" />
+                                    <Input type="number" aria-label={`${label} max`} value={pricing.addons[key].maxUsd} onChange={(e) => updateAddonField(key, "maxUsd", e.target.value)} className="h-8 text-xs font-mono bg-white" />
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </form>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 {services.map((service) => (

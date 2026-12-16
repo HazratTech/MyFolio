@@ -13,6 +13,8 @@ import {
     ExternalLink, Github, Wifi, WifiOff, ShieldCheck, Play, ArrowUpRight
 } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { usePricingConfig } from "@/lib/usePricingConfig";
+import { formatInr } from "@/lib/pricing";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -92,6 +94,7 @@ export const MobileAppLanding = () => {
 
     // Currency Toggle
     const [currency, setCurrency] = useState<"USD" | "INR">("USD");
+    const { config: pricing } = usePricingConfig();
 
     // Active project showcase
     const [activeProject, setActiveProject] = useState<string>("karigo");
@@ -599,7 +602,9 @@ export const MobileAppLanding = () => {
                                     </p>
                                     <div className="text-xs text-slate-400 uppercase tracking-wider mb-1 font-semibold">Starting from</div>
                                     <div className="text-3xl font-black font-heading text-slate-950 mb-1">
-                                        {currency === "USD" ? "$490" : "₹39,000"}
+                                        {currency === "USD"
+                                            ? `$${pricing.tracks.mobile.minUsd.toLocaleString()}`
+                                            : formatInr(pricing.tracks.mobile.minUsd, pricing.usdToInr)}
                                     </div>
                                     <div className="text-xs text-slate-500 mb-6">Fixed sprint milestone • 1-2 weeks</div>
                                     
@@ -654,7 +659,9 @@ export const MobileAppLanding = () => {
                                     </p>
                                     <div className="text-xs text-slate-400 uppercase tracking-wider mb-1 font-semibold">Starting from</div>
                                     <div className="text-3xl font-black font-heading text-slate-950 mb-1">
-                                        {currency === "USD" ? "$1,290" : "₹99,000"}
+                                        {currency === "USD"
+                                            ? `$${pricing.tracks.mobile.growthUsd.toLocaleString()}`
+                                            : formatInr(pricing.tracks.mobile.growthUsd, pricing.usdToInr)}
                                     </div>
                                     <div className="text-xs text-slate-500 mb-6">Milestone-based sprints • Iterative delivery</div>
                                     

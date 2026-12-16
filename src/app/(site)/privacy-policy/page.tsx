@@ -58,22 +58,9 @@ export default function PrivacyPolicy() {
                 </section>
 
                 <section>
-                    <h2 className="text-2xl font-bold text-foreground mb-4">5. Google AdSense & Advertising Cookies</h2>
+                    <h2 className="text-2xl font-bold text-foreground mb-4">5. Analytics &amp; Measurement</h2>
                     <p>
-                        This website uses Google AdSense, a third-party advertising service provided by Google LLC. 
-                        Google AdSense uses cookies to serve interest-based advertisements to users based on their visits to this website 
-                        and other sites across the Internet.
-                    </p>
-                    <p className="mt-2">
-                        Google's use of advertising cookies enables it and its partners to serve targeted ads based on your web browsing history. 
-                        You can opt out of personalized advertising at any time by visiting the 
-                        <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline mx-1">
-                            Google Ads Settings
-                        </a> 
-                        page. Alternatively, you can opt out of third-party vendors' cookies for personalized advertising by visiting 
-                        <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline ml-1">
-                            www.aboutads.info
-                        </a>.
+                        This website uses first-party privacy preferences and Google Analytics to understand aggregate site traffic, popular engineering pages, and performance. No third-party display advertisements or ad networks are run on Neatline.
                     </p>
                 </section>
 

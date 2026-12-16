@@ -70,7 +70,7 @@ export const Footer = async () => {
                                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                                     <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                                 </span>
-                                <span>Accepting Projects · Q4 Sprints Available</span>
+                                <span>Accepting Projects · Active Sprints Open</span>
                             </div>
                         </div>
 
@@ -209,8 +209,8 @@ export const Footer = async () => {
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/#pricing" className="hover:text-blue-600 transition-colors whitespace-nowrap">
-                                    Sprint Pricing Matrix
+                                <Link href="/services#sprints" className="hover:text-blue-600 transition-colors whitespace-nowrap">
+                                    Sprint Packages &amp; Rates
                                 </Link>
                             </li>
                         </ul>

@@ -50,7 +50,7 @@ const featuresByService: Record<string, string[]> = {
     "ai-chatbot": ["Website Chatbot", "WhatsApp Automation", "Lead Qualification", "Appointment Booking", "Human Handoff", "CRM Integration", "Knowledge Base Answers", "Analytics Dashboard"],
 };
 
-const budgetOptions = ["< $100", "$100 – $300", "$300 – $1,000", "$1,000+", "Not sure yet"];
+const budgetOptions = ["$150 – $400", "$400 – $1,000", "$1,000 – $3,000", "$3,000+", "Not sure — help me scope"];
 const timelineOptions = ["ASAP / Rush", "1–2 Weeks", "2–4 Weeks", "1–2 Months", "Flexible"];
 
 export const QuoteWizard = () => {
@@ -113,7 +113,7 @@ export const QuoteWizard = () => {
         };
 
         try {
-            const res = await fetch("/api/discord/webhook", {
+            const res = await fetch("/api/contact", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ embeds: [embed] }),

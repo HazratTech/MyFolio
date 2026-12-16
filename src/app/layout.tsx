@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
-import { GoogleAdSense } from "@/components/analytics/GoogleAdSense";
 import { FacebookPixelRouteTracker } from "@/components/analytics/FacebookPixel";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { CookieConsent } from "@/components/layout/CookieConsent";
@@ -41,9 +40,6 @@ export const metadata: Metadata = {
       { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
     ],
     apple: '/apple-touch-icon.png',
-  },
-  other: {
-    "google-adsense-account": "ca-pub-2489956198626091"
   },
 
   openGraph: {
@@ -242,7 +238,6 @@ export default function RootLayout({
           />
         </noscript>
         <GoogleAnalytics gaId="GTM-N5GM8WR2" />
-        <GoogleAdSense />
         <FacebookPixelRouteTracker />
         <Suspense fallback={null}>
           <TopProgressBar />

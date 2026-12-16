@@ -11,6 +11,8 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { QuoteWizard } from "@/components/sections/QuoteWizard";
+import { usePricingConfig } from "@/lib/usePricingConfig";
+import { formatInr } from "@/lib/pricing";
 
 const architectureNodes = [
     {
@@ -79,6 +81,7 @@ export const ServicesLanding = () => {
 
     // Currency Switcher State
     const [currency, setCurrency] = useState<"USD" | "INR">("USD");
+    const { config: pricing } = usePricingConfig();
 
     // Architecture Node State
     const [activeNode, setActiveNode] = useState<string>("app");
@@ -233,7 +236,9 @@ export const ServicesLanding = () => {
                                 <div className="pt-6 border-t border-slate-200 flex items-center justify-between">
                                     <div>
                                         <div className="text-[11px] text-slate-400 font-semibold uppercase">Sprint Milestones</div>
-                                        <div className="text-base font-black font-heading text-slate-950">Starting from $490 / ₹39,000</div>
+                                        <div className="text-base font-black font-heading text-slate-950">
+                                            Starting from ${pricing.tracks.mobile.minUsd.toLocaleString()} / {formatInr(pricing.tracks.mobile.minUsd, pricing.usdToInr)}
+                                        </div>
                                     </div>
                                     <Link href="/mobile-app-development">
                                         <Button 
@@ -286,7 +291,9 @@ export const ServicesLanding = () => {
                                 <div className="pt-6 border-t border-slate-200 flex items-center justify-between">
                                     <div>
                                         <div className="text-[11px] text-slate-400 font-semibold uppercase">Sprint Milestones</div>
-                                        <div className="text-base font-black font-heading text-slate-950">Starting from $350 / ₹29,000</div>
+                                        <div className="text-base font-black font-heading text-slate-950">
+                                            Starting from ${pricing.tracks.ai.minUsd.toLocaleString()} / {formatInr(pricing.tracks.ai.minUsd, pricing.usdToInr)}
+                                        </div>
                                     </div>
                                     <Link href="/ai-chatbot-development">
                                         <Button 
@@ -339,7 +346,9 @@ export const ServicesLanding = () => {
                                 <div className="pt-6 border-t border-slate-200 flex items-center justify-between">
                                     <div>
                                         <div className="text-[11px] text-slate-400 font-semibold uppercase">Sprint Milestones</div>
-                                        <div className="text-base font-black font-heading text-slate-950">Starting from $149 / ₹12,000</div>
+                                        <div className="text-base font-black font-heading text-slate-950">
+                                            Starting from ${pricing.tracks.discord.minUsd.toLocaleString()} / {formatInr(pricing.tracks.discord.minUsd, pricing.usdToInr)}
+                                        </div>
                                     </div>
                                     <Link href="/discord-bot">
                                         <Button 
@@ -392,7 +401,9 @@ export const ServicesLanding = () => {
                                 <div className="pt-6 border-t border-slate-200 flex items-center justify-between">
                                     <div>
                                         <div className="text-[11px] text-slate-400 font-semibold uppercase">Sprint Milestones</div>
-                                        <div className="text-base font-black font-heading text-slate-950">Starting from $450 / ₹36,000</div>
+                                        <div className="text-base font-black font-heading text-slate-950">
+                                            Starting from ${pricing.tracks.backend.minUsd.toLocaleString()} / {formatInr(pricing.tracks.backend.minUsd, pricing.usdToInr)}
+                                        </div>
                                     </div>
                                     <a href="#quote-wizard">
                                         <Button 
@@ -579,7 +590,9 @@ export const ServicesLanding = () => {
                                     </p>
                                     <div className="text-xs text-slate-400 uppercase tracking-wider mb-1 font-semibold">Starting from</div>
                                     <div className="text-3xl font-black font-heading text-slate-950 mb-1">
-                                        {currency === "USD" ? "$350" : "₹29,000"}
+                                        {currency === "USD"
+                                            ? `$${pricing.tracks.ai.minUsd.toLocaleString()}`
+                                            : formatInr(pricing.tracks.ai.minUsd, pricing.usdToInr)}
                                     </div>
                                     <div className="text-xs text-slate-500 mb-6">Fixed sprint milestone • 5–7 days</div>
                                     
@@ -630,7 +643,9 @@ export const ServicesLanding = () => {
                                     </p>
                                     <div className="text-xs text-slate-400 uppercase tracking-wider mb-1 font-semibold">Starting from</div>
                                     <div className="text-3xl font-black font-heading text-slate-950 mb-1">
-                                        {currency === "USD" ? "$750" : "₹62,000"}
+                                        {currency === "USD"
+                                            ? `$${pricing.tracks.ai.growthUsd.toLocaleString()}`
+                                            : formatInr(pricing.tracks.ai.growthUsd, pricing.usdToInr)}
                                     </div>
                                     <div className="text-xs text-slate-500 mb-6">Milestone-based delivery • 10–14 days</div>
                                     

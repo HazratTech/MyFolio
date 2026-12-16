@@ -91,7 +91,7 @@ export const Navbar = () => {
                         <Link href="/" className="hover:opacity-90 transition-opacity flex items-center gap-2.5">
                             <Image src="/icon.png" alt="Neatline Logo" width={28} height={28} className="h-7 w-7 object-contain" priority />
                             <span className={cn("text-xl font-bold font-heading tracking-tighter", isLightMode ? "text-slate-900" : "text-white")}>
-                                Neat<span className="text-primary">line</span>
+                                Neat<span className="text-blue-600">line</span>
                             </span>
                         </Link>
                     </div>
@@ -101,8 +101,8 @@ export const Navbar = () => {
                         <Link
                             href="/"
                             className={cn(
-                                "text-sm font-medium transition-colors hover:text-primary relative py-1 px-1",
-                                pathname === "/" ? "text-primary font-semibold" : isLightMode ? "text-slate-600" : "text-[#dbdee1]"
+                                "text-sm font-medium transition-colors hover:text-blue-600 relative py-1 px-1",
+                                pathname === "/" ? "text-blue-600 font-semibold" : isLightMode ? "text-slate-600" : "text-[#dbdee1]"
                             )}
                         >
                             Home
@@ -116,8 +116,8 @@ export const Navbar = () => {
                         >
                             <button
                                 className={cn(
-                                    "flex items-center gap-1.5 text-sm font-medium transition-colors hover:text-primary py-1 px-1 outline-none",
-                                    pathname.startsWith("/services") || isSpecialLanding ? "text-primary font-semibold" : isLightMode ? "text-slate-600" : "text-[#dbdee1]"
+                                    "flex items-center gap-1.5 text-sm font-medium transition-colors hover:text-blue-600 py-1 px-1 outline-none",
+                                    pathname.startsWith("/services") || isSpecialLanding ? "text-blue-600 font-semibold" : isLightMode ? "text-slate-600" : "text-[#dbdee1]"
                                 )}
                                 onClick={() => setIsServicesDropdownOpen(!isServicesDropdownOpen)}
                                 aria-expanded={isServicesDropdownOpen}
@@ -234,8 +234,8 @@ export const Navbar = () => {
                         <Link
                             href="/projects"
                             className={cn(
-                                "text-sm font-medium transition-colors hover:text-primary py-1 px-1",
-                                pathname === "/projects" ? "text-primary font-semibold" : isLightMode ? "text-slate-600" : "text-[#dbdee1]"
+                                "text-sm font-medium transition-colors hover:text-blue-600 py-1 px-1",
+                                pathname === "/projects" ? "text-blue-600 font-semibold" : isLightMode ? "text-slate-600" : "text-[#dbdee1]"
                             )}
                         >
                             Projects
@@ -243,8 +243,8 @@ export const Navbar = () => {
                         <Link
                             href="/estimate"
                             className={cn(
-                                "text-sm font-medium transition-colors hover:text-primary py-1 px-1",
-                                pathname === "/estimate" ? "text-primary font-semibold" : isLightMode ? "text-slate-600" : "text-[#dbdee1]"
+                                "text-sm font-medium transition-colors hover:text-blue-600 py-1 px-1",
+                                pathname === "/estimate" ? "text-blue-600 font-semibold" : isLightMode ? "text-slate-600" : "text-[#dbdee1]"
                             )}
                         >
                             Estimator
@@ -252,8 +252,8 @@ export const Navbar = () => {
                         <Link
                             href="/about"
                             className={cn(
-                                "text-sm font-medium transition-colors hover:text-primary py-1 px-1",
-                                pathname === "/about" ? "text-primary font-semibold" : isLightMode ? "text-slate-600" : "text-[#dbdee1]"
+                                "text-sm font-medium transition-colors hover:text-blue-600 py-1 px-1",
+                                pathname === "/about" ? "text-blue-600 font-semibold" : isLightMode ? "text-slate-600" : "text-[#dbdee1]"
                             )}
                         >
                             About
@@ -261,8 +261,8 @@ export const Navbar = () => {
                         <Link
                             href="/contact"
                             className={cn(
-                                "text-sm font-medium transition-colors hover:text-primary py-1 px-1",
-                                pathname === "/contact" ? "text-primary font-semibold" : isLightMode ? "text-slate-600" : "text-[#dbdee1]"
+                                "text-sm font-medium transition-colors hover:text-blue-600 py-1 px-1",
+                                pathname === "/contact" ? "text-blue-600 font-semibold" : isLightMode ? "text-slate-600" : "text-[#dbdee1]"
                             )}
                         >
                             Contact
@@ -494,7 +494,10 @@ export const Navbar = () => {
                                     </Button>
                                 ) : (
                                     <HireMeModal>
-                                        <Button className="w-full bg-primary hover:bg-primary/90 text-white font-bold py-6 text-base shadow-[0_0_15px_rgba(59,130,246,0.5)]">
+                                        <Button
+                                            style={{ backgroundColor: "#2563eb", color: "#ffffff" }}
+                                            className="w-full hover:opacity-90 text-white font-bold py-6 text-base shadow-sm rounded-xl"
+                                        >
                                             Get a Quote
                                         </Button>
                                     </HireMeModal>

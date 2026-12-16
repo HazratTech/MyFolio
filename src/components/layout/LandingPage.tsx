@@ -111,7 +111,7 @@ const serviceTracks = [
         badge: "Core Discipline",
         badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
         tech: ["Kotlin", "Jetpack Compose", "SwiftUI", "KMP", "Room DB", "SQLDelight"],
-        sprint: "Starting from $490 / ₹39k"
+        sprint: "1–2 week MVP sprints"
     },
     {
         number: "02",
@@ -144,7 +144,7 @@ const serviceTracks = [
         badge: "AI Automation",
         badgeColor: "bg-cyan-50 text-cyan-700 border-cyan-200",
         tech: ["FastAPI", "OpenAI / Claude", "Vector Search", "WhatsApp API", "CRM Sync"],
-        sprint: "Starting from $350"
+        sprint: "Scope via 30s Estimator"
     }
 ];
 
@@ -152,29 +152,28 @@ const testimonials = [
     {
         quote: "Speedy and thorough. Answered all my questions, explained and demonstrated how my bot worked. Delivery was outstanding.",
         author: "sgtgonzo",
-        role: "Community Founder",
-        platform: "Fiverr Verified 5.0 Rating",
+        role: "Community Founder · United States",
+        platform: "Fiverr Verified 5.0",
+        platformBadge: "bg-emerald-50 text-emerald-800 border-emerald-200"
+    },
+    {
+        quote: "Hazrat created a custom mission creation bot for my Discord community of 600+ members, saving staff hours every week.",
+        author: "afcumerma",
+        role: "600+ Member Community · United States",
+        platform: "Fiverr Verified 5.0",
         platformBadge: "bg-emerald-50 text-emerald-800 border-emerald-200"
     },
     {
         quote: "He asked many questions about the details to make sure I got the exact functionality I needed. Delivery was quick, clean, and highly professional.",
         author: "frescher",
-        role: "Product Operator",
-        platform: "Fiverr Verified 5.0 Rating",
-        platformBadge: "bg-emerald-50 text-emerald-800 border-emerald-200"
-    },
-    {
-        quote: "The native Android implementation is flawless. Background sync handled edge-case disconnections without a single crash. Will definitely work together again.",
-        author: "Alexandre M.",
-        role: "Technical Lead",
-        platform: "Upwork Verified Client",
+        role: "Product Operator · Germany",
+        platform: "Fiverr Verified 5.0",
         platformBadge: "bg-emerald-50 text-emerald-800 border-emerald-200"
     }
 ];
 
 export const LandingPage = () => {
     const [selectedProject, setSelectedProject] = useState<string>("karigo");
-    const [currency, setCurrency] = useState<"USD" | "INR">("USD");
 
     useEffect(() => {
         document.documentElement.classList.remove("dark");
@@ -208,7 +207,7 @@ export const LandingPage = () => {
                             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                         </span>
-                        <span>Available for Q4 Sprints • Direct Senior Builder</span>
+                        <span>Booking Active Sprints • Direct Senior Builder</span>
                     </div>
 
                     {/* Main Headline */}
@@ -722,192 +721,71 @@ export const LandingPage = () => {
             </section>
 
 
-            {/* ─── 5. PREDICTABLE MILESTONE SPRINTS ─── */}
-            <section id="pricing" className="py-20 md:py-28 bg-white border-b border-slate-200">
+            {/* ─── 5. ENGAGEMENT TRACKS & COMMERCIAL SAFEGUARDS ─── */}
+            <section id="safeguards" className="py-20 md:py-28 bg-white border-b border-slate-200">
                 <div className="container mx-auto px-6 max-w-6xl">
 
-                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-16">
+                    <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
                         <div>
                             <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-slate-700 shadow-sm mb-3">
-                                Transparent Sprint Scoping
+                                Engagement &amp; Risk Reversal
                             </div>
                             <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-heading text-slate-950 tracking-tight leading-tight">
-                                Predictable pricing with zero runaway scopes.
+                                Built for founders, operators, and engineering teams.
                             </h2>
-                            <p className="text-slate-600 text-base mt-3 max-w-xl">
-                                We scope work in agile milestone sprints. You pay only for verified working deliverables, not open-ended agency hours.
+                            <p className="text-slate-600 text-base mt-3 max-w-2xl">
+                                Whether you&apos;re an individual creator launching a fast automation or a business commissioning dual-platform software, every build follows clear milestone safeguards—with transparent rates inside our Estimator and Service Tracks.
                             </p>
                         </div>
 
-                        {/* Currency Toggle */}
-                        <div className="inline-flex items-center p-1 rounded-xl bg-white border border-slate-300 shadow-sm shrink-0">
-                            <button
-                                onClick={() => setCurrency("USD")}
-                                style={currency === "USD" ? { backgroundColor: "#2563eb", color: "#ffffff" } : {}}
-                                className={cn(
-                                    "px-4 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer",
-                                    currency === "USD" ? "text-white shadow-sm" : "text-slate-600 hover:text-slate-900"
-                                )}
+                        <div className="flex flex-wrap items-center gap-3 shrink-0">
+                            <Link
+                                href="/estimate"
+                                style={{ backgroundColor: "#2563eb", color: "#ffffff" }}
+                                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-bold shadow-sm hover:opacity-95 transition-opacity"
                             >
-                                USD ($)
-                            </button>
-                            <button
-                                onClick={() => setCurrency("INR")}
-                                style={currency === "INR" ? { backgroundColor: "#2563eb", color: "#ffffff" } : {}}
-                                className={cn(
-                                    "px-4 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer",
-                                    currency === "INR" ? "text-white shadow-sm" : "text-slate-600 hover:text-slate-900"
-                                )}
+                                <span>Calculate Scope &amp; Cost</span>
+                                <ArrowRight className="w-4 h-4" />
+                            </Link>
+                            <Link
+                                href="/services#sprints"
+                                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-900 hover:bg-slate-50 transition-colors"
                             >
-                                INR (₹)
-                            </button>
+                                <span>View Service Packages</span>
+                            </Link>
                         </div>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
-
-                        {/* Sprint 1: Prototype / MVP */}
-                        <div className="p-8 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
-                            <div>
-                                <div className="text-xs font-bold uppercase text-slate-500 tracking-wider mb-2">
-                                    Sprint Tier 01
-                                </div>
-                                <h3 className="text-xl font-bold text-slate-950 mb-2">Prototype & MVP Sprint</h3>
-                                <p className="text-sm text-slate-600 mb-6 leading-relaxed">
-                                    Rapid commercial validation of your core concept or targeted automated bot.
-                                </p>
-                                <div className="text-3xl font-extrabold text-slate-950 font-heading mb-6">
-                                    {currency === "USD" ? "$490" : "₹39,000"}
-                                    <span className="text-xs font-normal text-slate-500 ml-2">/ sprint baseline</span>
-                                </div>
-                                <ul className="space-y-3 text-xs sm:text-sm text-slate-700 mb-8 border-t border-slate-100 pt-6">
-                                    <li className="flex items-center gap-2">
-                                        <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                                        <span>1-2 week rapid execution</span>
-                                    </li>
-                                    <li className="flex items-center gap-2">
-                                        <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                                        <span>Native mobile UI or Discord workflow engine</span>
-                                    </li>
-                                    <li className="flex items-center gap-2">
-                                        <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                                        <span>Local database & essential API hookups</span>
-                                    </li>
-                                    <li className="flex items-center gap-2">
-                                        <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                                        <span>Direct 1-on-1 sprint chat with Hazrat</span>
-                                    </li>
-                                </ul>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div className="p-7 rounded-2xl bg-[#fafaf9] border border-slate-200 space-y-3">
+                            <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600">
+                                <Code2 className="w-5 h-5" />
                             </div>
-                            <a href="#contact">
-                                <button
-                                    style={{ backgroundColor: "#0f172a", color: "#ffffff" }}
-                                    className="w-full py-3 rounded-xl text-xs font-bold transition-all hover:bg-slate-800 text-white cursor-pointer shadow-sm"
-                                >
-                                    Request MVP Scope
-                                </button>
-                            </a>
+                            <h3 className="text-lg font-bold text-slate-950 font-heading">Day-1 GitHub &amp; Full IP Transfer</h3>
+                            <p className="text-sm text-slate-600 leading-relaxed">
+                                Code commits straight into your repository from Day 1. No proprietary lock-in, full source ownership, and clean Docker / store handover docs.
+                            </p>
                         </div>
 
-                        {/* Sprint 2: Production Dual-Platform Suite */}
-                        <div
-                            style={{ borderColor: "#2563eb" }}
-                            className="p-8 rounded-2xl bg-white border-2 shadow-xl shadow-blue-600/10 flex flex-col justify-between relative overflow-hidden"
-                        >
-                            <BorderBeam size={160} duration={6} colorFrom="#2563eb" colorTo="#38bdf8" />
-                            <div
-                                style={{ backgroundColor: "#2563eb", color: "#ffffff" }}
-                                className="absolute -top-3 left-1/2 -translate-x-1/2 px-3.5 py-0.5 rounded-full text-white text-[10px] font-bold uppercase tracking-wider shadow-sm whitespace-nowrap z-20"
-                            >
-                                Most Requested
+                        <div className="p-7 rounded-2xl bg-[#fafaf9] border border-slate-200 space-y-3">
+                            <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600">
+                                <ShieldCheck className="w-5 h-5" />
                             </div>
-                            <div className="pt-4 relative z-10">
-                                <div className="text-xs font-bold uppercase text-blue-600 tracking-wider mb-2">
-                                    Sprint Tier 02
-                                </div>
-                                <h3 className="text-xl font-bold text-slate-950 mb-2">Production Suite Sprint</h3>
-                                <p className="text-sm text-slate-600 mb-6 leading-relaxed">
-                                    Full commercial dual-platform mobile app (Android + iOS) or high-volume backend.
-                                </p>
-                                <div className="text-3xl font-extrabold text-slate-950 font-heading mb-6">
-                                    {currency === "USD" ? "$1,290" : "₹99,000"}
-                                    <span className="text-xs font-normal text-slate-500 ml-2">/ milestone</span>
-                                </div>
-                                <ul className="space-y-3 text-xs sm:text-sm text-slate-700 mb-8 border-t border-slate-100 pt-6">
-                                    <li className="flex items-center gap-2">
-                                        <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                                        <span>2-4 week milestone roadmap</span>
-                                    </li>
-                                    <li className="flex items-center gap-2">
-                                        <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                                        <span>Shared KMP business core + native UI</span>
-                                    </li>
-                                    <li className="flex items-center gap-2">
-                                        <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                                        <span>Local-first offline sync (Room / SQLDelight)</span>
-                                    </li>
-                                    <li className="flex items-center gap-2">
-                                        <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                                        <span>In-app purchases, push alerts & auth</span>
-                                    </li>
-                                    <li className="flex items-center gap-2">
-                                        <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                                        <span>100% App Store & Google Play Approval Guarantee</span>
-                                    </li>
-                                </ul>
-                            </div>
-                            <a href="#contact" className="relative z-10">
-                                <button
-                                    style={{ backgroundColor: "#2563eb", color: "#ffffff" }}
-                                    className="w-full py-3 rounded-xl text-xs font-bold transition-all hover:opacity-95 text-white cursor-pointer shadow-sm"
-                                >
-                                    Request Suite Scope
-                                </button>
-                            </a>
+                            <h3 className="text-lg font-bold text-slate-950 font-heading">Milestone Verification &amp; NDA Ready</h3>
+                            <p className="text-sm text-slate-600 leading-relaxed">
+                                Mutual NDA before discovery, staged milestones (test APK / TestFlight / staging preview first), and formal GST / Export LUT invoicing with SHA-256 verification.
+                            </p>
                         </div>
 
-                        {/* Sprint 3: Full-Stack Enterprise Platform */}
-                        <div className="p-8 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
-                            <div>
-                                <div className="text-xs font-bold uppercase text-slate-500 tracking-wider mb-2">
-                                    Sprint Tier 03
-                                </div>
-                                <h3 className="text-xl font-bold text-slate-950 mb-2">Custom Full-Stack Scope</h3>
-                                <p className="text-sm text-slate-600 mb-6 leading-relaxed">
-                                    Multiplatform mobile app + Spring Boot microservices + automated cloud infrastructure.
-                                </p>
-                                <div className="text-3xl font-extrabold text-slate-950 font-heading mb-6">
-                                    Custom Scope
-                                </div>
-                                <ul className="space-y-3 text-xs sm:text-sm text-slate-700 mb-8 border-t border-slate-100 pt-6">
-                                    <li className="flex items-center gap-2">
-                                        <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                                        <span>Multi-month phased product delivery</span>
-                                    </li>
-                                    <li className="flex items-center gap-2">
-                                        <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                                        <span>Kotlin Spring Boot / FastAPI microservices</span>
-                                    </li>
-                                    <li className="flex items-center gap-2">
-                                        <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                                        <span>PostgreSQL / MongoDB high-availability cluster</span>
-                                    </li>
-                                    <li className="flex items-center gap-2">
-                                        <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                                        <span>Docker CI/CD automation & SLA support</span>
-                                    </li>
-                                </ul>
+                        <div className="p-7 rounded-2xl bg-[#fafaf9] border border-slate-200 space-y-3">
+                            <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-600">
+                                <Clock className="w-5 h-5" />
                             </div>
-                            <a href="#contact">
-                                <button
-                                    style={{ backgroundColor: "#0f172a", color: "#ffffff" }}
-                                    className="w-full py-3 rounded-xl text-xs font-bold transition-all hover:bg-slate-800 text-white cursor-pointer shadow-sm"
-                                >
-                                    Discuss Custom Architecture
-                                </button>
-                            </a>
+                            <h3 className="text-lg font-bold text-slate-950 font-heading">30–60 Day Post-Launch Warranty</h3>
+                            <p className="text-sm text-slate-600 leading-relaxed">
+                                Every sprint ships with post-launch bug-fix coverage plus transparent ongoing hosting math ($4/mo VPS or direct client LLM API keys—zero middleman markup).
+                            </p>
                         </div>
-
                     </div>
 
                 </div>

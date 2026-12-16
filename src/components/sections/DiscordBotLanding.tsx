@@ -11,6 +11,7 @@ import {
     Webhook, Clock, Star, ArrowRight, Send, HelpCircle, ChevronDown, CheckCircle2, AlertCircle, Lock, ExternalLink
 } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { usePricingConfig } from "@/lib/usePricingConfig";
 
 interface CaseStudy {
     name: string;
@@ -60,12 +61,13 @@ export const DiscordBotLanding = () => {
     const [isTyping, setIsTyping] = useState(false);
 
     // Form states
+    const { config: pricing } = usePricingConfig();
     const [formData, setFormData] = useState({
         name: "",
         email: "",
         discord: "",
         description: "",
-        budget: "$300 - $1,000",
+        budget: "growth",
         timeline: "2-3 Weeks"
     });
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -1106,8 +1108,9 @@ export const DiscordBotLanding = () => {
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
                             {[
                                 {
+                                    key: "starter",
                                     name: "Starter Utility Bot",
-                                    price: "$149",
+                                    price: `$${pricing.tracks.discord.minUsd.toLocaleString()}`,
                                     desc: "Ideal for basic server moderation, custom slash commands, and welcome verification.",
                                     features: [
                                         "Automated moderation filters",
@@ -1117,8 +1120,9 @@ export const DiscordBotLanding = () => {
                                     ]
                                 },
                                 {
+                                    key: "growth",
                                     name: "Advanced Automation",
-                                    price: "$349",
+                                    price: `$${pricing.tracks.discord.growthUsd.toLocaleString()}`,
                                     desc: "Complete community operations with billing, tickets, and external database sync.",
                                     features: [
                                         "Stripe / PayPal webhook role sync",
@@ -1130,8 +1134,9 @@ export const DiscordBotLanding = () => {
                                     popular: true
                                 },
                                 {
+                                    key: "enterprise",
                                     name: "Enterprise / AI Architecture",
-                                    price: "$750+",
+                                    price: `$${pricing.tracks.discord.enterpriseUsd.toLocaleString()}+`,
                                     desc: "Complex architectures linked with private databases, AI assistants, or web panels.",
                                     features: [
                                         "OpenAI contextual fine-tuning",
@@ -1180,11 +1185,7 @@ export const DiscordBotLanding = () => {
                                             el?.scrollIntoView({ behavior: "smooth" });
                                             setFormData(prev => ({
                                                 ...prev,
-                                                budget: tier.name === "Starter Utility Bot"
-                                                    ? "$100 - $300"
-                                                    : tier.name === "Advanced Automation"
-                                                        ? "$300 - $1,000"
-                                                        : "$1,000+"
+                                                budget: tier.key
                                             }));
                                             trackEvent("pricing_cta_click", { tier: tier.name });
                                         }}
@@ -1393,9 +1394,9 @@ export const DiscordBotLanding = () => {
                                             onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                                             className="flex h-11 w-full items-center justify-between rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-1 focus:ring-blue-600"
                                         >
-                                            <option value="Starts at $149">Starter Utility Bot (Starts at $149)</option>
-                                            <option value="Starts at $349">Advanced Automation (Starts at $349)</option>
-                                            <option value="Contact for Quote">Enterprise / AI Bot (Custom Scope)</option>
+                                            <option value="starter">Starter Utility Bot (Starts at ${pricing.tracks.discord.minUsd})</option>
+                                            <option value="growth">Advanced Automation (Starts at ${pricing.tracks.discord.growthUsd})</option>
+                                            <option value="enterprise">Enterprise / AI Bot (${pricing.tracks.discord.enterpriseUsd}+ Custom Scope)</option>
                                         </select>
                                     </div>
                                 </div>

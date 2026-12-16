@@ -117,23 +117,23 @@ const milestonesTimeline = [
 
 const verifiedTestimonials = [
     {
-        name: "Alex M.",
-        role: "Founder, SaaS Platform",
-        content: "Working with Hazrat was a breath of fresh air after dealing with bloated agencies. He understood our offline-first requirements immediately, shipped clean Kotlin Compose code, and delivered ahead of schedule. 10/10 execution.",
+        name: "sgtgonzo",
+        role: "Community Founder · United States",
+        content: "Amazing work! Speedy and thorough. Answered all my questions, explained and demonstrated how everything worked. Delivery was outstanding.",
         rating: 5,
         badge: "Verified Client"
     },
     {
-        name: "Marcus K.",
-        role: "Community Operations Lead",
-        content: "Our custom Discord bot handles tens of thousands of members with zero downtime. Hazrat built custom moderation, automated ticketing, and an in-Discord shop that has processed thousands in revenue without a single glitch.",
+        name: "afcumerma",
+        role: "600+ Member Discord · United States",
+        content: "Hazrat created a custom mission creation bot for my Discord community of 600+ members, saving staff hours of manual coordination every week.",
         rating: 5,
         badge: "Verified Client"
     },
     {
-        name: "David S.",
-        role: "Managing Director, Dispatch Services",
-        content: "The WhatsApp AI assistant Hazrat built deflected over 65% of our incoming routine booking queries within the first 2 weeks. Zero hallucinations, instantaneous responses, and seamless sync with our CRM.",
+        name: "jakethegr8star",
+        role: "Operations & Bot Client",
+        content: "A++ would work with him again. Fast setup, clean architecture, and quick to iterate whenever we refined requirements.",
         rating: 5,
         badge: "Verified Client"
     }

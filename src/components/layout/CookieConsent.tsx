@@ -37,7 +37,7 @@ export function CookieConsent() {
     const [showCustomize, setShowCustomize] = useState(false);
     const [preferences, setPreferences] = useState<ConsentSettings>({
         necessary: true,
-        analytics: false,
+        analytics: true,
         advertising: false,
     });
 
@@ -45,15 +45,14 @@ export function CookieConsent() {
         // Check if user already consented
         const savedConsent = getCookie(COOKIE_NAME);
         if (!savedConsent) {
-            // No consent cookie found, show banner after a short delay
-            const timer = setTimeout(() => setIsOpen(true), 1500);
+            // Delay banner subtly so first impression focuses on hero
+            const timer = setTimeout(() => setIsOpen(true), 2500);
             return () => clearTimeout(timer);
         } else {
             try {
                 const parsed = JSON.parse(savedConsent) as ConsentSettings;
-                // Dispatch event so that analytics / ads can check loaded preference
                 window.dispatchEvent(new CustomEvent(EVENT_NAME, { detail: parsed }));
-            } catch (e) {
+            } catch {
                 setIsOpen(true);
             }
         }
@@ -93,7 +92,7 @@ export function CookieConsent() {
     };
 
     const handleAcceptAll = () => {
-        const allApproved = { necessary: true, analytics: true, advertising: true };
+        const allApproved = { necessary: true, analytics: true, advertising: false };
         savePreferences(allApproved);
     };
 
@@ -107,7 +106,7 @@ export function CookieConsent() {
     };
 
     const togglePreference = (key: keyof ConsentSettings) => {
-        if (key === "necessary") return; // Always true
+        if (key === "necessary") return;
         setPreferences((prev) => ({
             ...prev,
             [key]: !prev[key],
@@ -124,113 +123,98 @@ export function CookieConsent() {
                         animate={{ y: 0, opacity: 1 }}
                         exit={{ y: 100, opacity: 0 }}
                         transition={{ type: "spring", stiffness: 260, damping: 25 }}
-                        className="fixed bottom-6 left-6 right-6 md:left-auto md:right-8 md:max-w-md z-[999] rounded-2xl border border-white/10 bg-card/90 backdrop-blur-md shadow-2xl p-6 text-foreground font-sans dark"
+                        className="fixed bottom-4 left-4 right-4 sm:right-auto sm:bottom-6 sm:left-6 sm:max-w-sm z-[60] rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-md shadow-[0_20px_50px_rgba(15,23,42,0.14)] p-5 text-slate-900 font-sans"
                     >
-                    <div className="flex gap-4 items-start mb-4">
-                        <div className="p-3 bg-primary/10 rounded-xl text-primary flex-shrink-0">
-                            <Cookie className="w-6 h-6 animate-pulse" />
+                    <div className="flex gap-3.5 items-start mb-4">
+                        <div className="p-2.5 bg-blue-50 border border-blue-100 rounded-xl text-blue-600 shrink-0">
+                            <Cookie className="w-5 h-5" />
                         </div>
                         <div>
-                            <h4 className="font-bold text-lg text-white mb-1 flex items-center gap-1.5 font-heading">
-                                Cookie Consent
-                                <Shield className="w-4 h-4 text-emerald-400" />
+                            <h4 className="font-bold text-base text-slate-950 mb-1 flex items-center gap-1.5 font-heading">
+                                Cookie Preferences
+                                <Shield className="w-4 h-4 text-emerald-600" />
                             </h4>
-                            <p className="text-sm text-slate-300 leading-relaxed">
-                                We use cookies to analyze site traffic, personalize content, and serve relevant ads. You can adjust your preferences below.
+                            <p className="text-xs text-slate-600 leading-relaxed">
+                                We use lightweight analytics cookies to understand site performance and improve engineering guides. Zero third-party ads.
                             </p>
                         </div>
                     </div>
 
                     {showCustomize ? (
-                        <div className="space-y-4 mb-5 pt-2 border-t border-white/5">
+                        <div className="space-y-3 mb-4 pt-3 border-t border-slate-100">
                             {/* Necessary Cookies */}
-                            <div className="flex justify-between items-center bg-white/5 p-3 rounded-xl">
+                            <div className="flex justify-between items-center bg-slate-50 border border-slate-200/80 p-3 rounded-xl">
                                 <div>
-                                    <h5 className="font-semibold text-sm text-white flex items-center gap-1">
-                                        Necessary
-                                        <span className="text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-1.5 py-0.5 rounded-full uppercase">Always Active</span>
+                                    <h5 className="font-semibold text-xs text-slate-900 flex items-center gap-1.5">
+                                        Essential
+                                        <span className="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-1.5 py-0.5 rounded-full uppercase">Active</span>
                                     </h5>
-                                    <p className="text-xs text-slate-300 mt-0.5">Required for user sessions and essential features.</p>
+                                    <p className="text-[11px] text-slate-500 mt-0.5">Required for site sessions and preferences.</p>
                                 </div>
-                                <div className="w-10 h-6 bg-primary/40 rounded-full flex items-center px-1 justify-end cursor-not-allowed">
-                                    <div className="w-4 h-4 bg-white rounded-full" />
+                                <div className="w-9 h-5 bg-blue-600/30 rounded-full flex items-center px-0.5 justify-end cursor-not-allowed">
+                                    <div className="w-4 h-4 bg-blue-600 rounded-full" />
                                 </div>
                             </div>
 
                             {/* Analytics Cookies */}
-                            <div className="flex justify-between items-center bg-white/5 p-3 rounded-xl">
+                            <div className="flex justify-between items-center bg-slate-50 border border-slate-200/80 p-3 rounded-xl">
                                 <div>
-                                    <h5 className="font-semibold text-sm text-white">Analytics Cookies</h5>
-                                    <p className="text-xs text-slate-300 mt-0.5">Allows us to analyze visitor behavior to optimize the website.</p>
+                                    <h5 className="font-semibold text-xs text-slate-900">Analytics Cookies</h5>
+                                    <p className="text-[11px] text-slate-500 mt-0.5">Measures traffic and scope estimator usage.</p>
                                 </div>
                                 <button
                                     onClick={() => togglePreference("analytics")}
-                                    className={`w-10 h-6 rounded-full flex items-center px-1 transition-colors duration-200 cursor-pointer ${
-                                        preferences.analytics ? "bg-primary justify-end" : "bg-slate-700 justify-start"
+                                    className={`w-9 h-5 rounded-full flex items-center px-0.5 transition-colors duration-200 cursor-pointer ${
+                                        preferences.analytics ? "bg-blue-600 justify-end" : "bg-slate-300 justify-start"
                                     }`}
                                     aria-label="Toggle analytics cookies"
                                 >
-                                    <div className="w-4 h-4 bg-white rounded-full shadow-sm" />
+                                    <div className="w-4 h-4 bg-white rounded-full shadow-xs" />
                                 </button>
                             </div>
 
-                            {/* Advertising Cookies */}
-                            <div className="flex justify-between items-center bg-white/5 p-3 rounded-xl">
-                                <div>
-                                    <h5 className="font-semibold text-sm text-white">Advertising Cookies</h5>
-                                    <p className="text-xs text-slate-300 mt-0.5">Google AdSense utilizes these to serve personalized, relevant ads.</p>
-                                </div>
-                                <button
-                                    onClick={() => togglePreference("advertising")}
-                                    className={`w-10 h-6 rounded-full flex items-center px-1 transition-colors duration-200 cursor-pointer ${
-                                        preferences.advertising ? "bg-primary justify-end" : "bg-slate-700 justify-start"
-                                    }`}
-                                    aria-label="Toggle advertising cookies"
-                                >
-                                    <div className="w-4 h-4 bg-white rounded-full shadow-sm" />
-                                </button>
-                            </div>
-
-                            <div className="flex gap-2">
+                            <div className="flex gap-2 pt-1">
                                 <Button
                                     variant="outline"
                                     size="sm"
                                     onClick={() => setShowCustomize(false)}
-                                    className="flex-1 bg-white/5 border-white/10 hover:bg-white/10 text-white rounded-xl"
+                                    className="flex-1 bg-white border-slate-200 hover:bg-slate-50 text-slate-700 rounded-xl text-xs cursor-pointer"
                                 >
                                     Back
                                 </Button>
                                 <Button
                                     size="sm"
                                     onClick={handleSaveCustom}
-                                    className="flex-1 bg-primary hover:bg-primary/95 text-white font-medium rounded-xl"
+                                    style={{ backgroundColor: "#2563eb", color: "#ffffff" }}
+                                    className="flex-1 hover:opacity-90 text-white font-semibold rounded-xl text-xs cursor-pointer"
                                 >
                                     Save Choices
                                 </Button>
                             </div>
                         </div>
                     ) : (
-                        <div className="space-y-2 mt-4 pt-2 border-t border-white/5">
+                        <div className="space-y-2 pt-3 border-t border-slate-100">
                             <div className="flex gap-2">
                                 <Button
                                     onClick={handleAcceptAll}
-                                    className="flex-1 bg-primary hover:bg-primary/95 text-white font-medium rounded-xl py-2"
+                                    style={{ backgroundColor: "#2563eb", color: "#ffffff" }}
+                                    className="flex-1 hover:opacity-90 text-white font-semibold rounded-xl py-2 text-xs cursor-pointer"
                                 >
-                                    Accept All
+                                    Accept
                                 </Button>
                                 <Button
                                     variant="outline"
                                     onClick={handleDeclineNonEssential}
-                                    className="flex-1 bg-white/5 border-white/10 hover:bg-white/10 text-white rounded-xl py-2"
+                                    className="flex-1 bg-white border-slate-200 hover:bg-slate-50 text-slate-700 rounded-xl py-2 text-xs cursor-pointer"
                                 >
-                                    Decline Non-Essential
+                                    Essential Only
                                 </Button>
                             </div>
                             <button
                                 onClick={() => setShowCustomize(true)}
-                                className="w-full text-slate-300 hover:text-white flex items-center justify-center gap-1.5 text-xs py-2 bg-transparent border-none cursor-pointer hover:underline transition-colors mt-1"
+                                className="w-full text-slate-500 hover:text-slate-900 flex items-center justify-center gap-1.5 text-[11px] py-1 bg-transparent border-none cursor-pointer hover:underline transition-colors"
                             >
-                                <Settings className="w-3.5 h-3.5 text-primary" />
+                                <Settings className="w-3 h-3 text-blue-600" />
                                 Customize Settings
                             </button>
                         </div>

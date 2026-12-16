@@ -64,13 +64,21 @@ export const LiveChatWidget = () => {
 
     const playNotificationSound = () => {
         try {
-            const audio = new Audio('/notification.mp3');
-            audio.volume = 0.5; // Soft volume
-            audio.play().catch(() => {
-                // Ignore autoplay policy errors or missing file
-            });
-        } catch (e) {
-            console.error("Audio play failed:", e);
+            const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+            if (!AudioCtx) return;
+            const ctx = new AudioCtx();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+            gain.gain.setValueAtTime(0.08, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.18);
+        } catch {
+            // Ignore autoplay restriction before user interaction
         }
     };
 

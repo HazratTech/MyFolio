@@ -14,8 +14,7 @@ export async function middleware(request: NextRequest) {
     if (
         (host === 'relayworks.dev' || host === 'www.relayworks.dev') &&
         !pathname.startsWith('/api/cron/') &&
-        pathname !== '/app-ads.txt' &&
-        pathname !== '/ads.txt'
+        pathname !== '/app-ads.txt'
     ) {
         const destPath = pathname === '/blog' || pathname.startsWith('/blog/') ? '/projects' : pathname;
         const targetUrl = new URL(
