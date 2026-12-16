@@ -3,11 +3,10 @@ import Link from "next/link";
 import dbConnect from "@/lib/db";
 import Project from "@/models/Project";
 import Testimonial from "@/models/Testimonial";
-import Lead from "@/models/Lead";
+import Client from "@/models/Client";
 import Invoice from "@/models/Invoice";
 import Conversion from "@/models/Conversion";
 import {
-    Target,
     FolderKanban,
     MessageSquare,
     ArrowUpRight,
@@ -17,6 +16,8 @@ import {
     Landmark,
     ArrowRightLeft,
     Calculator,
+    DollarSign,
+    Users,
 } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -27,17 +28,13 @@ export default async function AdminDashboard() {
     const [
         projectCount,
         testimonialCount,
-        leadTotal,
-        leadNew,
-        leadActive,
+        clientCount,
         billingInvoices,
         billingConversions,
     ] = await Promise.all([
         Project.countDocuments(),
         Testimonial.countDocuments(),
-        Lead.countDocuments(),
-        Lead.countDocuments({ status: "New" }),
-        Lead.countDocuments({ status: { $in: ["Contacted", "In Discussion", "Closed"] } }),
+        Client.countDocuments(),
         Invoice.find().select("currency totalAmount reconciliationStatus").lean(),
         Conversion.find().select("receivedINR").lean(),
     ]);
@@ -64,11 +61,11 @@ export default async function AdminDashboard() {
             iconBg: "bg-emerald-50 border-emerald-200/80 text-emerald-600",
         },
         {
-            name: "Live Signal Leads",
-            value: leadTotal,
-            sub: `${leadNew} new inquiries · ${leadActive} active`,
-            href: "/admin/leads",
-            icon: Target,
+            name: "Active Clients",
+            value: clientCount,
+            sub: `${billingInvoices.length} total invoices issued`,
+            href: "/admin/billing?tab=clients",
+            icon: Users,
             iconBg: "bg-indigo-50 border-indigo-200/80 text-indigo-600",
         },
         {
@@ -90,11 +87,11 @@ export default async function AdminDashboard() {
             badge: unreconciledCount > 0 ? "Action Needed" : "Finance",
         },
         {
-            title: "Review Live Signals",
-            desc: `${leadNew} live hiring signals captured from Reddit, HN, GitHub & Freelancer.`,
-            href: "/admin/leads",
-            icon: Target,
-            badge: "Live Signals",
+            title: "Services & Live Pricing",
+            desc: "Update track baselines, USD/INR rate & /estimate add-ons.",
+            href: "/admin/services",
+            icon: DollarSign,
+            badge: "Pricing",
         },
         {
             title: "Client Reactivation & Referrals",
@@ -121,7 +118,7 @@ export default async function AdminDashboard() {
                         Dashboard Overview
                     </h1>
                     <p className="text-sm text-slate-600 mt-1">
-                        Neatline client acquisition, live hiring signals, and billing operations.
+                        Neatline billing operations, live service pricing, and portfolio proof.
                     </p>
                 </div>
 
@@ -178,7 +175,7 @@ export default async function AdminDashboard() {
                     <div className="px-5 py-4 border-b border-slate-100 bg-slate-50/70 flex items-center justify-between">
                         <h2 className="text-sm font-bold text-slate-950 flex items-center gap-2">
                             <Sparkles className="w-4 h-4 text-blue-600" />
-                            <span>Client Acquisition &amp; Finance Workflows</span>
+                            <span>Finance &amp; Portfolio Workflows</span>
                         </h2>
                         <span className="text-[10px] font-mono font-semibold text-slate-500 uppercase">Workflows</span>
                     </div>
@@ -227,16 +224,16 @@ export default async function AdminDashboard() {
                     </Link>
 
                     <Link
-                        href="/admin/leads"
+                        href="/admin/services"
                         className="flex items-center justify-between p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-slate-300 shadow-xs transition-all group"
                     >
                         <div className="flex items-center gap-3">
                             <div className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200/80 flex items-center justify-center text-blue-600">
-                                <Target className="w-4 h-4" />
+                                <DollarSign className="w-4 h-4" />
                             </div>
                             <div>
-                                <p className="text-xs font-bold text-slate-950">Live Hiring Signal Feed</p>
-                                <p className="text-[11px] text-slate-500">Reddit, HN, GitHub &amp; Freelancer radar</p>
+                                <p className="text-xs font-bold text-slate-950">Services &amp; Estimator Rates</p>
+                                <p className="text-[11px] text-slate-500">Control USD/INR pricing across site &amp; calculator</p>
                             </div>
                         </div>
                         <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 transition-colors" />

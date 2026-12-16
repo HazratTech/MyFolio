@@ -6,7 +6,6 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import {
     LayoutDashboard,
-    Target,
     FolderKanban,
     MessageSquare,
     LogOut,
@@ -67,12 +66,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 { name: "UTR Reconciliation", href: "/admin/billing?tab=reconciliation", icon: ArrowRightLeft },
                 { name: "Billing Clients", href: "/admin/billing?tab=clients", icon: Users },
                 { name: "CA Tax Pack", href: "/admin/billing?tab=reports", icon: FileArchive },
-            ],
-        },
-        {
-            label: "Client Acquisition",
-            items: [
-                { name: "Live Signals", href: "/admin/leads", icon: Target },
             ],
         },
         {
