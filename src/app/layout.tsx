@@ -212,6 +212,18 @@ export default function RootLayout({
           outfit.variable
         )}
       >
+        <Script
+          id="google-tag-manager"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-N5GM8WR2"
+          strategy="beforeInteractive"
+        />
+        <Script
+          id="google-tag-init"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());`,
+          }}
+        />
         {/* Facebook Meta Pixel - Non-blocking afterInteractive */}
         <Script
           id="meta-pixel"
@@ -229,7 +241,7 @@ export default function RootLayout({
             alt=""
           />
         </noscript>
-        <GoogleAnalytics gaId="G-CGMGGSKEBE" />
+        <GoogleAnalytics gaId="GTM-N5GM8WR2" />
         <GoogleAdSense />
         <FacebookPixelRouteTracker />
         <Suspense fallback={null}>

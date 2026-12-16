@@ -1,28 +1,29 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import Script from 'next/script';
-import { trackEvent, getCookie } from '@/lib/analytics';
+import { trackEvent, hasAnalyticsConsent } from '@/lib/analytics';
 
 export const GoogleAnalytics = ({ gaId }: { gaId: string }) => {
     const pathname = usePathname();
-    const [hasConsent, setHasConsent] = useState(false);
+    const [hasConsent, setHasConsent] = useState(true);
+    const isInitialMount = useRef(true);
 
     useEffect(() => {
-        // Initial check
-        const savedConsent = getCookie("cookie_consent");
-        if (savedConsent) {
-            try {
-                const parsed = JSON.parse(savedConsent);
-                setHasConsent(!!parsed.analytics);
-            } catch (e) {}
-        }
+        setHasConsent(hasAnalyticsConsent());
 
-        // Listener for dynamic consent updates
+        // Listener for dynamic consent updates from CookieConsent
         const handleConsentUpdate = (event: Event) => {
             const customEvent = event as CustomEvent;
-            setHasConsent(!!customEvent.detail?.analytics);
+            const analyticsAllowed = customEvent.detail?.analytics !== false;
+            setHasConsent(analyticsAllowed);
+
+            if (typeof window !== 'undefined' && typeof (window as any).gtag === 'function') {
+                (window as any).gtag('consent', 'update', {
+                    analytics_storage: analyticsAllowed ? 'granted' : 'denied',
+                    ad_storage: customEvent.detail?.advertising ? 'granted' : 'denied',
+                });
+            }
         };
 
         window.addEventListener("cookieConsentUpdated", handleConsentUpdate);
@@ -30,9 +31,15 @@ export const GoogleAnalytics = ({ gaId }: { gaId: string }) => {
     }, []);
 
     useEffect(() => {
-        if (hasConsent && typeof window !== 'undefined' && (window as any).gtag) {
-            (window as any).gtag('config', gaId, {
+        if (isInitialMount.current) {
+            isInitialMount.current = false;
+            return;
+        }
+
+        if (hasConsent && typeof window !== 'undefined' && typeof (window as any).gtag === 'function') {
+            (window as any).gtag('event', 'page_view', {
                 page_path: pathname,
+                send_to: gaId,
             });
         }
     }, [pathname, gaId, hasConsent]);
@@ -51,9 +58,9 @@ export const GoogleAnalytics = ({ gaId }: { gaId: string }) => {
             const tagName = clickable.tagName.toLowerCase();
             const textContent = clickable.textContent?.trim() || '';
             const id = clickable.id || '';
-            const label = clickable.getAttribute('data-analytics-label') || 
-                          clickable.getAttribute('aria-label') || 
-                          textContent || 
+            const label = clickable.getAttribute('data-analytics-label') ||
+                          clickable.getAttribute('aria-label') ||
+                          textContent ||
                           id;
 
             if (tagName === 'a') {
@@ -67,13 +74,13 @@ export const GoogleAnalytics = ({ gaId }: { gaId: string }) => {
                     try {
                         const url = new URL(href, window.location.origin);
                         isOutbound = url.host !== window.location.host;
-                    } catch (e) {
+                    } catch {
                         isOutbound = true;
                     }
                 }
 
                 // Affiliate and specific monetization targets
-                const isAffiliate = clickable.getAttribute('data-affiliate') === 'true' || 
+                const isAffiliate = clickable.getAttribute('data-affiliate') === 'true' ||
                                     href.includes('sparkedhost.com') ||
                                     href.includes('fiverr.com') ||
                                     href.includes('upwork.com');
@@ -91,11 +98,10 @@ export const GoogleAnalytics = ({ gaId }: { gaId: string }) => {
                         element_id: id,
                     });
                 } else {
-                    // Section detection
-                    const section = clickable.closest('header') ? 'header' : 
-                                    clickable.closest('footer') ? 'footer' : 
+                    const section = clickable.closest('header') ? 'header' :
+                                    clickable.closest('footer') ? 'footer' :
                                     clickable.closest('nav') ? 'navigation' : 'body';
-                    
+
                     trackEvent('internal_click', {
                         link_url: href,
                         link_text: label,
@@ -106,8 +112,8 @@ export const GoogleAnalytics = ({ gaId }: { gaId: string }) => {
             } else {
                 // Button / Interactive controls
                 const buttonType = clickable.getAttribute('type') || 'button';
-                const section = clickable.closest('header') ? 'header' : 
-                                clickable.closest('footer') ? 'footer' : 
+                const section = clickable.closest('header') ? 'header' :
+                                clickable.closest('footer') ? 'footer' :
                                 clickable.closest('nav') ? 'navigation' : 'body';
 
                 // Skip form submits that are handled by dedicated submit handlers to prevent duplication
@@ -131,23 +137,5 @@ export const GoogleAnalytics = ({ gaId }: { gaId: string }) => {
         };
     }, [hasConsent]);
 
-    if (!hasConsent) return null;
-
-    return (
-        <>
-            <Script
-                src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-                strategy="afterInteractive"
-            />
-            <Script id="google-analytics" strategy="afterInteractive">
-                {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-
-          gtag('config', '${gaId}');
-        `}
-            </Script>
-        </>
-    );
+    return null;
 };

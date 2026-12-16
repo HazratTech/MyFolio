@@ -8,12 +8,12 @@ export function getCookie(name: string): string | null {
 
 export function hasAnalyticsConsent(): boolean {
     const savedConsent = getCookie("cookie_consent");
-    if (!savedConsent) return false;
+    if (!savedConsent) return true;
     try {
         const parsed = JSON.parse(savedConsent);
-        return !!parsed.analytics;
-    } catch (e) {
-        return false;
+        return parsed.analytics !== false;
+    } catch {
+        return true;
     }
 }
 
