@@ -32,7 +32,7 @@ Clients looking for a solo dev **hate slow corporate ticketing systems**. They w
 - **Telegram**: `@hazratummar` (`https://t.me/hazratummar` — Top channel for international fast chat)
 - **Company Instagram**: `https://www.instagram.com/neatline.dev/` (Studio updates & engineering reels)
 - **Personal Instagram**: `https://www.instagram.com/ihazratummar/` (Human proof, founder identity)
-- **Email**: `hazratummar9@gmail.com`
+- **Email**: `support@neatline.dev`
 
 ### Placement Rule:
 Every service page and contact section must offer a 1-click jump to chat on Discord or Telegram alongside the standard email form.

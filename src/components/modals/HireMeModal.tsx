@@ -167,8 +167,8 @@ export const HireMeModal = ({ children }: { children: React.ReactNode }) => {
 
                     <div className="pt-2 text-center text-xs text-slate-500 border-t border-slate-100">
                         Prefer direct email?{" "}
-                        <a href="mailto:hazratummar9@gmail.com" className="text-blue-600 font-semibold hover:underline">
-                            hazratummar9@gmail.com
+                        <a href="mailto:support@neatline.dev" className="text-blue-600 font-semibold hover:underline">
+                            support@neatline.dev
                         </a>
                     </div>
 

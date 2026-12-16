@@ -69,7 +69,7 @@ const BusinessProfileSchema = new Schema<IBusinessProfile>(
       ],
     },
     defaultCurrency: { type: String, default: "USD" },
-    invoicePrefix: { type: String, default: "RW-2026-" },
+    invoicePrefix: { type: String, default: "NL-2026-" },
     nextInvoiceNumber: { type: Number, default: 1 },
   },
   { timestamps: true }

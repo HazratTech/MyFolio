@@ -53,7 +53,7 @@ Solo clients ($500 – $2,500) choose independent engineers over slow agencies b
 | **Discord** | `@ihazratummar` | Bot clients, web3/gaming communities, screen-share demos | < 2 hours |
 | **Company Instagram** | `https://www.instagram.com/neatline.dev/` | Studio brand credibility, build logs, micro-demos | Daily |
 | **Personal Instagram** | `https://www.instagram.com/ihazratummar/` | Human proof, founder identity, non-anonymous credibility | Daily |
-| **Direct Email** | `hazratummar9@gmail.com` | Formal proposals, contract signing, GitHub org invites | < 24 hours |
+| **Direct Email** | `support@neatline.dev` | Formal proposals, contract signing, GitHub org invites | < 24 hours |
 
 ### Placement Rules:
 1. **The "Skip the Form" Floating Action**: Always offer a direct jump to Telegram or Discord right next to every contact form.

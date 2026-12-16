@@ -28,11 +28,11 @@ export const FooterQuickInquiry = () => {
                 setEmail("");
             } else {
                 // If API isn't configured, gracefully fallback to opening direct mailto
-                window.location.href = `mailto:hazratummar9@gmail.com?subject=Project%20Inquiry%20from%20${encodeURIComponent(email)}&body=Hi%20Hazrat,%20I'd%20like%20to%20discuss%20a%20project.`;
+                window.location.href = `mailto:support@neatline.dev?subject=Project%20Inquiry%20from%20${encodeURIComponent(email)}&body=Hi%20Hazrat,%20I'd%20like%20to%20discuss%20a%20project.`;
                 setStatus("success");
             }
         } catch {
-            window.location.href = `mailto:hazratummar9@gmail.com?subject=Project%20Inquiry&body=Hi%20Hazrat,%20I'd%20like%20to%20discuss%20a%20project.`;
+            window.location.href = `mailto:support@neatline.dev?subject=Project%20Inquiry&body=Hi%20Hazrat,%20I'd%20like%20to%20discuss%20a%20project.`;
             setStatus("idle");
         }
     };

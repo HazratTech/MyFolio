@@ -80,7 +80,7 @@ export default function PrivacyPolicy() {
                 <section>
                     <h2 className="text-2xl font-bold text-foreground mb-4">6. Contact Details</h2>
                     <p>
-                        If you have any questions about this privacy policy or our privacy practices, please contact us at <a href="mailto:contact@neatline.dev" className="text-primary hover:underline">contact@neatline.dev</a> or via the contact form on this website.
+                        If you have any questions about this privacy policy or our privacy practices, please contact us at <a href="mailto:support@neatline.dev" className="text-primary hover:underline">support@neatline.dev</a> or via the contact form on this website.
                     </p>
                 </section>
             </div>

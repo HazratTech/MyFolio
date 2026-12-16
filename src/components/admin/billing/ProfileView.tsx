@@ -28,7 +28,7 @@ export default function ProfileView({ profile, onRefresh }: ProfileViewProps) {
       { accountName: "SBI Account", bankName: "State Bank of India" },
     ],
     defaultCurrency: "USD",
-    invoicePrefix: "RW-2026-",
+    invoicePrefix: "NL-2026-",
     nextInvoiceNumber: 1,
   });
 

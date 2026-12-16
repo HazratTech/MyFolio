@@ -227,11 +227,11 @@ export const Footer = async () => {
                         <FooterQuickInquiry />
                         <div className="pt-2 space-y-1.5">
                             <a 
-                                href="mailto:hazratummar9@gmail.com"
+                                href="mailto:support@neatline.dev"
                                 className="text-xs font-medium text-slate-600 hover:text-blue-600 transition-colors flex items-center gap-2"
                             >
                                 <Mail className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-                                <span>hazratummar9@gmail.com</span>
+                                <span>support@neatline.dev</span>
                             </a>
                             <div className="flex items-center gap-3 pt-1 text-xs">
                                 <a 

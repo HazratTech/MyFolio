@@ -54,7 +54,7 @@ const aboutSchema = {
             "description": "Independent senior software engineer specializing in production native mobile app architecture (Kotlin, Jetpack Compose, SwiftUI, KMP), high-throughput backend microservices (Spring Boot, FastAPI), and AI-powered business automation. Founder of Neatline.",
             "url": "https://neatline.dev/about",
             "image": "https://neatline.dev/og-banner.png",
-            "email": "hazratummar9@gmail.com",
+            "email": "support@neatline.dev",
             "sameAs": [
                 "https://github.com/ihazratummar",
                 "https://www.linkedin.com/in/hazrat-ummar-shaikh/",

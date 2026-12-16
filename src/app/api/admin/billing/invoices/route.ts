@@ -41,7 +41,7 @@ export async function POST(req: Request) {
     if (!profile) {
       profile = await BusinessProfile.create({
         legalName: "Neatline Tech",
-        invoicePrefix: "RW-2026-",
+        invoicePrefix: "NL-2026-",
         nextInvoiceNumber: 1,
       });
     }

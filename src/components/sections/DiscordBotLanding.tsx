@@ -502,7 +502,7 @@ export const DiscordBotLanding = () => {
                                     {quickSubmitResult === "failed" && (
                                         <p className="text-rose-700 bg-rose-50 border border-rose-200 p-2 rounded-xl text-xs font-semibold text-center mt-2 flex items-center justify-center gap-1.5">
                                             <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                                            <span>Failed to send. Please contact hazratummar9@gmail.com directly.</span>
+                                            <span>Failed to send. Please contact support@neatline.dev directly.</span>
                                         </p>
                                     )}
                                 </form>
@@ -1449,7 +1449,7 @@ export const DiscordBotLanding = () => {
                                 {submitResult === "failed" && (
                                     <p className="text-rose-800 bg-rose-50 border border-rose-200 p-3 rounded-xl font-semibold text-center text-xs flex items-center justify-center gap-1.5">
                                         <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
-                                        <span>Submission failed. Please email hazratummar9@gmail.com directly.</span>
+                                        <span>Submission failed. Please email support@neatline.dev directly.</span>
                                     </p>
                                 )}
                             </form>

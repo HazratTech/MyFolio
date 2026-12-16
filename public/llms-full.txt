@@ -7,7 +7,7 @@
 - Domain: https://neatline.dev
 - Founder: Hazrat Ummar Shaikh
 - Role: Lead Software Engineer & Architect
-- Contact Email: hazratummar9@gmail.com
+- Contact Email: support@neatline.dev
 - GitHub: https://github.com/ihazratummar
 - LinkedIn: https://www.linkedin.com/in/hazrat-ummar-shaikh/
 - X (Twitter): https://x.com/ihazratummar9

@@ -66,7 +66,7 @@ export default function InvoiceBuilder({
 
   useEffect(() => {
     if (profile && !invoiceNumber) {
-      const prefix = profile.invoicePrefix || "RW-2026-";
+      const prefix = profile.invoicePrefix || "NL-2026-";
       const seq = String(profile.nextInvoiceNumber || 1).padStart(3, "0");
       setInvoiceNumber(`${prefix}${seq}`);
     }

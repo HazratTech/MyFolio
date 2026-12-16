@@ -937,7 +937,7 @@ export const MobileAppLanding = () => {
 
                                     {formStatus === "error" && (
                                         <div className="text-center text-xs text-rose-600 pt-2 font-medium">
-                                            Unable to submit at this moment. Please email us directly at hazratummar9@gmail.com.
+                                            Unable to submit at this moment. Please email us directly at support@neatline.dev.
                                         </div>
                                     )}
 

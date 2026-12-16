@@ -1275,7 +1275,7 @@ export default function LeadsAdminPage() {
                                         <div className="bg-slate-50 border-b border-slate-200 p-3.5 space-y-1 text-xs">
                                             <div className="flex items-center gap-2">
                                                 <span className="font-semibold text-slate-500 w-14">From:</span>
-                                                <span className="font-medium text-slate-900">Hazrat Ummar &lt;hazratummar9@gmail.com&gt;</span>
+                                                <span className="font-medium text-slate-900">Hazrat Ummar &lt;support@neatline.dev&gt;</span>
                                             </div>
                                             <div className="flex items-center gap-2">
                                                 <span className="font-semibold text-slate-500 w-14">To:</span>

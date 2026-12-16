@@ -93,11 +93,11 @@ export const Contact = () => {
                     message: "",
                 });
             } else {
-                setResult("Failed to send message. Please email directly at hazratummar9@gmail.com");
+                setResult("Failed to send message. Please email directly at support@neatline.dev");
             }
         } catch (error) {
             console.error("Failed to send message:", error);
-            setResult("Failed to send message. Please email directly at hazratummar9@gmail.com");
+            setResult("Failed to send message. Please email directly at support@neatline.dev");
         } finally {
             setIsSubmitting(false);
         }
@@ -250,8 +250,8 @@ export const Contact = () => {
                                     </div>
                                     <div>
                                         <div className="text-xs text-slate-500 font-medium">Canonical Email (RFPs &amp; Contracts)</div>
-                                        <a href="mailto:hazratummar9@gmail.com" className="font-semibold text-slate-900 hover:text-blue-600 transition-colors text-xs">
-                                            hazratummar9@gmail.com
+                                        <a href="mailto:support@neatline.dev" className="font-semibold text-slate-900 hover:text-blue-600 transition-colors text-xs">
+                                            support@neatline.dev
                                         </a>
                                     </div>
                                 </div>

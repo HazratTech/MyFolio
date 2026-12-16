@@ -125,7 +125,7 @@ const jsonLd = {
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "Customer Support & Engineering",
-        "email": "hazratummar9@gmail.com",
+        "email": "support@neatline.dev",
         "url": "https://neatline.dev/contact"
       },
       "sameAs": [

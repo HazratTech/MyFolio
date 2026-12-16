@@ -558,7 +558,7 @@ export const AboutLanding = () => {
                                     <span>Discord</span>
                                 </a>
                                 <a 
-                                    href="mailto:hazratummar9@gmail.com"
+                                    href="mailto:support@neatline.dev"
                                     className="inline-flex items-center gap-2 px-5 h-[50px] rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 hover:text-slate-900 font-semibold text-sm transition-colors"
                                 >
                                     <Mail className="w-4 h-4 text-slate-500" />

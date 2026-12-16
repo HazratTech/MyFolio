@@ -14,7 +14,7 @@ export async function GET() {
         tradeName: "Neatline",
         address: "Bengaluru, Karnataka",
         country: "India",
-        invoicePrefix: "RW-2026-",
+        invoicePrefix: "NL-2026-",
         nextInvoiceNumber: 1,
         defaultCurrency: "USD",
       });

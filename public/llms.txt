@@ -8,7 +8,7 @@ Neatline is a one-engineer studio where clients work directly with senior softwa
 
 - Founder: Hazrat Ummar Shaikh — Senior Software Engineer & Architect
 - Website: https://neatline.dev
-- Email: hazratummar9@gmail.com
+- Email: support@neatline.dev
 - GitHub: https://github.com/ihazratummar
 - LinkedIn: https://www.linkedin.com/in/hazrat-ummar-shaikh/
 
@@ -46,4 +46,4 @@ A: We implement strict Retrieval-Augmented Generation (RAG). Every user query tr
 ## Contact
 
 - [Start a Project](https://neatline.dev/contact): Work directly with founder Hazrat Ummar Shaikh.
-- Email: hazratummar9@gmail.com
+- Email: support@neatline.dev
