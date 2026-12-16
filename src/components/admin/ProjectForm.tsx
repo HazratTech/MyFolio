@@ -260,7 +260,7 @@ export default function ProjectForm({ params }: { params: { id?: string } }) {
                                             name="liveUrl"
                                             value={formData.liveUrl}
                                             onChange={handleChange}
-                                            placeholder="https://relayworks.dev/..."
+                                            placeholder="https://neatline.dev/..."
                                             className="bg-white border-slate-200 text-slate-900"
                                         />
                                     </div>

@@ -21,7 +21,7 @@ function generateDefaultPitch(
 
 Saw your requirement around ${painSignal} for ${safeCompany}.
 
-I run RelayWorks (https://relayworks.dev) — I build high-concurrency Discord bots and automation engines (Python 3.12, modern Discord Components V2, SQLite in WAL mode, and MongoDB).
+I run Neatline (https://neatline.dev) — I build high-concurrency Discord bots and automation engines (Python 3.12, modern Discord Components V2, SQLite in WAL mode, and MongoDB).
 
 Past production bots include ClutchBot, Clipping Club (crypto creator view bounty engine), and Veridex RPG (54-module game economy).
 
@@ -29,7 +29,7 @@ Can deliver this on a fixed 2-week sprint ($1,200 – $2,000) with direct reposi
 
 Best,
 Hazrat Ummar
-https://relayworks.dev | Telegram: @hazratummar`
+https://neatline.dev | Telegram: @hazratummar`
         };
     }
 
@@ -46,7 +46,7 @@ Turnaround is 2 to 4 weeks on a fixed sprint. Let me know if you'd like to revie
 
 Best,
 Hazrat Ummar
-https://relayworks.dev`
+https://neatline.dev`
         };
     }
 
@@ -63,7 +63,7 @@ Happy to share architecture breakdowns or jump on a quick 10-minute discovery ch
 
 Best,
 Hazrat Ummar
-https://relayworks.dev | Telegram: @hazratummar`
+https://neatline.dev | Telegram: @hazratummar`
         };
     }
 
@@ -80,7 +80,7 @@ Available immediately on a flexible contractor or fixed sprint agreement.
 
 Best,
 Hazrat Ummar
-https://relayworks.dev | Telegram: @hazratummar`
+https://neatline.dev | Telegram: @hazratummar`
     };
 }
 

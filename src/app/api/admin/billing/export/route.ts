@@ -53,7 +53,7 @@ export async function GET() {
 
     const manifest = {
       exportedAt: new Date().toISOString(),
-      businessName: profile?.tradeName || "RelayWorks",
+      businessName: profile?.tradeName || "Neatline",
       recordsCount: {
         invoices: invoices.length,
         payments: payments.length,

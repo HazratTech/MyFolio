@@ -2,30 +2,30 @@ import { Contact } from "@/components/sections/Contact";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Contact Our Engineering Team | RelayWorks",
-    description: "Get in touch directly with lead engineer Hazrat Ummar Shaikh at RelayWorks. Inquire about custom native mobile apps, backend microservices, and automation sprints.",
+    title: "Contact Our Engineering Team | Neatline",
+    description: "Get in touch directly with lead engineer Hazrat Ummar Shaikh at Neatline. Inquire about custom native mobile apps, backend microservices, and automation sprints.",
     alternates: {
-        canonical: "https://relayworks.dev/contact",
+        canonical: "https://neatline.dev/contact",
     },
     openGraph: {
-        title: "Contact RelayWorks | Lead Software Engineer",
+        title: "Contact Neatline | Lead Software Engineer",
         description: "Direct discovery and sprint inquiries for custom mobile apps, cloud backends, and Discord platform automations.",
-        url: "https://relayworks.dev/contact",
+        url: "https://neatline.dev/contact",
         type: "website",
         images: [
             {
-                url: "https://relayworks.dev/og-banner.png",
+                url: "https://neatline.dev/og-banner.png",
                 width: 1200,
                 height: 630,
-                alt: "Contact RelayWorks",
+                alt: "Contact Neatline",
             }
         ]
     },
     twitter: {
         card: "summary_large_image",
-        title: "Contact Our Engineering Team | RelayWorks",
-        description: "Get in touch directly with lead engineer Hazrat Ummar Shaikh at RelayWorks.",
-        images: ["https://relayworks.dev/og-banner.png"],
+        title: "Contact Our Engineering Team | Neatline",
+        description: "Get in touch directly with lead engineer Hazrat Ummar Shaikh at Neatline.",
+        images: ["https://neatline.dev/og-banner.png"],
     }
 };
 
@@ -34,18 +34,18 @@ const contactSchema = {
     "@graph": [
         {
             "@type": "ContactPage",
-            "@id": "https://relayworks.dev/contact#webpage",
-            "url": "https://relayworks.dev/contact",
-            "name": "Contact Our Engineering Team | RelayWorks",
+            "@id": "https://neatline.dev/contact#webpage",
+            "url": "https://neatline.dev/contact",
+            "name": "Contact Our Engineering Team | Neatline",
             "description": "Direct engineering inquiries for custom mobile applications, cloud backend architectures, and Discord platform automations.",
             "isPartOf": {
-                "@id": "https://relayworks.dev/#website"
+                "@id": "https://neatline.dev/#website"
             },
             "about": {
-                "@id": "https://relayworks.dev/#organization"
+                "@id": "https://neatline.dev/#organization"
             },
             "mainEntity": {
-                "@id": "https://relayworks.dev/about#person"
+                "@id": "https://neatline.dev/about#person"
             }
         },
         {
@@ -55,13 +55,13 @@ const contactSchema = {
                     "@type": "ListItem",
                     "position": 1,
                     "name": "Home",
-                    "item": "https://relayworks.dev"
+                    "item": "https://neatline.dev"
                 },
                 {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Contact",
-                    "item": "https://relayworks.dev/contact"
+                    "item": "https://neatline.dev/contact"
                 }
             ]
         }

@@ -330,11 +330,11 @@ export default function LeadsAdminPage() {
         
         // Preset 1: Technical Peer (In-depth engineering & architectural guardrails)
         const technicalSubject = lead.personalizedEmail?.subject || `re: HN post (${lead.category} engineering for ${lead.company})`;
-        const technicalBody = lead.personalizedEmail?.body || `Hi ${lead.decisionMaker},\n\nSaw your note regarding ${lead.company}'s requirements around ${lead.painSignal}.\n\nI build production-grade ${lead.category.toLowerCase()} systems at RelayWorks (https://relayworks.dev) using ${tech}.\n\nWould love to discuss how I can help your team ship faster on a fixed sprint or contractor agreement.\n\nBest,\nHazrat Ummar\nhttps://relayworks.dev | Telegram: @hazratummar`;
+        const technicalBody = lead.personalizedEmail?.body || `Hi ${lead.decisionMaker},\n\nSaw your note regarding ${lead.company}'s requirements around ${lead.painSignal}.\n\nI build production-grade ${lead.category.toLowerCase()} systems at Neatline (https://neatline.dev) using ${tech}.\n\nWould love to discuss how I can help your team ship faster on a fixed sprint or contractor agreement.\n\nBest,\nHazrat Ummar\nhttps://neatline.dev | Telegram: @hazratummar`;
 
         // Preset 2: Direct 3-Sentence DM (Ultra concise cold message)
         const conciseSubject = `Quick question re: ${lead.company} ${lead.category.toLowerCase()}`;
-        const conciseBody = `Hi ${lead.decisionMaker},\n\nSaw your post regarding ${lead.company}'s need for ${lead.painSignal}.\n\nI specialize in ${tech} and ship production-ready ${lead.category.toLowerCase()} on 1-2 week fixed sprints.\n\nAre you open to a brief 5-minute chat this week?\n\nBest,\nHazrat Ummar\nhttps://relayworks.dev | Telegram: @hazratummar`;
+        const conciseBody = `Hi ${lead.decisionMaker},\n\nSaw your post regarding ${lead.company}'s need for ${lead.painSignal}.\n\nI specialize in ${tech} and ship production-ready ${lead.category.toLowerCase()} on 1-2 week fixed sprints.\n\nAre you open to a brief 5-minute chat this week?\n\nBest,\nHazrat Ummar\nhttps://neatline.dev | Telegram: @hazratummar`;
 
         // Preset 3: Case Study & Proof
         let proofStory = "built high-throughput bot architectures handling 99.9% uptime";
@@ -349,7 +349,7 @@ export default function LeadsAdminPage() {
         }
 
         const caseStudySubject = `Relevant case study for ${lead.company}: ${lead.category} architecture`;
-        const caseStudyBody = `Hi ${lead.decisionMaker},\n\nI noticed ${lead.company}'s post about ${lead.painSignal}.\n\nRecently, I ${proofStory} for clients in similar problem spaces using ${tech}.\n\nHappy to share the live repository architecture, demo videos, and technical breakdown if you're evaluating contractors for this.\n\nBest,\nHazrat Ummar\nhttps://relayworks.dev | Telegram: @hazratummar`;
+        const caseStudyBody = `Hi ${lead.decisionMaker},\n\nI noticed ${lead.company}'s post about ${lead.painSignal}.\n\nRecently, I ${proofStory} for clients in similar problem spaces using ${tech}.\n\nHappy to share the live repository architecture, demo videos, and technical breakdown if you're evaluating contractors for this.\n\nBest,\nHazrat Ummar\nhttps://neatline.dev | Telegram: @hazratummar`;
 
         return {
             technical: { subject: technicalSubject, body: technicalBody },

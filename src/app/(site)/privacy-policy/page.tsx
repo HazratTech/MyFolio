@@ -2,8 +2,8 @@ import React from "react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Privacy Policy | RelayWorks",
-    description: "Read our privacy policy to understand how RelayWorks collects, uses, protects, and handles your personal data.",
+    title: "Privacy Policy | Neatline",
+    description: "Read our privacy policy to understand how Neatline collects, uses, protects, and handles your personal data.",
     alternates: {
         canonical: '/privacy-policy',
     }
@@ -19,7 +19,7 @@ export default function PrivacyPolicy() {
                 <section>
                     <h2 className="text-2xl font-bold text-foreground mb-4">1. Introduction</h2>
                     <p>
-                        Welcome to the RelayWorks website. We respect your privacy and are committed to protecting your personal data.
+                        Welcome to the Neatline website. We respect your privacy and are committed to protecting your personal data.
                         This privacy policy will inform you as to how we look after your personal data when you visit our website
                         and tell you about your privacy rights and how the law protects you.
                     </p>
@@ -80,7 +80,7 @@ export default function PrivacyPolicy() {
                 <section>
                     <h2 className="text-2xl font-bold text-foreground mb-4">6. Contact Details</h2>
                     <p>
-                        If you have any questions about this privacy policy or our privacy practices, please contact us at <a href="mailto:contact@relayworks.dev" className="text-primary hover:underline">contact@relayworks.dev</a> or via the contact form on this website.
+                        If you have any questions about this privacy policy or our privacy practices, please contact us at <a href="mailto:contact@neatline.dev" className="text-primary hover:underline">contact@neatline.dev</a> or via the contact form on this website.
                     </p>
                 </section>
             </div>

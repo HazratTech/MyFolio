@@ -354,7 +354,7 @@ Return JSON: {"twitter": "...", "linkedin": "...", "facebook": "..."}`,
                 await sendSocialMediaWebhook(
                     socialData,
                     newPost.title,
-                    `https://relayworks.dev/blog/${newPost.slug}`,
+                    `https://neatline.dev/blog/${newPost.slug}`,
                     newPost.coverImage
                 );
             }

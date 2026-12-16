@@ -641,10 +641,10 @@ export const LandingPage = () => {
                             The Anti-Agency Advantage
                         </div>
                         <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-heading text-slate-950 tracking-tight leading-tight">
-                            Why clients choose RelayWorks over traditional agencies.
+                            Why clients choose Neatline over traditional agencies.
                         </h2>
                         <p className="text-slate-600 text-base md:text-lg mt-4 leading-relaxed">
-                            Traditional agencies bill high markups to support layers of non-technical management. RelayWorks gives you direct access to the engineer building your codebase.
+                            Traditional agencies bill high markups to support layers of non-technical management. Neatline gives you direct access to the engineer building your codebase.
                         </p>
                     </div>
 
@@ -680,7 +680,7 @@ export const LandingPage = () => {
                             </ul>
                         </div>
 
-                        {/* RelayWorks Model */}
+                        {/* Neatline Model */}
                         <div
                             style={{ borderColor: "#2563eb" }}
                             className="p-8 rounded-2xl bg-white border-2 shadow-xl shadow-blue-600/10 relative"
@@ -690,7 +690,7 @@ export const LandingPage = () => {
                                 className="text-xs font-bold uppercase tracking-wider mb-6 flex items-center gap-2 px-3 py-1 rounded-full w-fit shadow-sm text-white"
                             >
                                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                                RelayWorks Boutique Model
+                                Neatline Boutique Model
                             </div>
                             <ul className="space-y-4 text-sm text-slate-800">
                                 <li className="flex items-start gap-3">

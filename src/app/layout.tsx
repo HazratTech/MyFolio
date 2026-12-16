@@ -15,17 +15,17 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://relayworks.dev"),
+  metadataBase: new URL("https://neatline.dev"),
   alternates: {
-    canonical: "https://relayworks.dev",
+    canonical: "https://neatline.dev",
     types: {
-      "application/rss+xml": "https://relayworks.dev/blog/feed.xml",
+      "application/rss+xml": "https://neatline.dev/blog/feed.xml",
     },
   },
-  title: "RelayWorks — Production Mobile Apps, Scalable Backends & AI Systems",
+  title: "Neatline — Production Mobile Apps, Scalable Backends & AI Systems",
   description: "Work directly with senior engineer Hazrat Ummar Shaikh. We engineer production-grade Android & KMP mobile apps, resilient cloud backends, and custom automations with verified code and transparent sprint milestones.",
   keywords: [
-    "RelayWorks",
+    "Neatline",
     "Production Mobile Apps",
     "Native Android App Developer",
     "Hire Kotlin Developer",
@@ -36,8 +36,8 @@ export const metadata: Metadata = {
     "Discord Bot Development",
     "Hazrat Ummar Shaikh"
   ],
-  authors: [{ name: "RelayWorks", url: "https://relayworks.dev" }],
-  creator: "RelayWorks",
+  authors: [{ name: "Neatline", url: "https://neatline.dev" }],
+  creator: "Neatline",
   icons: {
     icon: '/favicon-brand.ico',
   },
@@ -48,24 +48,24 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://relayworks.dev",
-    title: "RelayWorks — Production Mobile Apps & Scalable Systems",
+    url: "https://neatline.dev",
+    title: "Neatline — Production Mobile Apps & Scalable Systems",
     description: "From offline-first Android apps to high-concurrency cloud backends, we build and ship software that scales. Work directly with senior engineer Hazrat Ummar Shaikh — zero agency bloat, 100% verified code.",
-    siteName: "RelayWorks",
+    siteName: "Neatline",
     images: [
       {
-        url: "https://relayworks.dev/og-banner.png",
+        url: "https://neatline.dev/og-banner.png",
         width: 1200,
         height: 630,
-        alt: "RelayWorks — Production Mobile Apps, Scalable Backends & AI Systems",
+        alt: "Neatline — Production Mobile Apps, Scalable Backends & AI Systems",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "RelayWorks — Production Mobile Apps & Scalable Systems",
+    title: "Neatline — Production Mobile Apps & Scalable Systems",
     description: "Offline-first Android & KMP mobile apps, scalable cloud backends, and custom automations. Work directly with senior engineer Hazrat Ummar Shaikh.",
-    images: ["https://relayworks.dev/og-banner.png"],
+    images: ["https://neatline.dev/og-banner.png"],
     creator: "@ihazratummar9",
   },
   robots: {
@@ -86,36 +86,36 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://relayworks.dev/#website",
-      "url": "https://relayworks.dev",
-      "name": "RelayWorks",
+      "@id": "https://neatline.dev/#website",
+      "url": "https://neatline.dev",
+      "name": "Neatline",
       "description": "Production Software Engineering Studio — Mobile Apps, Cloud Backends & Automations",
       "publisher": {
-        "@id": "https://relayworks.dev/#organization"
+        "@id": "https://neatline.dev/#organization"
       }
     },
     {
       "@type": "Organization",
-      "@id": "https://relayworks.dev/#organization",
-      "name": "RelayWorks",
+      "@id": "https://neatline.dev/#organization",
+      "name": "Neatline",
       "alternateName": [
         "Relay Works",
-        "relayworks.dev",
+        "neatline.dev",
         "Relaywork",
         "RelayWork"
       ],
-      "url": "https://relayworks.dev",
+      "url": "https://neatline.dev",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://relayworks.dev/icon.png"
+        "url": "https://neatline.dev/icon.png"
       },
-      "image": "https://relayworks.dev/og-banner.png",
+      "image": "https://neatline.dev/og-banner.png",
       "description": "Software engineering studio specializing in production native mobile apps (Android, iOS & KMP), high-throughput backend microservices (Spring Boot & FastAPI), and custom business automation.",
       "founder": {
         "@type": "Person",
         "name": "Hazrat Ummar Shaikh",
         "jobTitle": "Lead Software Engineer & Founder",
-        "url": "https://relayworks.dev/about",
+        "url": "https://neatline.dev/about",
         "sameAs": [
           "https://github.com/ihazratummar",
           "https://www.linkedin.com/in/hazrat-ummar-shaikh/",
@@ -126,7 +126,7 @@ const jsonLd = {
         "@type": "ContactPoint",
         "contactType": "Customer Support & Engineering",
         "email": "hazratummar9@gmail.com",
-        "url": "https://relayworks.dev/contact"
+        "url": "https://neatline.dev/contact"
       },
       "sameAs": [
         "https://github.com/ihazratummar",
@@ -154,7 +154,7 @@ const jsonLd = {
             "itemOffered": {
               "@type": "Service",
               "name": "Native Mobile App Development",
-              "url": "https://relayworks.dev/mobile-app-development",
+              "url": "https://neatline.dev/mobile-app-development",
               "description": "Production Native Android and iOS apps with local-first delta-sync."
             }
           },
@@ -163,7 +163,7 @@ const jsonLd = {
             "itemOffered": {
               "@type": "Service",
               "name": "Custom Discord Bot Development",
-              "url": "https://relayworks.dev/discord-bot",
+              "url": "https://neatline.dev/discord-bot",
               "description": "High-concurrency Discord automation, tickets, economy, and payments."
             }
           },
@@ -172,7 +172,7 @@ const jsonLd = {
             "itemOffered": {
               "@type": "Service",
               "name": "AI Chatbot Development",
-              "url": "https://relayworks.dev/ai-chatbot-development",
+              "url": "https://neatline.dev/ai-chatbot-development",
               "description": "Grounded conversational assistants with RAG vector search and CRM sync."
             }
           },
@@ -181,7 +181,7 @@ const jsonLd = {
             "itemOffered": {
               "@type": "Service",
               "name": "High-Throughput Backend & Microservices",
-              "url": "https://relayworks.dev/services",
+              "url": "https://neatline.dev/services",
               "description": "Scalable REST and WebSocket microservices in Spring Boot, Ktor, and FastAPI."
             }
           }
@@ -202,8 +202,8 @@ export default function RootLayout({
         <link rel="preconnect" href="https://minio-api.hazratdev.top" />
         <link rel="dns-prefetch" href="https://minio-api.hazratdev.top" />
         {/* AI Agent / LLM Discoverability */}
-        <link rel="describedby" href="https://relayworks.dev/llms.txt" type="text/plain" title="LLM Site Manifest" />
-        <link rel="alternate" href="https://relayworks.dev/llms-full.txt" type="text/plain" title="LLM Full Technical Manifest" />
+        <link rel="describedby" href="https://neatline.dev/llms.txt" type="text/plain" title="LLM Site Manifest" />
+        <link rel="alternate" href="https://neatline.dev/llms-full.txt" type="text/plain" title="LLM Full Technical Manifest" />
       </head>
       <body
         className={cn(

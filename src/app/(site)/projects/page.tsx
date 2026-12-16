@@ -2,30 +2,30 @@ import { Projects } from "@/components/sections/Projects";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Shipped Software & Engineering Systems | RelayWorks",
+    title: "Shipped Software & Engineering Systems | Neatline",
     description: "Browse our commercial software portfolio: production native mobile apps (Kotlin/Compose, SwiftUI, KMP), scalable backend microservices, and high-concurrency Discord platform automation by Hazrat Ummar Shaikh.",
     alternates: {
-        canonical: "https://relayworks.dev/projects",
+        canonical: "https://neatline.dev/projects",
     },
     openGraph: {
-        title: "Shipped Software & Engineering Systems | RelayWorks",
+        title: "Shipped Software & Engineering Systems | Neatline",
         description: "Commercial native mobile apps, backend microservices, and Discord platform automations engineered by Hazrat Ummar Shaikh.",
-        url: "https://relayworks.dev/projects",
+        url: "https://neatline.dev/projects",
         type: "website",
         images: [
             {
-                url: "https://relayworks.dev/og-banner.png",
+                url: "https://neatline.dev/og-banner.png",
                 width: 1200,
                 height: 630,
-                alt: "RelayWorks Projects Portfolio",
+                alt: "Neatline Projects Portfolio",
             }
         ]
     },
     twitter: {
         card: "summary_large_image",
-        title: "Shipped Software & Engineering Systems | RelayWorks",
+        title: "Shipped Software & Engineering Systems | Neatline",
         description: "Commercial native mobile apps, backend microservices, and Discord platform automations.",
-        images: ["https://relayworks.dev/og-banner.png"],
+        images: ["https://neatline.dev/og-banner.png"],
     }
 };
 
@@ -34,18 +34,18 @@ const projectsSchema = {
     "@graph": [
         {
             "@type": "CollectionPage",
-            "@id": "https://relayworks.dev/projects#webpage",
-            "url": "https://relayworks.dev/projects",
-            "name": "Shipped Software & Engineering Systems | RelayWorks",
+            "@id": "https://neatline.dev/projects#webpage",
+            "url": "https://neatline.dev/projects",
+            "name": "Shipped Software & Engineering Systems | Neatline",
             "description": "Commercial software portfolio: production native mobile apps, scalable backend microservices, and high-concurrency Discord platform automations.",
             "isPartOf": {
-                "@id": "https://relayworks.dev/#website"
+                "@id": "https://neatline.dev/#website"
             },
             "about": {
-                "@id": "https://relayworks.dev/#organization"
+                "@id": "https://neatline.dev/#organization"
             },
             "creator": {
-                "@id": "https://relayworks.dev/about#person"
+                "@id": "https://neatline.dev/about#person"
             }
         },
         {
@@ -55,13 +55,13 @@ const projectsSchema = {
                     "@type": "ListItem",
                     "position": 1,
                     "name": "Home",
-                    "item": "https://relayworks.dev"
+                    "item": "https://neatline.dev"
                 },
                 {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Projects",
-                    "item": "https://relayworks.dev/projects"
+                    "item": "https://neatline.dev/projects"
                 }
             ]
         }

@@ -128,12 +128,12 @@ export default function InvoicesList({
     setEmailModalInvoice(inv);
     setEmailTo(client?.email || "");
     setEmailSubject(
-      `Invoice ${inv.invoiceNumber} from ${profile?.tradeName || "RelayWorks"} (${inv.currency} ${(remaining > 0.01 && paid > 0 ? remaining : inv.totalAmount).toLocaleString()})`
+      `Invoice ${inv.invoiceNumber} from ${profile?.tradeName || "Neatline"} (${inv.currency} ${(remaining > 0.01 && paid > 0 ? remaining : inv.totalAmount).toLocaleString()})`
     );
     setEmailBody(
       `Hi ${inv.clientName},\n\nPlease find your invoice details below:\n\nInvoice #: ${inv.invoiceNumber}\nIssue Date: ${inv.issueDate}\nDue Date: ${inv.dueDate}\n${balanceSection}\n\nItems:\n${linesText}\n\nPayment Instructions:\n${inv.terms || "Cryptocurrency (USDT/USDC) or Direct Bank Transfer accepted."}${
         inv.pdfHash ? `\n\nSHA-256 Document Hash: ${inv.pdfHash}` : ""
-      }\n\nThanks,\n${profile?.legalName || "Hazrat Ummar"}\n${profile?.tradeName || "RelayWorks"}`
+      }\n\nThanks,\n${profile?.legalName || "Hazrat Ummar"}\n${profile?.tradeName || "Neatline"}`
     );
     setEmailNotice(null);
   };

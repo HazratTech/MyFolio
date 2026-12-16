@@ -3,12 +3,33 @@ import type { NextRequest } from 'next/server';
 import { verifyToken } from '@/lib/session';
 
 export async function middleware(request: NextRequest) {
-    // Only run on /admin routes
-    if (request.nextUrl.pathname.startsWith('/admin')) {
+    const rawHost =
+        request.headers.get('x-forwarded-host') ||
+        request.headers.get('host') ||
+        '';
+    const host = rawHost.split(':')[0].toLowerCase().trim();
+    const pathname = request.nextUrl.pathname;
+
+    // Permanently redirect legacy relayworks.dev web traffic to neatline.dev (301)
+    if (
+        (host === 'relayworks.dev' || host === 'www.relayworks.dev') &&
+        !pathname.startsWith('/api/cron/') &&
+        pathname !== '/app-ads.txt' &&
+        pathname !== '/ads.txt'
+    ) {
+        const targetUrl = new URL(
+            `${pathname}${request.nextUrl.search}`,
+            'https://neatline.dev'
+        );
+        return NextResponse.redirect(targetUrl, 301);
+    }
+
+    // Only run auth check on /admin routes
+    if (pathname.startsWith('/admin')) {
         // Allow access to login and callback without session
         if (
-            request.nextUrl.pathname === '/admin/login' ||
-            request.nextUrl.pathname === '/admin/oauth2callback'
+            pathname === '/admin/login' ||
+            pathname === '/admin/oauth2callback'
         ) {
             return NextResponse.next();
         }
@@ -38,5 +59,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-    matcher: '/admin/:path*',
+    matcher: '/((?!_next/static|_next/image|favicon.ico).*)',
 };

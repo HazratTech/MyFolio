@@ -186,7 +186,7 @@ export default function ProjectEstimator() {
       estimate.chosenAddons.length > 0
         ? estimate.chosenAddons.map((a) => `- ${a.label}`).join("\n")
         : "- Core MVP Scope";
-    return `Hi Hazrat, I used the RelayWorks Cost Estimator:
+    return `Hi Hazrat, I used the Neatline Cost Estimator:
 
 Service: ${activeService.label}
 Modules:

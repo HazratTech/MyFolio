@@ -47,7 +47,7 @@ export function generateInvoiceHTML(invoice: any, profile: any, client: any): st
         <tr>
           <td style="vertical-align: top; width: 58%;">
             <div style="font-size: 22px; font-weight: 800; color: #0f172a; letter-spacing: -0.4px;">
-              ${profile?.tradeName || "RelayWorks"}
+              ${profile?.tradeName || "Neatline"}
             </div>
             ${profile?.legalName && profile.legalName !== profile.tradeName
               ? `<div style="margin-top: 2px; font-size: 12px; font-weight: 600; color: #334155;">${profile.legalName}</div>`
@@ -229,11 +229,11 @@ export function generateInvoiceHTML(invoice: any, profile: any, client: any): st
       <table style="width: 100%; border-collapse: collapse; border-top: 1px solid #e2e8f0; padding-top: 14px; margin-top: 16px;">
         <tr>
           <td style="vertical-align: bottom; padding-top: 14px; font-size: 10px; color: #64748b;">
-            <div>Digitally issued by <strong>${profile?.legalName || profile?.tradeName || "RelayWorks"}</strong>.</div>
+            <div>Digitally issued by <strong>${profile?.legalName || profile?.tradeName || "Neatline"}</strong>.</div>
             ${invoice.pdfHash ? `<div style="margin-top: 3px; font-family: monospace; color: #475569;">SHA-256 Integrity Seal: ${invoice.pdfHash}</div>` : ""}
           </td>
           <td style="vertical-align: bottom; text-align: right; padding-top: 14px;">
-            <div style="font-size: 11px; font-weight: 700; color: #0f172a;">For ${profile?.tradeName || "RelayWorks"}</div>
+            <div style="font-size: 11px; font-weight: 700; color: #0f172a;">For ${profile?.tradeName || "Neatline"}</div>
             <div style="margin-top: 14px; font-size: 10px; color: #64748b; border-top: 1px solid #cbd5e1; display: inline-block; padding-top: 3px;">Authorized Signatory (Digitally Signed)</div>
           </td>
         </tr>

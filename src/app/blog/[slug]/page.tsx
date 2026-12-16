@@ -37,16 +37,16 @@ export async function generateMetadata({ params }: { params: { slug: string } })
         return { title: "Post Not Found" };
     }
 
-    let imageUrl = post.coverImage || "https://relayworks.dev/og-banner.png";
+    let imageUrl = post.coverImage || "https://neatline.dev/og-banner.png";
     if (imageUrl && !imageUrl.startsWith("http")) {
-        imageUrl = `https://relayworks.dev${imageUrl.startsWith("/") ? "" : "/"}${imageUrl}`;
+        imageUrl = `https://neatline.dev${imageUrl.startsWith("/") ? "" : "/"}${imageUrl}`;
     }
 
     const baseTitle = post.title ? post.title.trim() : "Technical Guide";
     // Ensure <title> is optimized for search engines (<= 60 chars) and never duplicates <h1>
-    let metaTitle = `${baseTitle} | RelayWorks`;
+    let metaTitle = `${baseTitle} | Neatline`;
     if (metaTitle.length > 60) {
-        metaTitle = `${baseTitle.substring(0, 46).trim()}... | RelayWorks`;
+        metaTitle = `${baseTitle.substring(0, 46).trim()}... | Neatline`;
     }
 
     return {
@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
         openGraph: {
             title: metaTitle,
             description: post.excerpt,
-            url: `https://relayworks.dev/blog/${params.slug}`,
+            url: `https://neatline.dev/blog/${params.slug}`,
             type: "article",
             publishedTime: post.publishedAt?.toString(),
             authors: ["Hazrat Ummar Shaikh"],
@@ -128,13 +128,13 @@ export default async function BlogPostPage({ params, searchParams }: { params: {
         ctaBtnText = "Explore iOS Development";
     }
 
-    const canonicalUrl = `https://relayworks.dev/blog/${post.slug}`;
+    const canonicalUrl = `https://neatline.dev/blog/${post.slug}`;
     const pubDate = post.publishedAt || post.createdAt || new Date();
     const modDate = post.updatedAt || post.publishedAt || post.createdAt || new Date();
 
-    let resolvedImage = post.coverImage || "https://relayworks.dev/og-banner.png";
+    let resolvedImage = post.coverImage || "https://neatline.dev/og-banner.png";
     if (resolvedImage && !resolvedImage.startsWith("http")) {
-        resolvedImage = `https://relayworks.dev${resolvedImage.startsWith("/") ? "" : "/"}${resolvedImage}`;
+        resolvedImage = `https://neatline.dev${resolvedImage.startsWith("/") ? "" : "/"}${resolvedImage}`;
     }
 
     const jsonLd: { "@context": string; "@graph": any[] } = {
@@ -146,7 +146,7 @@ export default async function BlogPostPage({ params, searchParams }: { params: {
                     "@type": "WebPage",
                     "@id": canonicalUrl
                 },
-                "headline": post.title ? post.title.substring(0, 110) : "RelayWorks Dispatch",
+                "headline": post.title ? post.title.substring(0, 110) : "Neatline Dispatch",
                 "image": [resolvedImage],
                 "datePublished": new Date(pubDate).toISOString(),
                 "dateModified": new Date(modDate).toISOString(),
@@ -154,11 +154,11 @@ export default async function BlogPostPage({ params, searchParams }: { params: {
                     "@type": "Person",
                     "name": "Hazrat Ummar Shaikh",
                     "jobTitle": "Lead Software Engineer & Studio Founder",
-                    "url": "https://relayworks.dev/about",
+                    "url": "https://neatline.dev/about",
                     "worksFor": {
                         "@type": "Organization",
-                        "name": "RelayWorks",
-                        "url": "https://relayworks.dev"
+                        "name": "Neatline",
+                        "url": "https://neatline.dev"
                     },
                     "sameAs": [
                         "https://github.com/ihazratummar",
@@ -168,11 +168,11 @@ export default async function BlogPostPage({ params, searchParams }: { params: {
                 },
                 "publisher": {
                     "@type": "Organization",
-                    "name": "RelayWorks",
-                    "url": "https://relayworks.dev",
+                    "name": "Neatline",
+                    "url": "https://neatline.dev",
                     "logo": {
                         "@type": "ImageObject",
-                        "url": "https://relayworks.dev/icon.png"
+                        "url": "https://neatline.dev/icon.png"
                     }
                 },
                 "description": post.excerpt || post.content.replace(/<[^>]*>/g, "").substring(0, 160)
@@ -184,19 +184,19 @@ export default async function BlogPostPage({ params, searchParams }: { params: {
                         "@type": "ListItem",
                         "position": 1,
                         "name": "Home",
-                        "item": "https://relayworks.dev"
+                        "item": "https://neatline.dev"
                     },
                     {
                         "@type": "ListItem",
                         "position": 2,
                         "name": "Dispatches",
-                        "item": "https://relayworks.dev/blog"
+                        "item": "https://neatline.dev/blog"
                     },
                     {
                         "@type": "ListItem",
                         "position": 3,
                         "name": post.category || "Engineering",
-                        "item": `https://relayworks.dev/blog/category/${encodeURIComponent(post.category || "Engineering")}`
+                        "item": `https://neatline.dev/blog/category/${encodeURIComponent(post.category || "Engineering")}`
                     },
                     {
                         "@type": "ListItem",

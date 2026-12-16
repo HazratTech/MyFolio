@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { DiscordBotLanding } from "@/components/sections/DiscordBotLanding";
 
 export const metadata: Metadata = {
-  title: "Custom Discord Bot Development Services | RelayWorks",
+  title: "Custom Discord Bot Development Services | Neatline",
   description: "Looking to make a custom Discord bot? Hire an expert Discord developer to create your own bot with ticket systems, verification, economy, and AI integrations. Free consultation & fast delivery.",
   alternates: {
-    canonical: "https://relayworks.dev/discord-bot",
+    canonical: "https://neatline.dev/discord-bot",
   },
   keywords: [
     "custom discord bot developer",
@@ -20,23 +20,23 @@ export const metadata: Metadata = {
     "discord moderation bot",
   ],
   openGraph: {
-    title: "Custom Discord Bot Developer & Development Services | RelayWorks",
+    title: "Custom Discord Bot Developer & Development Services | Neatline",
     description: "Looking to make a custom Discord bot? Hire an expert Discord developer to create your own bot with ticket systems, verification, economy, and AI integrations.",
-    url: "https://relayworks.dev/discord-bot",
+    url: "https://neatline.dev/discord-bot",
     images: [
       {
-        url: "https://relayworks.dev/og-banner.png",
+        url: "https://neatline.dev/og-banner.png",
         width: 1200,
         height: 630,
-        alt: "Custom Discord Bot Developer & Development Services | RelayWorks",
+        alt: "Custom Discord Bot Developer & Development Services | Neatline",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Custom Discord Bot Developer & Development Services | RelayWorks",
+    title: "Custom Discord Bot Developer & Development Services | Neatline",
     description: "Hire an expert Discord bot developer to create custom bots with ticket systems, economy, verification, and AI.",
-    images: ["https://relayworks.dev/og-banner.png"],
+    images: ["https://neatline.dev/og-banner.png"],
   }
 };
 
@@ -45,15 +45,15 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Service",
-      "@id": "https://relayworks.dev/discord-bot#service",
+      "@id": "https://neatline.dev/discord-bot#service",
       "name": "Custom Discord Bot Development Services",
       "serviceType": "Discord Bot Development",
       "description": "Professional Discord bot development in Python (discord.py) for moderation, ticket systems, custom verification, multi-server economies, and AI chatbots.",
       "provider": {
         "@type": "Organization",
-        "name": "RelayWorks",
-        "url": "https://relayworks.dev",
-        "logo": "https://relayworks.dev/logo-brand.png"
+        "name": "Neatline",
+        "url": "https://neatline.dev",
+        "logo": "https://neatline.dev/logo-brand.png"
       },
       "areaServed": "Worldwide",
       "hasOfferCatalog": {
@@ -90,25 +90,25 @@ const jsonLd = {
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://relayworks.dev"
+          "item": "https://neatline.dev"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Services",
-          "item": "https://relayworks.dev/services"
+          "item": "https://neatline.dev/services"
         },
         {
           "@type": "ListItem",
           "position": 3,
           "name": "Custom Discord Bot Development",
-          "item": "https://relayworks.dev/discord-bot"
+          "item": "https://neatline.dev/discord-bot"
         }
       ]
     },
     {
       "@type": "FAQPage",
-      "@id": "https://relayworks.dev/discord-bot#faq",
+      "@id": "https://neatline.dev/discord-bot#faq",
       "mainEntity": [
         {
           "@type": "Question",

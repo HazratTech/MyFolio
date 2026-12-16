@@ -6,7 +6,7 @@ import Category from '@/models/Category'
 export const dynamic = 'force-dynamic'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-    const baseUrl = 'https://relayworks.dev'
+    const baseUrl = 'https://neatline.dev'
 
     const staticPages = [
         '/',

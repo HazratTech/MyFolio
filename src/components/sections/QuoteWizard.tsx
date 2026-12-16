@@ -97,7 +97,7 @@ export const QuoteWizard = () => {
         const service = serviceOptions.find(s => s.id === selectedService);
 
         const embed = {
-            title: "New Project Quote Request: RelayWorks",
+            title: "New Project Quote Request: Neatline",
             color: 0x2563eb,
             fields: [
                 { name: "Service", value: service?.title || selectedService || "N/A", inline: true },
@@ -109,7 +109,7 @@ export const QuoteWizard = () => {
                 { name: "Discord", value: contactInfo.discord || "N/A", inline: true },
                 { name: "Additional Notes", value: contactInfo.notes || "None" },
             ],
-            footer: { text: "RelayWorks Quote Wizard • " + new Date().toLocaleDateString() },
+            footer: { text: "Neatline Quote Wizard • " + new Date().toLocaleDateString() },
         };
 
         try {

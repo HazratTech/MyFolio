@@ -19,7 +19,7 @@ export const Footer = async () => {
     const fallbackSocials = [
         { name: "GitHub", href: "https://github.com/ihazratummar", icon: "Github" },
         { name: "Telegram", href: "https://t.me/hazratummar", icon: "Send" },
-        { name: "Company Instagram", href: "https://www.instagram.com/relayworks.dev/", icon: "Instagram" },
+        { name: "Company Instagram", href: "https://www.instagram.com/neatline.dev/", icon: "Instagram" },
         { name: "Personal Instagram", href: "https://www.instagram.com/ihazratummar/", icon: "Instagram" },
         { name: "Discord", href: "https://discord.com/users/ihazratummar", icon: "MessageSquare" },
         { name: "LinkedIn", href: "https://www.linkedin.com/in/hazrat-ummar-shaikh/", icon: "Linkedin" },
@@ -49,7 +49,7 @@ export const Footer = async () => {
                         <Link href="/" className="inline-flex items-center gap-2.5 hover:opacity-90 transition-opacity">
                             <Image 
                                 src="/icon.png" 
-                                alt="RelayWorks Logo" 
+                                alt="Neatline Logo" 
                                 width={32} 
                                 height={32} 
                                 className="h-8 w-8 object-contain" 
@@ -255,7 +255,7 @@ export const Footer = async () => {
                 {/* Bottom Legal Row */}
                 <div className="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
                     <p>
-                        &copy; {new Date().getFullYear()} RelayWorks Studio. All rights reserved. Founded & engineered by Hazrat Ummar Shaikh.
+                        &copy; {new Date().getFullYear()} Neatline Studio. All rights reserved. Founded & engineered by Hazrat Ummar Shaikh.
                     </p>
                     <div className="flex flex-wrap items-center gap-4 sm:gap-6">
                         <Link href="/sitemap" className="hover:text-blue-600 transition-colors font-medium text-slate-600">Sitemap</Link>

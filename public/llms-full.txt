@@ -1,10 +1,10 @@
-# RelayWorks — Full Technical Manifest & Knowledge Base
+# Neatline — Full Technical Manifest & Knowledge Base
 
-> RelayWorks is an independent software engineering studio founded and operated by Hazrat Ummar Shaikh. We architect, build, and ship production native mobile applications, high-concurrency backend microservices, custom platform automation (Discord & Slack), and domain-grounded conversational AI workflows. Clients work directly with the senior engineer — no agency layers, no junior hand-offs.
+> Neatline is an independent software engineering studio founded and operated by Hazrat Ummar Shaikh. We architect, build, and ship production native mobile applications, high-concurrency backend microservices, custom platform automation (Discord & Slack), and domain-grounded conversational AI workflows. Clients work directly with the senior engineer — no agency layers, no junior hand-offs.
 
 ## Studio Identity
-- Name: RelayWorks
-- Domain: https://relayworks.dev
+- Name: Neatline
+- Domain: https://neatline.dev
 - Founder: Hazrat Ummar Shaikh
 - Role: Lead Software Engineer & Architect
 - Contact Email: hazratummar9@gmail.com
@@ -16,7 +16,7 @@
 ---
 
 ## 1. Native & Multiplatform Mobile App Development
-URL: https://relayworks.dev/mobile-app-development
+URL: https://neatline.dev/mobile-app-development
 
 ### What We Build
 Production-grade native mobile applications for Android, iOS, and cross-platform using Kotlin Multiplatform. Every app ships with offline-first data architecture, 60FPS declarative UI, and full App Store/Play Store compliance.
@@ -49,7 +49,7 @@ A: Native Android MVP starts at $1,490. Android & iOS dual-platform suite starts
 ---
 
 ## 2. High-Throughput Backend & Microservice Architecture
-URL: https://relayworks.dev/services
+URL: https://neatline.dev/services
 
 ### What We Build
 Scalable REST and WebSocket API backends that power mobile apps, web dashboards, and automation systems. Designed for high concurrency, containerized deployment, and zero-downtime updates.
@@ -71,7 +71,7 @@ A: PostgreSQL for relational data with strong consistency guarantees, MongoDB fo
 ---
 
 ## 3. Custom Discord Bots & Platform Automation
-URL: https://relayworks.dev/discord-bot
+URL: https://neatline.dev/discord-bot
 
 ### What We Build
 High-concurrency Discord bots with custom moderation, ticket systems, verification flows, multi-currency economy engines, Stripe payment integration, and game server connections. Built in Python with discord.py/nextcord.
@@ -96,7 +96,7 @@ A: Basic bots (slash commands, welcome cards, moderation) start at $149. Advance
 ---
 
 ## 4. Conversational AI & Business Workflows
-URL: https://relayworks.dev/ai-chatbot-development
+URL: https://neatline.dev/ai-chatbot-development
 
 ### What We Build
 Production AI chatbots and conversational agents grounded in your company's verified knowledge base. Deployed on websites and WhatsApp Business with CRM synchronization, automated calendar booking, and zero hallucinations.
@@ -146,4 +146,4 @@ Hazrat Ummar Shaikh is an independent senior software engineer specializing in p
 - GitHub: https://github.com/ihazratummar
 - LinkedIn: https://www.linkedin.com/in/hazrat-ummar-shaikh/
 - Google Play: https://play.google.com/store/apps/dev?id=8511073495389394372
-- About Page: https://relayworks.dev/about
+- About Page: https://neatline.dev/about

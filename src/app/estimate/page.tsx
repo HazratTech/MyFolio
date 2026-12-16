@@ -2,11 +2,11 @@ import { Metadata } from "next";
 import ProjectEstimator from "@/components/sections/ProjectEstimator";
 
 export const metadata: Metadata = {
-  title: "Project Cost & Scope Estimator | RelayWorks",
+  title: "Project Cost & Scope Estimator | Neatline",
   description:
     "Calculate transparent fixed-scope pricing and timeline for custom Discord bots, Android/KMP apps, AI agents, and backend engineering.",
   alternates: {
-    canonical: "https://relayworks.dev/estimate",
+    canonical: "https://neatline.dev/estimate",
   },
 };
 

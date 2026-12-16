@@ -20,15 +20,15 @@ import {
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-    title: "Sitemap & Engineering Architecture Index | RelayWorks",
-    description: "Complete architectural index of RelayWorks. Browse all 50+ technical dispatches, production guides, core software engineering capabilities, and topic categories.",
+    title: "Sitemap & Engineering Architecture Index | Neatline",
+    description: "Complete architectural index of Neatline. Browse all 50+ technical dispatches, production guides, core software engineering capabilities, and topic categories.",
     alternates: {
-        canonical: "https://relayworks.dev/sitemap",
+        canonical: "https://neatline.dev/sitemap",
     },
     openGraph: {
-        title: "RelayWorks Architecture Index & Sitemap",
+        title: "Neatline Architecture Index & Sitemap",
         description: "Complete archive of all 50+ production engineering articles, category hubs, and technical capabilities by Hazrat Ummar Shaikh.",
-        url: "https://relayworks.dev/sitemap",
+        url: "https://neatline.dev/sitemap",
         type: "website",
     }
 };
@@ -120,9 +120,9 @@ export default async function SitemapPage() {
     const jsonLd = {
         "@context": "https://schema.org",
         "@type": "ItemPage",
-        "name": "RelayWorks Sitemap & Architectural Index",
+        "name": "Neatline Sitemap & Architectural Index",
         "description": "Complete architectural index of all engineering guides, core capabilities, and topic categories.",
-        "url": "https://relayworks.dev/sitemap",
+        "url": "https://neatline.dev/sitemap",
         "breadcrumb": {
             "@type": "BreadcrumbList",
             "itemListElement": [
@@ -130,13 +130,13 @@ export default async function SitemapPage() {
                     "@type": "ListItem",
                     "position": 1,
                     "name": "Home",
-                    "item": "https://relayworks.dev"
+                    "item": "https://neatline.dev"
                 },
                 {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Sitemap",
-                    "item": "https://relayworks.dev/sitemap"
+                    "item": "https://neatline.dev/sitemap"
                 }
             ]
         }
@@ -179,7 +179,7 @@ export default async function SitemapPage() {
 
                     {/* Subheadline */}
                     <p className="text-lg md:text-xl text-slate-600 max-w-3xl leading-relaxed mb-8 font-normal">
-                        A two-click crawl directory of all {posts.length} engineering dispatches, specialized sprint capabilities, and topic hubs published by RelayWorks.
+                        A two-click crawl directory of all {posts.length} engineering dispatches, specialized sprint capabilities, and topic hubs published by Neatline.
                     </p>
 
                     {/* Credibility Stats Pill */}
@@ -235,7 +235,7 @@ export default async function SitemapPage() {
                                         </p>
                                     </div>
                                     <div className="mt-4 pt-3 border-t border-slate-100 text-[11px] font-mono text-slate-400">
-                                        relayworks.dev{page.href}
+                                        neatline.dev{page.href}
                                     </div>
                                 </Link>
                             ))}
@@ -273,7 +273,7 @@ export default async function SitemapPage() {
                                         </p>
                                     </div>
                                     <div className="mt-4 pt-3 border-t border-slate-100 text-[11px] font-mono text-slate-400">
-                                        relayworks.dev{sol.href}
+                                        neatline.dev{sol.href}
                                     </div>
                                 </Link>
                             ))}

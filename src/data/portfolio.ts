@@ -29,7 +29,7 @@ export const socialLinks = [
     },
     {
         name: "Company Instagram",
-        href: "https://www.instagram.com/relayworks.dev/",
+        href: "https://www.instagram.com/neatline.dev/",
         icon: Instagram,
         color: "hover:text-pink-500",
     },
@@ -55,7 +55,7 @@ export const socialLinks = [
 
 
 export const about = {
-    name: "RelayWorks",
+    name: "Neatline",
     role: "Automation & Software Agency",
     headline: "Building Things That Actually Work",
     description: "We are an agency that believes in solving real problems with code. From custom Discord bots to robust backend architectures, we engineer automation systems that help businesses scale.",

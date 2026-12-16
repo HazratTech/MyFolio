@@ -89,7 +89,7 @@ export const Navbar = () => {
                     {/* Brand Logo */}
                     <div className="flex items-center gap-3">
                         <Link href="/" className="hover:opacity-90 transition-opacity flex items-center gap-2.5">
-                            <Image src="/icon.png" alt="RelayWorks Logo" width={28} height={28} className="h-7 w-7 object-contain" priority />
+                            <Image src="/icon.png" alt="Neatline Logo" width={28} height={28} className="h-7 w-7 object-contain" priority />
                             <span className={cn("text-xl font-bold font-heading tracking-tighter", isLightMode ? "text-slate-900" : "text-white")}>
                                 Relay<span className="text-primary">Works</span>
                             </span>

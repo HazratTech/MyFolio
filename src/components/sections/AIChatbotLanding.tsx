@@ -314,31 +314,31 @@ const deploymentChannels = [
 const comparisonData = [
     {
         feature: "Custom Business Logic",
-        relayworks: "100% tailored to your specific workflows and rules",
+        neatline: "100% tailored to your specific workflows and rules",
         genericSaas: "Rigid drag-and-drop templates with strict limitations",
         humanHire: "Requires 4-8 weeks of training & constant supervision",
     },
     {
         feature: "Full Source Code Ownership",
-        relayworks: "You own 100% of the code, deployed on your cloud",
+        neatline: "You own 100% of the code, deployed on your cloud",
         genericSaas: "Zero ownership; locked inside proprietary monthly tool",
         humanHire: "N/A (payroll expense)",
     },
     {
         feature: "Factual Accuracy & Guardrails",
-        relayworks: "Grounded Vector RAG strictly bounded to your verified docs",
+        neatline: "Grounded Vector RAG strictly bounded to your verified docs",
         genericSaas: "Prone to generic prompts and unpredictable hallucinations",
         humanHire: "Subject to human memory errors, mood, and fatigue",
     },
     {
         feature: "Ongoing Infrastructure Cost",
-        relayworks: "Direct LLM token pricing (typically $5 - $25 / month)",
+        neatline: "Direct LLM token pricing (typically $5 - $25 / month)",
         genericSaas: "$99 - $499+ / month recurring platform subscriptions",
         humanHire: "$3,500 - $5,000+ / month salary, benefits, and taxes",
     },
     {
         feature: "Direct CRM & Calendar Webhooks",
-        relayworks: "Direct two-way REST APIs (HubSpot, Salesforce, Cal.com)",
+        neatline: "Direct two-way REST APIs (HubSpot, Salesforce, Cal.com)",
         genericSaas: "Limited basic integrations often requiring paid Zapier tiers",
         humanHire: "Manual data entry prone to typos and forgotten logs",
     },
@@ -424,7 +424,7 @@ const faqs = [
     },
     {
         q: "Do I own the full source code and data?",
-        a: "Yes, 100%. Unlike SaaS chatbot builders that lock your conversation data, prompts, and flows into their proprietary walled garden, RelayWorks delivers clean, documented source code (TypeScript, Python, FastAPI/Next.js) directly to your GitHub repository. You retain complete ownership and can host anywhere.",
+        a: "Yes, 100%. Unlike SaaS chatbot builders that lock your conversation data, prompts, and flows into their proprietary walled garden, Neatline delivers clean, documented source code (TypeScript, Python, FastAPI/Next.js) directly to your GitHub repository. You retain complete ownership and can host anywhere.",
     },
     {
         q: "What is your development and delivery process?",
@@ -899,7 +899,7 @@ export const AIChatbotLanding = () => {
                                         </p>
                                     </div>
                                     <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-bold text-blue-600">
-                                        <span>Resolved with RelayWorks AI</span>
+                                        <span>Resolved with Neatline AI</span>
                                         <ArrowRight className="h-3 w-3" />
                                     </div>
                                 </div>
@@ -1001,7 +1001,7 @@ export const AIChatbotLanding = () => {
                     </div>
                 </section>
 
-                {/* 6. DIRECT COMPARISON (RelayWorks vs No-Code SaaS vs Hiring) */}
+                {/* 6. DIRECT COMPARISON (Neatline vs No-Code SaaS vs Hiring) */}
                 <section className="py-20 md:py-28 bg-white border-y border-slate-200">
                     <div className="container mx-auto px-6 max-w-6xl">
                         <div className="text-center max-w-3xl mx-auto mb-16">
@@ -1022,7 +1022,7 @@ export const AIChatbotLanding = () => {
                                     <tr className="border-b border-slate-200 bg-slate-50/80 text-xs font-bold uppercase tracking-wider text-slate-700">
                                         <th className="p-4 sm:p-5">Capability / Metric</th>
                                         <th className="p-4 sm:p-5 bg-blue-50/50 text-blue-900 border-x border-blue-100">
-                                            RelayWorks Custom Engineering
+                                            Neatline Custom Engineering
                                         </th>
                                         <th className="p-4 sm:p-5 text-slate-600">Generic No-Code Bot SaaS</th>
                                         <th className="p-4 sm:p-5 text-slate-600">Full-Time Support Hire</th>
@@ -1035,7 +1035,7 @@ export const AIChatbotLanding = () => {
                                             <td className="p-4 sm:p-5 bg-blue-50/20 font-semibold text-blue-950 border-x border-blue-100/80">
                                                 <div className="flex items-start gap-2">
                                                     <CheckCircle2 className="h-4 w-4 text-blue-600 shrink-0 mt-0.5" />
-                                                    <span>{row.relayworks}</span>
+                                                    <span>{row.neatline}</span>
                                                 </div>
                                             </td>
                                             <td className="p-4 sm:p-5 text-slate-600">{row.genericSaas}</td>
@@ -1202,7 +1202,7 @@ export const AIChatbotLanding = () => {
                                         I am <strong>Hazrat Ummar Shaikh</strong>, an independent senior software engineer. Over the past 4 years, I have architected and deployed over 200+ conversational AI systems, custom Discord bots, and backend automations for businesses across the US, UK, Middle East, and India.
                                     </p>
                                     <p className="text-sm sm:text-base leading-relaxed">
-                                        When you hire RelayWorks, you work directly with me — the engineer writing your system prompts, structuring your vector embeddings, and testing edge cases. There are no junior subcontractors, no account managers playing telephone, and zero agency bloat.
+                                        When you hire Neatline, you work directly with me — the engineer writing your system prompts, structuring your vector embeddings, and testing edge cases. There are no junior subcontractors, no account managers playing telephone, and zero agency bloat.
                                     </p>
 
                                     <div className="pt-2 flex flex-wrap gap-4 text-xs font-bold text-slate-800">

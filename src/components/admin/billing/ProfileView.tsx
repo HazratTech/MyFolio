@@ -11,8 +11,8 @@ interface ProfileViewProps {
 
 export default function ProfileView({ profile, onRefresh }: ProfileViewProps) {
   const [form, setForm] = useState<BusinessProfileRecord>({
-    legalName: "RelayWorks Tech",
-    tradeName: "RelayWorks",
+    legalName: "Neatline Tech",
+    tradeName: "Neatline",
     address: "",
     city: "",
     state: "",
@@ -22,7 +22,7 @@ export default function ProfileView({ profile, onRefresh }: ProfileViewProps) {
     gstin: "",
     email: "",
     phone: "",
-    website: "https://relayworks.dev",
+    website: "https://neatline.dev",
     bankAccounts: [
       { accountName: "HDFC Primary", bankName: "HDFC Bank" },
       { accountName: "SBI Account", bankName: "State Bank of India" },

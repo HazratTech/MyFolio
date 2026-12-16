@@ -40,7 +40,7 @@ export async function POST(req: Request) {
     let profile = await BusinessProfile.findOne();
     if (!profile) {
       profile = await BusinessProfile.create({
-        legalName: "RelayWorks Tech",
+        legalName: "Neatline Tech",
         invoicePrefix: "RW-2026-",
         nextInvoiceNumber: 1,
       });

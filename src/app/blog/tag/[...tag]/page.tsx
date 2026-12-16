@@ -16,8 +16,8 @@ function extractTag(param: string | string[]): string {
 export async function generateMetadata({ params }: { params: { tag: string | string[] } }): Promise<Metadata> {
     const tag = extractTag(params.tag);
     const title = tag.length <= 32 
-        ? `#${tag} Engineering Guides | RelayWorks` 
-        : `#${tag} Guides | RelayWorks`;
+        ? `#${tag} Engineering Guides | Neatline` 
+        : `#${tag} Guides | Neatline`;
     return {
         title: title.length <= 60 ? title : `${title.substring(0, 57)}...`,
         description: `Read technical guides and architectural dispatches tagged with #${tag} by Hazrat Ummar Shaikh.`,
@@ -119,7 +119,7 @@ export default async function TagPage({
                         <h2 className="text-lg font-bold font-heading text-slate-900">Explore Core Engineering Disciplines</h2>
                     </div>
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-                        RelayWorks publishes in-depth architectural postmortems, performance benchmarks, and implementation strategies for production systems. Explore foundational categories across native mobile engineering, distributed microservices, and automated bot architectures.
+                        Neatline publishes in-depth architectural postmortems, performance benchmarks, and implementation strategies for production systems. Explore foundational categories across native mobile engineering, distributed microservices, and automated bot architectures.
                     </p>
                     <div className="flex flex-wrap gap-2">
                         {popularTags.map((popularTag) => (

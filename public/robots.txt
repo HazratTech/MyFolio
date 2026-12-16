@@ -89,8 +89,8 @@ Disallow: /admin/
 Disallow: /api/
 
 # ── Machine-Readable Manifests for LLMs ──
-# LLM Summary: https://relayworks.dev/llms.txt
-# LLM Full Technical Manifest: https://relayworks.dev/llms-full.txt
+# LLM Summary: https://neatline.dev/llms.txt
+# LLM Full Technical Manifest: https://neatline.dev/llms-full.txt
 
-Sitemap: https://relayworks.dev/sitemap.xml
-Host: https://relayworks.dev
+Sitemap: https://neatline.dev/sitemap.xml
+Host: https://neatline.dev

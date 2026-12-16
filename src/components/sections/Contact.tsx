@@ -60,7 +60,7 @@ export const Contact = () => {
         setResult(null);
 
         const embed = {
-            title: "New Lead from RelayWorks Contact Page",
+            title: "New Lead from Neatline Contact Page",
             color: 2450411,
             fields: [
                 { name: "Name", value: formData.name || "N/A", inline: true },
@@ -69,7 +69,7 @@ export const Contact = () => {
                 { name: "Subject", value: formData.subject || "N/A", inline: false },
                 { name: "Message", value: formData.message || "N/A", inline: false },
             ],
-            footer: { text: "RelayWorks Lead Pipeline" },
+            footer: { text: "Neatline Lead Pipeline" },
             timestamp: new Date().toISOString(),
         };
 
@@ -217,14 +217,14 @@ export const Contact = () => {
                                     </div>
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-xs">
                                         <a
-                                            href="https://www.instagram.com/relayworks.dev/"
+                                            href="https://www.instagram.com/neatline.dev/"
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="p-2 rounded-lg bg-white border border-pink-200/80 hover:border-pink-300 transition-colors flex items-center justify-between"
                                         >
                                             <div>
                                                 <div className="font-bold text-slate-900 text-[11px]">Studio</div>
-                                                <div className="text-[10px] text-slate-500">@relayworks.dev</div>
+                                                <div className="text-[10px] text-slate-500">@neatline.dev</div>
                                             </div>
                                             <ArrowUpRight className="w-3 h-3 text-pink-500" />
                                         </a>

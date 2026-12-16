@@ -20,7 +20,7 @@ export const BlogFooter = async () => {
                 <div className="flex flex-col md:flex-row justify-between items-center pb-8 border-b border-white/5">
                     <div className="mb-6 md:mb-0 text-center md:text-left">
                         <Link href="/" className="hover:opacity-90 transition-opacity flex items-center gap-2.5">
-                            <Image src="/icon.png" alt="RelayWorks Logo" width={28} height={28} className="h-7 w-7 object-contain" />
+                            <Image src="/icon.png" alt="Neatline Logo" width={28} height={28} className="h-7 w-7 object-contain" />
                             <span className="text-xl font-bold font-heading tracking-tighter text-white">
                                 Relay<span className="text-primary">Works</span>
                             </span>
@@ -52,7 +52,7 @@ export const BlogFooter = async () => {
                 </div>
 
                 <div className="mt-8 flex flex-col md:flex-row justify-between items-center text-xs text-muted-foreground">
-                    <p>&copy; {new Date().getFullYear()} RelayWorks. All rights reserved.</p>
+                    <p>&copy; {new Date().getFullYear()} Neatline. All rights reserved.</p>
                     <div className="flex space-x-6 mt-4 md:mt-0">
                         <Link href="/privacy-policy" className="hover:text-primary transition-colors">Privacy Policy</Link>
                         <Link href="/terms-of-service" className="hover:text-primary transition-colors">Terms of Service</Link>

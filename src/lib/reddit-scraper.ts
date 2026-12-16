@@ -41,7 +41,7 @@ export interface RedditRawPost {
   dmUrl: string;
 }
 
-const UA = "RelayWorks-LeadRadar/1.0 (by /u/relayworks)";
+const UA = "Neatline-LeadRadar/1.0 (by /u/neatline)";
 
 function formatAgeLabel(createdUtc: number): string {
   const diffSec = Math.max(0, Math.floor(Date.now() / 1000) - createdUtc);

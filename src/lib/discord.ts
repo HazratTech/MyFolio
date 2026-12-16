@@ -235,7 +235,7 @@ export async function sendRedditLeadAlerts(leads: RedditLeadAlertItem[]) {
             color: isReddit ? 0x2563eb : 0x10b981,
             fields,
             timestamp: new Date().toISOString(),
-            footer: { text: "RelayWorks Live Signal Radar" },
+            footer: { text: "Neatline Live Signal Radar" },
         };
     });
 
@@ -274,7 +274,7 @@ export async function sendOutreachDigestWebhook(summary: {
                         color: summary.color ?? 0x10b981,
                         fields: summary.fields || [],
                         timestamp: new Date().toISOString(),
-                        footer: { text: "RelayWorks Outreach Autopilot" },
+                        footer: { text: "Neatline Outreach Autopilot" },
                     },
                 ],
             }),

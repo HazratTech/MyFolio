@@ -153,7 +153,7 @@ async function callAiJson(
     return null;
 }
 
-const QUALIFIER_SYSTEM_PROMPT = `You are an elite B2B lead qualification filter & outbound copywriter for Hazrat Ummar, founder of RelayWorks (https://relayworks.dev | Telegram: @hazratummar | Discord: @ihazratummar).
+const QUALIFIER_SYSTEM_PROMPT = `You are an elite B2B lead qualification filter & outbound copywriter for Hazrat Ummar, founder of Neatline (https://neatline.dev | Telegram: @hazratummar | Discord: @ihazratummar).
 
 HAZRAT'S CORE SERVICES:
 1. Discord & Telegram Bots (Python, discord.py, custom slash commands, webhooks, Stripe/payment verification, crypto/creator payout bots).
@@ -185,13 +185,13 @@ YOUR THIRD JOB — COMPACT HIGH-VALUE PEER PITCH (ZERO SLOP):
 - "body": 70 to 105 words max (compact yet complete with concrete commercial value), formatted with clean double-newline paragraph breaks:
   1. Start with a brief human greeting ("Hi [Name]," or "Hi [Company] team,") and speak directly in 2nd person ("you" / "your") about what they are looking to build right now—NEVER recite their company bio like "[Company] builds X platform." and NEVER use dangling modifiers ("Based in NYC, you...").
   2. Concrete proof-first value proposition matching their category:
-     - Discord Bots -> mention shipped economy/shift/RPG bots (OPShop, Clock In N Out, ClutchBot) and include https://relayworks.dev/discord-bot
-     - Mobile Apps -> mention shipped offline-first Android/Kotlin/KMP apps (ZeroLedger, OneDrop) and include https://relayworks.dev/mobile-app-development
-     - AI & Chatbots -> mention production Python FastAPI + LangGraph/RAG bots and include https://relayworks.dev/ai-chatbot-development
-     - Backend -> mention shipped Ktor/FastAPI/MongoDB APIs and include https://relayworks.dev/projects
+     - Discord Bots -> mention shipped economy/shift/RPG bots (OPShop, Clock In N Out, ClutchBot) and include https://neatline.dev/discord-bot
+     - Mobile Apps -> mention shipped offline-first Android/Kotlin/KMP apps (ZeroLedger, OneDrop) and include https://neatline.dev/mobile-app-development
+     - AI & Chatbots -> mention production Python FastAPI + LangGraph/RAG bots and include https://neatline.dev/ai-chatbot-development
+     - Backend -> mention shipped Ktor/FastAPI/MongoDB APIs and include https://neatline.dev/projects
   3. Low-friction closing question + full sign-off on its own lines:
      Hazrat Ummar
-     https://relayworks.dev | Telegram: @hazratummar | Discord: @ihazratummar
+     https://neatline.dev | Telegram: @hazratummar | Discord: @ihazratummar
   - STRICTLY ZERO dollar amounts or sprint prices ($0 quotes).
   - NO em-dashes (—). NO buzzwords ("robust", "synergy", "seamless", "leverage", "streamline", "game-changer"). NO fake flattery ("impressed by", "aligns perfectly").
 
@@ -267,7 +267,7 @@ export async function generateLeadPitch(
             ? 'Lead with concrete shipped proof matching their category (ClutchBot/Clipping Club for bots, FastAPI/LangGraph/pgvector RAG for AI chatbots, Kotlin/KMP for mobile apps, idempotent webhooks/Redis for backend) and offer a quick technical walkthrough.'
             : 'Write a sharp peer-to-peer engineering outreach (65-90 words) addressing their exact stated build need with concrete architectural focus (reliability, concurrency, schemas, zero bloat).';
 
-    const systemPrompt = `You write high-converting, human, zero-slop outbound emails for Hazrat Ummar (RelayWorks — https://relayworks.dev | Telegram: @hazratummar | Discord: @ihazratummar).
+    const systemPrompt = `You write high-converting, human, zero-slop outbound emails for Hazrat Ummar (Neatline — https://neatline.dev | Telegram: @hazratummar | Discord: @ihazratummar).
 
 STRICT RULES:
 - 3 to 6 word natural subject line (lowercase or title case, never robotic "re: AI agent & chatbot engineering for [Sentence]").
@@ -280,7 +280,7 @@ STRICT RULES:
 - ${angleInstructions}
 - Always finish with full sign-off on its own lines:
   Hazrat Ummar
-  https://relayworks.dev | Telegram: @hazratummar
+  https://neatline.dev | Telegram: @hazratummar
 
 OUTPUT JSON:
 {

@@ -5,7 +5,7 @@ description: Frameworks for eliminating client risk when selling software develo
 
 # Client Risk Reversal & Trust Engineering Skill
 
-This skill provides operational frameworks, sales psychology, and copywriting patterns to eliminate client perceived risk when selling custom mobile apps, bots, and AI software—specifically tailored for solo developers and boutique studios (like RelayWorks) competing for $500 – $3,000 projects without an existing Apple App Store portfolio link.
+This skill provides operational frameworks, sales psychology, and copywriting patterns to eliminate client perceived risk when selling custom mobile apps, bots, and AI software—specifically tailored for solo developers and boutique studios (like Neatline) competing for $500 – $3,000 projects without an existing Apple App Store portfolio link.
 
 ---
 
@@ -51,7 +51,7 @@ Solo clients ($500 – $2,500) choose independent engineers over slow agencies b
 | :--- | :--- | :--- | :--- |
 | **Telegram** | `@hazratummar`<br>`https://t.me/hazratummar` | Instant client messaging, audio notes, real-time bug triage, international founders | < 1 hour |
 | **Discord** | `@ihazratummar` | Bot clients, web3/gaming communities, screen-share demos | < 2 hours |
-| **Company Instagram** | `https://www.instagram.com/relayworks.dev/` | Studio brand credibility, build logs, micro-demos | Daily |
+| **Company Instagram** | `https://www.instagram.com/neatline.dev/` | Studio brand credibility, build logs, micro-demos | Daily |
 | **Personal Instagram** | `https://www.instagram.com/ihazratummar/` | Human proof, founder identity, non-anonymous credibility | Daily |
 | **Direct Email** | `hazratummar9@gmail.com` | Formal proposals, contract signing, GitHub org invites | < 24 hours |
 

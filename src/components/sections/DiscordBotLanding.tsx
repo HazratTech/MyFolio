@@ -604,7 +604,7 @@ export const DiscordBotLanding = () => {
                             <Card className="bg-white border-2 border-blue-600 p-6 space-y-4 rounded-2xl shadow-md relative overflow-hidden">
                                 <div className="flex justify-between items-center">
                                     <h3 className="text-lg font-bold text-slate-950">
-                                        Custom RelayWorks Automation
+                                        Custom Neatline Automation
                                     </h3>
                                     <span className="bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold px-2.5 py-1 rounded-full">
                                         After: Fully Autonomous
@@ -708,7 +708,7 @@ export const DiscordBotLanding = () => {
                                     <tr className="border-b border-slate-200 bg-slate-50">
                                         <th className="p-4 font-bold text-xs uppercase tracking-wider text-slate-700">Feature</th>
                                         <th className="p-4 font-bold text-xs uppercase tracking-wider text-rose-600">Standard Public Bots</th>
-                                        <th className="p-4 font-bold text-xs uppercase tracking-wider text-blue-600">RelayWorks Custom Bot</th>
+                                        <th className="p-4 font-bold text-xs uppercase tracking-wider text-blue-600">Neatline Custom Bot</th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-slate-100 text-xs md:text-sm text-slate-700">
@@ -1001,12 +1001,12 @@ export const DiscordBotLanding = () => {
                     </div>
                 </section>
 
-                {/* 9. WHY CHOOSE RELAYWORKS */}
+                {/* 9. WHY CHOOSE NEATLINE */}
                 <section className="py-20 bg-white border-b border-slate-200/80">
                     <div className="container mx-auto px-6 max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                         <div className="space-y-6 text-left">
                             <h2 className="text-3xl md:text-4xl font-black font-heading text-slate-950">
-                                Why Partner with RelayWorks for Your Bot?
+                                Why Partner with Neatline for Your Bot?
                             </h2>
                             <p className="text-slate-600 text-sm md:text-base leading-relaxed">
                                 We avoid fragile, unmaintained templates. Every system is engineered in clean, async Python or TypeScript designed to withstand high gateway traffic spikes.
@@ -1034,7 +1034,7 @@ export const DiscordBotLanding = () => {
                         {/* Interactive UI Display */}
                         <div className="relative bg-slate-950 rounded-2xl border border-slate-800 p-6 space-y-4 shadow-xl text-left">
                             <div className="flex items-center justify-between text-xs text-slate-400 border-b border-slate-800 pb-3">
-                                <span className="font-mono font-bold text-slate-200">relayworks-gateway.py</span>
+                                <span className="font-mono font-bold text-slate-200">neatline-gateway.py</span>
                                 <span className="text-emerald-400 flex items-center gap-1.5 text-[11px] font-bold">
                                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> Operational
                                 </span>
@@ -1237,7 +1237,7 @@ export const DiscordBotLanding = () => {
 
                         <div className="space-y-4">
                             {[
-                                { q: "How to make a custom Discord bot for my server?", a: "To create a custom Discord bot, you register an application on the Discord Developer Portal, write the asynchronous event handlers (in Python or TypeScript), and deploy it to a server. By engaging RelayWorks, you receive a production-hardened bot engineered to your exact specifications without the burden of maintenance." },
+                                { q: "How to make a custom Discord bot for my server?", a: "To create a custom Discord bot, you register an application on the Discord Developer Portal, write the asynchronous event handlers (in Python or TypeScript), and deploy it to a server. By engaging Neatline, you receive a production-hardened bot engineered to your exact specifications without the burden of maintenance." },
                                 { q: "What are custom commands on a Discord bot?", a: "Custom slash commands allow you to build workflows specific to your server — such as querying internal databases, synchronizing billing tiers, or issuing automated support channels. Generic public bots cannot provide this level of personalized logic." },
                                 { q: "Why choose customizable bots for Discord over public ones?", a: "Customizable bots ensure 100% white-label identity (your bot avatar, name, and presence), zero recurring per-server subscription fees, and dedicated execution without third-party rate limits." },
                                 { q: "Do you host the bot for me?", a: "I configure the bot to run 24/7 on a Linux VPS using the PM2 process manager. If you already maintain a server, I deploy directly to your infrastructure; otherwise, I guide you through free or low-cost VPS setups." },

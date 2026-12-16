@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { MobileAppLanding } from "@/components/sections/MobileAppLanding";
 
 export const metadata: Metadata = {
-    title: "Native Mobile App Development (Android & iOS) | RelayWorks",
+    title: "Native Mobile App Development (Android & iOS) | Neatline",
     description:
         "High-performance native mobile app development in Kotlin, Jetpack Compose, SwiftUI, and Kotlin Multiplatform (KMP). Offline-first architecture, background delta sync, and scalable Kotlin Spring Boot backends.",
     alternates: {
-        canonical: "https://relayworks.dev/mobile-app-development",
+        canonical: "https://neatline.dev/mobile-app-development",
     },
     keywords: [
         "native android app developer",
@@ -21,25 +21,25 @@ export const metadata: Metadata = {
         "b2b mobile app development"
     ],
     openGraph: {
-        title: "Native Mobile App Development Services (Android, iOS & KMP) | RelayWorks",
+        title: "Native Mobile App Development Services (Android, iOS & KMP) | Neatline",
         description:
             "Custom native mobile applications engineered for offline reliability, 60FPS declarative UI, and zero data loss. Direct senior engineer access.",
-        url: "https://relayworks.dev/mobile-app-development",
+        url: "https://neatline.dev/mobile-app-development",
         images: [
             {
-                url: "https://relayworks.dev/og-banner.png",
+                url: "https://neatline.dev/og-banner.png",
                 width: 1200,
                 height: 630,
-                alt: "Native Mobile App Development Services | RelayWorks",
+                alt: "Native Mobile App Development Services | Neatline",
             },
         ],
     },
     twitter: {
         card: "summary_large_image",
-        title: "Native Mobile App Development Services | RelayWorks",
+        title: "Native Mobile App Development Services | Neatline",
         description:
             "Production native Android (Kotlin/Compose) and iOS (SwiftUI) mobile engineering backed by Kotlin Spring Boot systems.",
-        images: ["https://relayworks.dev/og-banner.png"],
+        images: ["https://neatline.dev/og-banner.png"],
     },
 };
 
@@ -48,16 +48,16 @@ const jsonLd = {
     "@graph": [
         {
             "@type": "Service",
-            "@id": "https://relayworks.dev/mobile-app-development#service",
+            "@id": "https://neatline.dev/mobile-app-development#service",
             name: "Native Mobile App Development Services",
             serviceType: "Mobile Application Development",
             description:
                 "Production native mobile app development in Kotlin, Jetpack Compose, SwiftUI, and Kotlin Multiplatform (KMP) with offline-first Room database delta sync and Kotlin Spring Boot server infrastructure.",
             provider: {
                 "@type": "Organization",
-                name: "RelayWorks",
-                url: "https://relayworks.dev",
-                logo: "https://relayworks.dev/logo-brand.png",
+                name: "Neatline",
+                url: "https://neatline.dev",
+                logo: "https://neatline.dev/logo-brand.png",
             },
             areaServed: "Worldwide",
             hasOfferCatalog: {
@@ -107,25 +107,25 @@ const jsonLd = {
                     "@type": "ListItem",
                     position: 1,
                     name: "Home",
-                    item: "https://relayworks.dev",
+                    item: "https://neatline.dev",
                 },
                 {
                     "@type": "ListItem",
                     position: 2,
                     name: "Services",
-                    item: "https://relayworks.dev/services",
+                    item: "https://neatline.dev/services",
                 },
                 {
                     "@type": "ListItem",
                     position: 3,
                     name: "Mobile App Development",
-                    item: "https://relayworks.dev/mobile-app-development",
+                    item: "https://neatline.dev/mobile-app-development",
                 },
             ],
         },
         {
             "@type": "FAQPage",
-            "@id": "https://relayworks.dev/mobile-app-development#faq",
+            "@id": "https://neatline.dev/mobile-app-development#faq",
             mainEntity: [
                 {
                     "@type": "Question",

@@ -110,8 +110,8 @@ const milestonesTimeline = [
     },
     {
         year: "2025–Present",
-        role: "RelayWorks Independent Engineering Studio",
-        description: "Founded RelayWorks as a boutique software studio. Providing founders, operators, and engineering teams worldwide with direct 1-on-1 access to a senior lead builder."
+        role: "Neatline Independent Engineering Studio",
+        description: "Founded Neatline as a boutique software studio. Providing founders, operators, and engineering teams worldwide with direct 1-on-1 access to a senior lead builder."
     }
 ];
 
@@ -172,7 +172,7 @@ export const AboutLanding = () => {
 
                         {/* Subheadline */}
                         <p className="text-lg md:text-xl text-slate-600 max-w-3xl leading-relaxed mb-10 font-normal">
-                            Founded by <span className="text-slate-900 font-semibold">Hazrat Ummar Shaikh</span>. RelayWorks is not a bloated agency with layers of account managers, interns, and endless slide decks. You work directly with a senior engineer who writes the commits, architects the database schemas, and takes personal accountability for your production systems.
+                            Founded by <span className="text-slate-900 font-semibold">Hazrat Ummar Shaikh</span>. Neatline is not a bloated agency with layers of account managers, interns, and endless slide decks. You work directly with a senior engineer who writes the commits, architects the database schemas, and takes personal accountability for your production systems.
                         </p>
 
                         {/* Founder Spotlight Card */}
@@ -251,11 +251,11 @@ export const AboutLanding = () => {
                                             <span>Google Play</span>
                                         </a>
                                         <a
-                                            href="https://www.instagram.com/relayworks.dev/"
+                                            href="https://www.instagram.com/neatline.dev/"
                                             target="_blank"
                                             rel="noreferrer"
                                             className="p-2 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 transition-colors"
-                                            title="Company Instagram @relayworks.dev"
+                                            title="Company Instagram @neatline.dev"
                                             aria-label="Company Instagram"
                                         >
                                             <Instagram className="w-4 h-4" />
@@ -474,7 +474,7 @@ export const AboutLanding = () => {
                                 Trusted by founders, CTOs & community leaders.
                             </h3>
                             <p className="text-slate-600 text-sm leading-relaxed">
-                                Feedback from real founders who commissioned native mobile apps, Discord automations, and backend architectures with RelayWorks.
+                                Feedback from real founders who commissioned native mobile apps, Discord automations, and backend architectures with Neatline.
                             </p>
                         </div>
 

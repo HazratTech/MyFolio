@@ -35,7 +35,7 @@ export async function POST(
       .join("\n");
 
     const subject = String(
-      body.subject || `Invoice ${invoice.invoiceNumber} from RelayWorks (${invoice.currency} ${invoice.totalAmount.toLocaleString()})`
+      body.subject || `Invoice ${invoice.invoiceNumber} from Neatline (${invoice.currency} ${invoice.totalAmount.toLocaleString()})`
     );
 
     const paidAmt = Number((invoice as any).paidAmount || 0);
@@ -47,7 +47,7 @@ export async function POST(
 
     const text = String(
       body.body ||
-        `Hi ${invoice.clientName},\n\nPlease find your invoice details below:\n\nInvoice #: ${invoice.invoiceNumber}\nIssue Date: ${invoice.issueDate}\nDue Date: ${invoice.dueDate}\nInvoice Total: ${invoice.currency} ${invoice.totalAmount.toLocaleString()}\n${installmentLine}\n\nItems:\n${linesText}\n\nPayment Instructions:\n${invoice.terms}\n${invoice.pdfHash ? `\nSHA-256 Document Hash: ${invoice.pdfHash}\n` : ""}\nThanks,\nHazrat Ummar\nRelayWorks (https://relayworks.dev)`
+        `Hi ${invoice.clientName},\n\nPlease find your invoice details below:\n\nInvoice #: ${invoice.invoiceNumber}\nIssue Date: ${invoice.issueDate}\nDue Date: ${invoice.dueDate}\nInvoice Total: ${invoice.currency} ${invoice.totalAmount.toLocaleString()}\n${installmentLine}\n\nItems:\n${linesText}\n\nPayment Instructions:\n${invoice.terms}\n${invoice.pdfHash ? `\nSHA-256 Document Hash: ${invoice.pdfHash}\n` : ""}\nThanks,\nHazrat Ummar\nNeatline (https://neatline.dev)`
     );
 
     const sendRes = await sendZohoEmail({ to, subject, text });

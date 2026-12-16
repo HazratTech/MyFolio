@@ -269,7 +269,7 @@ Is there any room to keep me on file as quiet backend overflow?
 
 Thanks,
 Hazrat Ummar
-https://relayworks.dev | Telegram: @hazratummar`
+https://neatline.dev | Telegram: @hazratummar`
         };
     }
 
@@ -284,7 +284,7 @@ Is there ever room for quiet dev backup when those requests hit your roadmap?
 
 Thanks,
 Hazrat Ummar
-https://relayworks.dev | Telegram: @hazratummar`
+https://neatline.dev | Telegram: @hazratummar`
         };
     }
 
@@ -299,7 +299,7 @@ Is there any room to keep my contact handy as quiet overflow backup?
 
 Thanks,
 Hazrat Ummar
-https://relayworks.dev | Telegram: @hazratummar`
+https://neatline.dev | Telegram: @hazratummar`
         };
     }
 
@@ -315,15 +315,15 @@ Is there ever room to keep me on file for white-label overflow?
 
 Thanks,
 Hazrat Ummar
-https://relayworks.dev | Telegram: @hazratummar`
+https://neatline.dev | Telegram: @hazratummar`
     };
 }
 
 function ensureCompletePartnerSignature(body: string): string {
     const trimmed = body.trim();
-    if (/relayworks\.dev/i.test(trimmed)) return trimmed;
+    if (/neatline\.dev/i.test(trimmed)) return trimmed;
     const withoutTrailingThanks = trimmed.replace(/\n*(thanks|best|regards),?\s*$/i, '').trim();
-    return `${withoutTrailingThanks}\n\nThanks,\nHazrat Ummar\nhttps://relayworks.dev | Telegram: @hazratummar`;
+    return `${withoutTrailingThanks}\n\nThanks,\nHazrat Ummar\nhttps://neatline.dev | Telegram: @hazratummar`;
 }
 
 function cleanAntiSlop(text: string): string {
@@ -364,7 +364,7 @@ const STYLE_VARIATIONS = [
     'Start with "Hey [Agency] team," and lead with a short check-in offering quiet overflow engineering capacity so they can say yes to extra technical retainers without pulling core devs off priority Shopify builds.'
 ];
 
-const SYSTEM_PROMPT = `You are Hazrat Ummar, a solo senior software developer running RelayWorks (https://relayworks.dev).
+const SYSTEM_PROMPT = `You are Hazrat Ummar, a solo senior software developer running Neatline (https://neatline.dev).
 You write natural, compact, high-value 1-to-1 cold emails to Shopify Partner agencies.
 
 HOW A REAL HUMAN EMAIL WORKS (CRITICAL):
@@ -388,9 +388,9 @@ STRICT PLAIN-ENGLISH RULES (ZERO STIFF PHRASING OR BUZZWORDS):
    - Always finish with:
      Thanks,
      Hazrat Ummar
-     https://relayworks.dev | Telegram: @hazratummar
+     https://neatline.dev | Telegram: @hazratummar
 3. SUBJECT LINE:
-   - 3 to 5 plain words, natural lowercase or simple case (e.g. "white-label dev for Kinful?", "quick dev question, Kinful", "bot & webhook backup?", "Kinful + RelayWorks dev?").
+   - 3 to 5 plain words, natural lowercase or simple case (e.g. "white-label dev for Kinful?", "quick dev question, Kinful", "bot & webhook backup?", "Kinful + Neatline dev?").
 
 OUTPUT JSON ONLY:
 {

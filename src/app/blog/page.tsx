@@ -26,21 +26,21 @@ export async function generateMetadata({
 
     const queryString = urlParams.toString();
     const canonicalPath = queryString ? `/blog?${queryString}` : '/blog';
-    const absoluteUrl = `https://relayworks.dev${canonicalPath}`;
+    const absoluteUrl = `https://neatline.dev${canonicalPath}`;
 
-    let title = "RelayWorks Dispatches | Technical Architecture & Engineering Guides";
+    let title = "Neatline Dispatches | Technical Architecture & Engineering Guides";
     let description = "Deep-dive tutorials, system architectures, and developer insights on Native Android, iOS, Discord bots, high-throughput cloud backends, and AI automations by Hazrat Ummar Shaikh.";
 
     if (category) {
-        title = `${category} Tutorials & Architecture | RelayWorks`;
-        description = `Browse the latest guides, tutorials, and developer insights on ${category} on RelayWorks Dispatches.`;
+        title = `${category} Tutorials & Architecture | Neatline`;
+        description = `Browse the latest guides, tutorials, and developer insights on ${category} on Neatline Dispatches.`;
     } else if (search) {
-        title = `Search Results for "${search}" | RelayWorks`;
-        description = `Find article writeups, tutorials, and guides matching the search term "${search}" on RelayWorks Dispatches.`;
+        title = `Search Results for "${search}" | Neatline`;
+        description = `Find article writeups, tutorials, and guides matching the search term "${search}" on Neatline Dispatches.`;
     }
 
     if (page > 1) {
-        title = `${title.split(" | ")[0]} - Page ${page} | RelayWorks`;
+        title = `${title.split(" | ")[0]} - Page ${page} | Neatline`;
         description = `${description} (Page ${page})`;
     }
 
@@ -60,7 +60,7 @@ export async function generateMetadata({
                     url: "/logo-brand.png",
                     width: 1200,
                     height: 630,
-                    alt: "RelayWorks Tech Blog",
+                    alt: "Neatline Tech Blog",
                 },
             ],
         },
@@ -176,16 +176,16 @@ export default async function BlogPage({
     const jsonLd = {
         "@context": "https://schema.org",
         "@type": "Blog",
-        "name": "RelayWorks Dispatches | Architecture & Engineering Guides",
+        "name": "Neatline Dispatches | Architecture & Engineering Guides",
         "description": "Production guides on Native Android, iOS, Kotlin Multiplatform, Spring Boot, Discord bots, and AI automation.",
-        "url": "https://relayworks.dev/blog",
+        "url": "https://neatline.dev/blog",
         "publisher": {
             "@type": "Organization",
-            "name": "RelayWorks",
-            "url": "https://relayworks.dev",
+            "name": "Neatline",
+            "url": "https://neatline.dev",
             "logo": {
                 "@type": "ImageObject",
-                "url": "https://relayworks.dev/icon.png"
+                "url": "https://neatline.dev/icon.png"
             }
         }
     };
@@ -207,7 +207,7 @@ export default async function BlogPage({
                     </div>
 
                     <h1 className="text-4xl sm:text-5xl md:text-6xl font-black font-heading tracking-tight text-slate-950 mb-4">
-                        RelayWorks <span style={{ color: "#2563eb" }}>Dispatches</span>
+                        Neatline <span style={{ color: "#2563eb" }}>Dispatches</span>
                     </h1>
 
                     <p className="text-slate-600 text-base md:text-lg leading-relaxed mb-8">

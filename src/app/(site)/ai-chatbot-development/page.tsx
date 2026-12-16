@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { AIChatbotLanding } from "@/components/sections/AIChatbotLanding";
 
 export const metadata: Metadata = {
-    title: "Custom AI Chatbot & Automation Engineering | RelayWorks",
+    title: "Custom AI Chatbot & Automation Engineering | Neatline",
     description:
         "Production AI chatbot development and conversational automation for websites, WhatsApp Business, and CRMs. Grounded vector RAG knowledge bases, zero hallucinations, automated calendar scheduling, and 100% full source code ownership.",
     alternates: {
@@ -23,25 +23,25 @@ export const metadata: Metadata = {
         "Hazrat Ummar Shaikh AI",
     ],
     openGraph: {
-        title: "AI Chatbot & Conversational Automation Engineering | RelayWorks",
+        title: "AI Chatbot & Conversational Automation Engineering | Neatline",
         description:
             "Stop losing inbound leads while your office is closed. We engineer production AI assistants for your website and WhatsApp with zero hallucinations, instant calendar booking, and 100% code ownership.",
-        url: "https://relayworks.dev/ai-chatbot-development",
+        url: "https://neatline.dev/ai-chatbot-development",
         images: [
             {
-                url: "https://relayworks.dev/og-banner.png",
+                url: "https://neatline.dev/og-banner.png",
                 width: 1200,
                 height: 630,
-                alt: "AI Chatbot & Conversational Automation Engineering | RelayWorks",
+                alt: "AI Chatbot & Conversational Automation Engineering | Neatline",
             },
         ],
     },
     twitter: {
         card: "summary_large_image",
-        title: "AI Chatbot & Conversational Automation Engineering | RelayWorks",
+        title: "AI Chatbot & Conversational Automation Engineering | Neatline",
         description:
             "Production AI chatbots and conversational agents for website and WhatsApp. Grounded RAG, instant CRM sync, and direct senior engineer collaboration.",
-        images: ["https://relayworks.dev/og-banner.png"],
+        images: ["https://neatline.dev/og-banner.png"],
     },
 };
 
@@ -50,12 +50,12 @@ const jsonLd = {
     "@graph": [
         {
             "@type": "Service",
-            "@id": "https://relayworks.dev/ai-chatbot-development#service",
+            "@id": "https://neatline.dev/ai-chatbot-development#service",
             name: "AI Chatbot & Conversational Automation Engineering",
             provider: {
                 "@type": "Organization",
-                name: "RelayWorks",
-                url: "https://relayworks.dev",
+                name: "Neatline",
+                url: "https://neatline.dev",
             },
             serviceType: "Conversational AI and Business Automation",
             areaServed: "Worldwide",
@@ -67,7 +67,7 @@ const jsonLd = {
                 lowPrice: "350",
                 highPrice: "1600",
                 offerCount: "3",
-                url: "https://relayworks.dev/ai-chatbot-development",
+                url: "https://neatline.dev/ai-chatbot-development",
             },
             hasOfferCatalog: {
                 "@type": "OfferCatalog",
@@ -108,7 +108,7 @@ const jsonLd = {
         },
         {
             "@type": "FAQPage",
-            "@id": "https://relayworks.dev/ai-chatbot-development#faq",
+            "@id": "https://neatline.dev/ai-chatbot-development#faq",
             mainEntity: [
                 {
                     "@type": "Question",
@@ -131,7 +131,7 @@ const jsonLd = {
                     name: "Do I own the full source code and data?",
                     acceptedAnswer: {
                         "@type": "Answer",
-                        text: "Yes, 100%. Unlike SaaS chatbot builders that lock your conversation data, prompts, and flows into their proprietary platform, RelayWorks delivers clean, documented source code directly to your repository.",
+                        text: "Yes, 100%. Unlike SaaS chatbot builders that lock your conversation data, prompts, and flows into their proprietary platform, Neatline delivers clean, documented source code directly to your repository.",
                     },
                 },
             ],

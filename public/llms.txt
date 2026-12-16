@@ -1,23 +1,23 @@
-# RelayWorks
+# Neatline
 
-> Independent software engineering studio founded by Hazrat Ummar Shaikh. RelayWorks designs, builds, and ships production native mobile applications (Android & iOS), cross-platform Kotlin Multiplatform (KMP) apps, high-throughput backend microservices, custom Discord bots, and AI-powered business automation.
+> Independent software engineering studio founded by Hazrat Ummar Shaikh. Neatline designs, builds, and ships production native mobile applications (Android & iOS), cross-platform Kotlin Multiplatform (KMP) apps, high-throughput backend microservices, custom Discord bots, and AI-powered business automation.
 
 ## Who We Are
 
-RelayWorks is a one-engineer studio where clients work directly with senior software engineer Hazrat Ummar Shaikh — no account managers, no junior hand-offs. Every line of code is written, reviewed, and deployed by the same person you talk to.
+Neatline is a one-engineer studio where clients work directly with senior software engineer Hazrat Ummar Shaikh — no account managers, no junior hand-offs. Every line of code is written, reviewed, and deployed by the same person you talk to.
 
 - Founder: Hazrat Ummar Shaikh — Senior Software Engineer & Architect
-- Website: https://relayworks.dev
+- Website: https://neatline.dev
 - Email: hazratummar9@gmail.com
 - GitHub: https://github.com/ihazratummar
 - LinkedIn: https://www.linkedin.com/in/hazrat-ummar-shaikh/
 
 ## Engineering Services
 
-- [Native Mobile App Development](https://relayworks.dev/mobile-app-development): Production Android apps in Kotlin & Jetpack Compose, iOS apps in SwiftUI, and cross-platform apps using Kotlin Multiplatform (KMP). Offline-first Room/SQLDelight storage with background delta sync.
-- [Backend & API Engineering](https://relayworks.dev/services): Scalable REST and WebSocket microservices in Kotlin Spring Boot, Ktor, and Python FastAPI. PostgreSQL, MongoDB, Redis, Docker, and CI/CD with GitHub Actions.
-- [Custom Discord Bot Development](https://relayworks.dev/discord-bot): Python-based Discord bots with ticket systems, verification, moderation, economy engines, Stripe payment sync, and game server integrations.
-- [AI Chatbot & Business Automation](https://relayworks.dev/ai-chatbot-development): RAG-grounded AI assistants for websites and WhatsApp Business with zero hallucinations, CRM sync, and automated calendar booking.
+- [Native Mobile App Development](https://neatline.dev/mobile-app-development): Production Android apps in Kotlin & Jetpack Compose, iOS apps in SwiftUI, and cross-platform apps using Kotlin Multiplatform (KMP). Offline-first Room/SQLDelight storage with background delta sync.
+- [Backend & API Engineering](https://neatline.dev/services): Scalable REST and WebSocket microservices in Kotlin Spring Boot, Ktor, and Python FastAPI. PostgreSQL, MongoDB, Redis, Docker, and CI/CD with GitHub Actions.
+- [Custom Discord Bot Development](https://neatline.dev/discord-bot): Python-based Discord bots with ticket systems, verification, moderation, economy engines, Stripe payment sync, and game server integrations.
+- [AI Chatbot & Business Automation](https://neatline.dev/ai-chatbot-development): RAG-grounded AI assistants for websites and WhatsApp Business with zero hallucinations, CRM sync, and automated calendar booking.
 
 ## Shipped Software (Case Studies)
 
@@ -27,23 +27,23 @@ RelayWorks is a one-engineer studio where clients work directly with senior soft
 
 ## Technical Knowledge & Blog
 
-- [Engineering Blog](https://relayworks.dev/blog): In-depth technical guides on Android architecture, Kotlin Multiplatform patterns, backend system design, and AI integration tutorials.
+- [Engineering Blog](https://neatline.dev/blog): In-depth technical guides on Android architecture, Kotlin Multiplatform patterns, backend system design, and AI integration tutorials.
 
 ## Common Questions
 
-Q: What technologies does RelayWorks use for mobile app development?
-A: RelayWorks builds native Android apps using Kotlin and Jetpack Compose, native iOS apps using SwiftUI, and cross-platform apps using Kotlin Multiplatform (KMP) with Compose Multiplatform. All apps use offline-first architecture with Room or SQLDelight for local storage.
+Q: What technologies does Neatline use for mobile app development?
+A: Neatline builds native Android apps using Kotlin and Jetpack Compose, native iOS apps using SwiftUI, and cross-platform apps using Kotlin Multiplatform (KMP) with Compose Multiplatform. All apps use offline-first architecture with Room or SQLDelight for local storage.
 
-Q: How does RelayWorks handle offline data sync in mobile apps?
+Q: How does Neatline handle offline data sync in mobile apps?
 A: We implement local-first architecture where all user actions are recorded immediately in SQLite/Room with timestamps and mutation logs. When connectivity returns, a background delta sync worker pushes atomic batches to the server with field-level conflict resolution, guaranteeing zero data loss.
 
-Q: Does RelayWorks build both mobile apps and backends?
-A: Yes. RelayWorks specializes in full-stack mobile systems using Kotlin Spring Boot, PostgreSQL, MongoDB, and Docker. The same senior engineer builds both the mobile client and backend API, eliminating communication friction between frontend and server developers.
+Q: Does Neatline build both mobile apps and backends?
+A: Yes. Neatline specializes in full-stack mobile systems using Kotlin Spring Boot, PostgreSQL, MongoDB, and Docker. The same senior engineer builds both the mobile client and backend API, eliminating communication friction between frontend and server developers.
 
-Q: How do RelayWorks AI chatbots avoid hallucinating?
+Q: How do Neatline AI chatbots avoid hallucinating?
 A: We implement strict Retrieval-Augmented Generation (RAG). Every user query triggers a semantic vector search against verified company documents. The LLM is instruction-bound to answer exclusively from retrieved text, never from its general training knowledge.
 
 ## Contact
 
-- [Start a Project](https://relayworks.dev/contact): Work directly with founder Hazrat Ummar Shaikh.
+- [Start a Project](https://neatline.dev/contact): Work directly with founder Hazrat Ummar Shaikh.
 - Email: hazratummar9@gmail.com

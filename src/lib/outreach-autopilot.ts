@@ -634,7 +634,7 @@ export async function runOutreachDripTick(
       const body =
         target.personalizedEmail?.body ||
         target.dmPitch ||
-        `Hi ${target.decisionMaker},\n\nSaw your requirement for ${target.company}. I build production ${target.category} systems at RelayWorks with clean repo handover.\n\nHazrat Ummar\nhttps://relayworks.dev | Telegram: @hazratummar`;
+        `Hi ${target.decisionMaker},\n\nSaw your requirement for ${target.company}. I build production ${target.category} systems at Neatline with clean repo handover.\n\nHazrat Ummar\nhttps://neatline.dev | Telegram: @hazratummar`;
 
       try {
         const sendRes = await sendZohoEmail({

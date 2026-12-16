@@ -81,7 +81,7 @@ export default function ClientsView({
     const firstName = (c.legalName || "there").split(/\s+/)[0].replace(/[^\w]/g, "") || c.legalName;
     const stats = clientStatsMap.get(c._id);
     const refNote = stats?.lastInvNum ? ` since ${stats.lastInvNum}` : "";
-    const msg = `Hey ${firstName}, quick check-in${refNote} -- I have sprint capacity open next week if you need any new features, fixes, or automations.\n\nAlso, if anyone in your network needs a custom Discord/Telegram bot, Android app, or backend API directly (outside freelance platforms), I'm offering 10% off or a bonus feature sprint for introductions.\n\nHazrat | Telegram: @hazratummar | https://relayworks.dev/estimate`;
+    const msg = `Hey ${firstName}, quick check-in${refNote} -- I have sprint capacity open next week if you need any new features, fixes, or automations.\n\nAlso, if anyone in your network needs a custom Discord/Telegram bot, Android app, or backend API directly (outside freelance platforms), I'm offering 10% off or a bonus feature sprint for introductions.\n\nHazrat | Telegram: @hazratummar | https://neatline.dev/estimate`;
     navigator.clipboard.writeText(msg);
     setCopiedClientId(c._id);
     setTimeout(() => setCopiedClientId(null), 2500);

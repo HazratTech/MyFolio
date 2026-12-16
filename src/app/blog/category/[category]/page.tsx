@@ -8,7 +8,7 @@ import { ArrowLeft, FileText, Sparkles } from "lucide-react";
 
 export async function generateMetadata({ params }: { params: { category: string } }): Promise<Metadata> {
     const category = decodeURIComponent(params.category);
-    const title = `${category} Architecture Guides | RelayWorks`;
+    const title = `${category} Architecture Guides | Neatline`;
     return {
         title: title.length <= 60 ? title : `${title.substring(0, 57)}...`,
         description: `Read technical articles and developer guides on ${category} by Hazrat Ummar Shaikh.`,
@@ -99,7 +99,7 @@ export default async function CategoryPage({
 
                 {/* Category Context & Cross-Navigation */}
                 <div className="mt-16 pt-10 border-t border-slate-200/80 bg-white rounded-2xl p-8 border border-slate-200 shadow-xs max-w-4xl mx-auto">
-                    <h2 className="text-lg font-bold font-heading text-slate-900 mb-2">RelayWorks Engineering Standards</h2>
+                    <h2 className="text-lg font-bold font-heading text-slate-900 mb-2">Neatline Engineering Standards</h2>
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
                         Every article in the {category} discipline is written from first-hand production experience. We prioritize deterministic system designs, battery efficiency, high-throughput microservices, and clean code that scales without technical debt.
                     </p>

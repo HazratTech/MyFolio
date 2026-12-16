@@ -66,7 +66,7 @@ export default function ReportsView({ reports }: ReportsViewProps) {
 
       const blob = await zip.generateAsync({ type: "blob" });
       const dateStr = new Date().toISOString().split("T")[0];
-      saveAs(blob, `RelayWorks-CA-Tax-Pack-${dateStr}.zip`);
+      saveAs(blob, `Neatline-CA-Tax-Pack-${dateStr}.zip`);
       setExportedDone(true);
       setTimeout(() => setExportedDone(false), 3000);
     } catch (err: any) {

@@ -252,7 +252,7 @@ export const LiveChatWidget = () => {
                                         </div>
                                         <h4 className="text-slate-950 font-bold font-heading mb-1 text-base">Welcome! Let&apos;s get started.</h4>
                                         <p className="text-slate-600 text-xs mb-4 leading-relaxed">
-                                            Provide your details and inquiry to start a direct session with RelayWorks.
+                                            Provide your details and inquiry to start a direct session with Neatline.
                                         </p>
                                         <form onSubmit={handleStartChat} className="space-y-3">
                                             <div>
@@ -384,7 +384,7 @@ export const LiveChatWidget = () => {
                             {/* Avatar */}
                             <div className="relative shrink-0">
                                 <div className="w-11 h-11 rounded-full overflow-hidden border-2 border-slate-200">
-                                    <img src="/images/founder.jpg" alt="RelayWorks Founder" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                                    <img src="/images/founder.jpg" alt="Neatline Founder" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                                 </div>
                                 <span className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full shadow-xs animate-pulse" />
                             </div>

@@ -18,7 +18,7 @@ export async function GET() {
             // Ensure absolute cover image URL
             let coverImageUrl = post.coverImage || '';
             if (coverImageUrl && !coverImageUrl.startsWith('http')) {
-                coverImageUrl = `https://relayworks.dev${coverImageUrl.startsWith('/') ? '' : '/'}${coverImageUrl}`;
+                coverImageUrl = `https://neatline.dev${coverImageUrl.startsWith('/') ? '' : '/'}${coverImageUrl}`;
             }
 
             // Clean description excerpt
@@ -42,11 +42,11 @@ export async function GET() {
                 ? `<figure class="blog-cover"><img src="${coverImageUrl}" alt="${post.title}" /></figure>\n`
                 : '';
             
-            // Automatically convert any relative links to absolute relayworks.dev links for RSS subscribers and Dev.to syndication
+            // Automatically convert any relative links to absolute neatline.dev links for RSS subscribers and Dev.to syndication
             let sanitizedContent = (post.content || '')
-                .replace(/href=["']\/(?!\/)([^"'\s>]+)["']/g, 'href="https://relayworks.dev/$1"')
-                .replace(/src=["']\/(?!\/)([^"'\s>]+)["']/g, 'src="https://relayworks.dev/$1"')
-                .replace(/\[([^\]]+)\]\(\/(?!\/)([^\)\s]+)\)/g, '[$1](https://relayworks.dev/$2)');
+                .replace(/href=["']\/(?!\/)([^"'\s>]+)["']/g, 'href="https://neatline.dev/$1"')
+                .replace(/src=["']\/(?!\/)([^"'\s>]+)["']/g, 'src="https://neatline.dev/$1"')
+                .replace(/\[([^\]]+)\]\(\/(?!\/)([^\)\s]+)\)/g, '[$1](https://neatline.dev/$2)');
 
             // Strip LLM prompt residue like "Description: Mermaid.js..."
             sanitizedContent = sanitizedContent.replace(/Description:\s*(?:Mermaid\.js|Flowchart|Diagram|Visual)[\s\S]*?(?=\n\n[#A-Z<]|\n<h|\s*$)/gi, '');
@@ -71,9 +71,9 @@ export async function GET() {
             return `
         <item>
             <title><![CDATA[${post.title}]]></title>
-            <link>https://relayworks.dev/blog/${post.slug}</link>
-            <guid>https://relayworks.dev/blog/${post.slug}</guid>
-            <canonical_url>https://relayworks.dev/blog/${post.slug}</canonical_url>
+            <link>https://neatline.dev/blog/${post.slug}</link>
+            <guid>https://neatline.dev/blog/${post.slug}</guid>
+            <canonical_url>https://neatline.dev/blog/${post.slug}</canonical_url>
             <pubDate>${new Date(post.updatedAt || post.publishedAt || post.createdAt).toUTCString()}</pubDate>
             <description><![CDATA[${cleanDescription}...]]></description>
             ${categoryXml}${mediaEnclosure}
@@ -88,12 +88,12 @@ export async function GET() {
     xmlns:content="http://purl.org/rss/1.0/modules/content/"
     xmlns:media="http://search.yahoo.com/mrss/">
     <channel>
-        <title>RelayWorks Blog | Custom Software &amp; Automation Agency</title>
-        <link>https://relayworks.dev</link>
+        <title>Neatline Blog | Custom Software &amp; Automation Agency</title>
+        <link>https://neatline.dev</link>
         <description>Expert agency specializing in custom Discord Bots, Backend Development, and automated workflow solutions.</description>
         <language>en-us</language>
         <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
-        <atom:link href="https://relayworks.dev/blog/feed.xml" rel="self" type="application/rss+xml" />
+        <atom:link href="https://neatline.dev/blog/feed.xml" rel="self" type="application/rss+xml" />
         ${feedItems}
     </channel>
 </rss>

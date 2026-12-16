@@ -5,7 +5,7 @@ description: Tactical playbooks for solo tech consultant positioning, converting
 
 # Solo Agency Conversion Rate Optimization (CRO) Playbook
 
-This skill provides tactical playbooks for solo software engineers operating boutique agencies (like RelayWorks) competing for small-to-midsize client budgets ($500 – $3,000).
+This skill provides tactical playbooks for solo software engineers operating boutique agencies (like Neatline) competing for small-to-midsize client budgets ($500 – $3,000).
 
 ## 1. The "Missing Platform Proof" Playbook (Handling the iOS Objection)
 
@@ -27,10 +27,10 @@ When a developer has shipped products on Android (Google Play) but lacks a live 
 
 Clients looking for a solo dev **hate slow corporate ticketing systems**. They want quick, direct access to the builder.
 
-### Primary Contact Channels for RelayWorks:
+### Primary Contact Channels for Neatline:
 - **Discord**: `@ihazratummar` (Top channel for bot & gaming clients)
 - **Telegram**: `@hazratummar` (`https://t.me/hazratummar` — Top channel for international fast chat)
-- **Company Instagram**: `https://www.instagram.com/relayworks.dev/` (Studio updates & engineering reels)
+- **Company Instagram**: `https://www.instagram.com/neatline.dev/` (Studio updates & engineering reels)
 - **Personal Instagram**: `https://www.instagram.com/ihazratummar/` (Human proof, founder identity)
 - **Email**: `hazratummar9@gmail.com`
 
@@ -55,6 +55,6 @@ Every technical bullet point must be paired with its real-world benefit:
 ## 4. Transparent Operating Cost Preemption
 
 Clients fear hidden ongoing cloud bills. Always preempt:
-- **Discord Bots**: Explain hosting options (e.g. self-hosted on a $4/mo Hetzner VPS or fully managed hosting by RelayWorks).
+- **Discord Bots**: Explain hosting options (e.g. self-hosted on a $4/mo Hetzner VPS or fully managed hosting by Neatline).
 - **AI Chatbots**: State average monthly LLM token costs upfront (e.g. *"Average API cost is just $3–$10/month for normal business inquiry volumes"*).
 - **Maintenance**: Guarantee 30 days of free bug-fixing post-launch.

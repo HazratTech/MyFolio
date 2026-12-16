@@ -10,8 +10,8 @@ export async function GET() {
     let profile = await BusinessProfile.findOne();
     if (!profile) {
       profile = await BusinessProfile.create({
-        legalName: "RelayWorks Tech",
-        tradeName: "RelayWorks",
+        legalName: "Neatline Tech",
+        tradeName: "Neatline",
         address: "Bengaluru, Karnataka",
         country: "India",
         invoicePrefix: "RW-2026-",

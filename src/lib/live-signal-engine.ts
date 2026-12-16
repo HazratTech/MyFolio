@@ -138,7 +138,7 @@ export async function runUnifiedLiveSignalScan(options?: {
         const dmText =
           qualified.dmPitch ||
           qualified.body ||
-          `Hi ${item.authorLabel}, saw your post on ${item.sourceLabel}. Happy to help build this at RelayWorks (https://relayworks.dev | Telegram: @hazratummar).`;
+          `Hi ${item.authorLabel}, saw your post on ${item.sourceLabel}. Happy to help build this at Neatline (https://neatline.dev | Telegram: @hazratummar).`;
 
         const isReddit = item.sourceLabel.startsWith("r/");
         const email = item.candidate.extractedEmail || "";

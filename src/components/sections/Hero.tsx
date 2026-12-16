@@ -27,7 +27,7 @@ export const Hero = () => {
                         </span>
 
                         <h1 className="text-4xl md:text-7xl font-bold font-heading tracking-tight mb-6">
-                            Welcome to <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-blue-500 to-primary">RelayWorks</span>
+                            Welcome to <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-blue-500 to-primary">Neatline</span>
                             <br />
                             <span className="text-3xl md:text-6xl text-foreground/90">
                                 Automation & Software Agency

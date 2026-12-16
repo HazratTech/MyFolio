@@ -96,7 +96,7 @@ export default function robots(): MetadataRoute.Robots {
                 disallow: ['/admin/', '/api/'],
             },
         ],
-        sitemap: 'https://relayworks.dev/sitemap.xml',
-        host: 'https://relayworks.dev',
+        sitemap: 'https://neatline.dev/sitemap.xml',
+        host: 'https://neatline.dev',
     };
 }

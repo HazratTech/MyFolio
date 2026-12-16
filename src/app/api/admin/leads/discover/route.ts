@@ -106,7 +106,7 @@ export async function POST(request: Request) {
           qualified?.subject || `${item.defaultCategory} help for ${item.rawCompany || item.author}`,
         body:
           qualified?.body ||
-          `Hi ${item.author},\n\nSaw your posting "${item.title}" on ${item.source}. I specialize in shipping production ${item.defaultCategory} systems cleanly with direct engineering ownership.\n\nHazrat Ummar\nhttps://relayworks.dev | Telegram: @hazratummar`,
+          `Hi ${item.author},\n\nSaw your posting "${item.title}" on ${item.source}. I specialize in shipping production ${item.defaultCategory} systems cleanly with direct engineering ownership.\n\nHazrat Ummar\nhttps://neatline.dev | Telegram: @hazratummar`,
         modelUsed: qualified?.modelUsed || "heuristic",
       },
       notes: `Imported from ${item.source} (${item.ageLabel}). ${item.metaBadge || ""}`.trim(),

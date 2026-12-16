@@ -345,7 +345,7 @@ export async function runResearchAgent(
     articleContext: string
 ): Promise<any> {
     console.log("🔍 Agent 1: Research Agent starting...");
-    const systemPrompt = `You are a Principal Software Architect and Technical SEO Specialist at RelayWorks (https://relayworks.dev). Return valid JSON only.`;
+    const systemPrompt = `You are a Principal Software Architect and Technical SEO Specialist at Neatline (https://neatline.dev). Return valid JSON only.`;
     const userPrompt = `Conduct deep, authoritative technical and competitive research on this topic to ensure 100% compliance with Google's Helpful Content System and E-E-A-T guidelines:
 
 TOPIC: "${topic}"
@@ -411,7 +411,7 @@ export async function runStrategistAgent(
     linksList: string[] = []
 ): Promise<any> {
     console.log("📋 Agent 2: Content Strategist starting...");
-    const systemPrompt = `You are the Lead Content Architect at RelayWorks tech agency (https://relayworks.dev). Return valid JSON only.`;
+    const systemPrompt = `You are the Lead Content Architect at Neatline tech agency (https://neatline.dev). Return valid JSON only.`;
     const userPrompt = `Using the deep research below, create an article blueprint that fulfills Google's Helpful Content and E-E-A-T standards.
 
 USER TOPIC/PROMPT: "${prompt}"
@@ -558,13 +558,13 @@ export async function runWriterAgent(
     try {
         const livePosts = await Post.find({ status: "published" }).select("title slug").limit(15).lean();
         if (livePosts.length > 0) {
-            canonicalInternalLinksRule = `\n━━━━━ CANONICAL INTERNAL LINKS (RELAYWORKS) ━━━━━\nWhen contextually relevant, link to existing RelayWorks articles using ONLY from this list:\n${livePosts.map((p: any) => `- <a href="https://relayworks.dev/blog/${p.slug}">${p.title}</a>`).join("\n")}\nCRITICAL: Do NOT invent, assume, or fabricate any other /blog/... URLs. If none fit naturally, do NOT add an internal post link.\n`;
+            canonicalInternalLinksRule = `\n━━━━━ CANONICAL INTERNAL LINKS (NEATLINE) ━━━━━\nWhen contextually relevant, link to existing Neatline articles using ONLY from this list:\n${livePosts.map((p: any) => `- <a href="https://neatline.dev/blog/${p.slug}">${p.title}</a>`).join("\n")}\nCRITICAL: Do NOT invent, assume, or fabricate any other /blog/... URLs. If none fit naturally, do NOT add an internal post link.\n`;
         }
     } catch (e) {
         // ignore
     }
 
-    const writerPrompt = `You are a Principal Software Architect writing for the RelayWorks Engineering Blog (https://relayworks.dev).
+    const writerPrompt = `You are a Principal Software Architect writing for the Neatline Engineering Blog (https://neatline.dev).
 
 Write a deep, authoritative, publication-grade engineering case study following this exact blueprint:
 
@@ -583,7 +583,7 @@ SECTION BLUEPRINT:
 ${sectionsGuide}
 
 CTA PLACEMENTS: ${strategy.ctaPlacements.join("; ")}
-  - Use ONLY these CTA links: <a href="https://relayworks.dev/discord-bot">RelayWorks Custom Bot Development</a> and <a href="https://relayworks.dev/contact">Contact RelayWorks</a>
+  - Use ONLY these CTA links: <a href="https://neatline.dev/discord-bot">Neatline Custom Bot Development</a> and <a href="https://neatline.dev/contact">Contact Neatline</a>
   - Integrate naturally as an engineering resource, NO aggressive sales pitch.
 
 ━━━━━ STRICT GOOGLE HELPFUL CONTENT & E-E-A-T WRITING STANDARDS ━━━━━
@@ -618,7 +618,7 @@ CTA PLACEMENTS: ${strategy.ctaPlacements.join("; ")}
     } catch (err: any) {
         console.warn(`    ⚠️ Gemini Writer encountered error (${err?.message || err}). Failing over to OpenAI GPT-4o-mini...`);
         writerContent = await callOpenAIText(
-            "You are a Principal Software Architect writing for the RelayWorks Engineering Blog (https://relayworks.dev). Return ONLY raw HTML starting directly with the first section without markdown code fences.",
+            "You are a Principal Software Architect writing for the Neatline Engineering Blog (https://neatline.dev). Return ONLY raw HTML starting directly with the first section without markdown code fences.",
             writerPrompt
         );
     }
@@ -673,7 +673,7 @@ Requirements:
 
     // ── Enforce SEO Link Hygiene ─────────────────────────────────────────────
     // 1. Remove nofollow from internal links
-    writerContent = writerContent.replace(/<a([^>]*?)rel=["']([^"']*)["']([^>]*?)href=["'](\/[^"']*|https:\/\/relayworks\.dev[^"']*)["']([^>]*?)>/gi, (match, p1, relVal, p3, hrefVal, p5) => {
+    writerContent = writerContent.replace(/<a([^>]*?)rel=["']([^"']*)["']([^>]*?)href=["'](\/[^"']*|https:\/\/neatline\.dev[^"']*)["']([^>]*?)>/gi, (match, p1, relVal, p3, hrefVal, p5) => {
         const cleanRel = relVal.replace(/\bnofollow\b/gi, "").replace(/\s+/g, " ").trim();
         const relAttr = cleanRel ? `rel="${cleanRel}"` : "";
         return `<a${p1}${relAttr}${p3}href="${hrefVal}"${p5}>`.replace(/\s+/g, " ");
@@ -732,7 +732,7 @@ export async function runSEOAgent(
     research: any
 ): Promise<any> {
     console.log("📊 Agent 5: SEO Optimizer starting (GPT-4o-mini)...");
-    const systemPrompt = `You are a Principal Technical SEO Specialist at RelayWorks (https://relayworks.dev).
+    const systemPrompt = `You are a Principal Technical SEO Specialist at Neatline (https://neatline.dev).
 Given the article details, generate Google-compliant, high-CTR metadata and rich FAQ schema:
 1. title: 50-60 chars max, keyword-frontloaded, compelling for senior engineers
 2. metaDescription: 140-155 chars max, active voice, outlining the concrete takeaways

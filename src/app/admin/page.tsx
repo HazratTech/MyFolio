@@ -155,7 +155,7 @@ export default async function AdminDashboard() {
                         Dashboard Overview
                     </h1>
                     <p className="text-sm text-slate-600 mt-1">
-                        RelayWorks operations, outreach pipeline, and automated content controls.
+                        Neatline operations, outreach pipeline, and automated content controls.
                     </p>
                 </div>
 

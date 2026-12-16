@@ -43,8 +43,8 @@ const BankAccountSchema = new Schema<IBankAccount>({
 
 const BusinessProfileSchema = new Schema<IBusinessProfile>(
   {
-    legalName: { type: String, required: true, default: "RelayWorks Tech" },
-    tradeName: { type: String, required: true, default: "RelayWorks" },
+    legalName: { type: String, required: true, default: "Neatline Tech" },
+    tradeName: { type: String, required: true, default: "Neatline" },
     address: { type: String, default: "" },
     city: { type: String, default: "" },
     state: { type: String, default: "" },

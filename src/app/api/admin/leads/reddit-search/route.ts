@@ -100,7 +100,7 @@ export async function POST(request: Request) {
       const qualified = await qualifyAndExtractLead(candidate);
 
       const fallbackSubject = `Re: ${post.title.slice(0, 65)}`;
-      const fallbackDm = `Hi u/${post.author}, saw your r/${post.subreddit} post ("${post.title.slice(0, 80)}"). I build production bots, AI agents, and custom backend/mobile systems at RelayWorks. Happy to help scope or build this quickly if you're still looking.\n\nHazrat | https://relayworks.dev | Telegram: @hazratummar`;
+      const fallbackDm = `Hi u/${post.author}, saw your r/${post.subreddit} post ("${post.title.slice(0, 80)}"). I build production bots, AI agents, and custom backend/mobile systems at Neatline. Happy to help scope or build this quickly if you're still looking.\n\nHazrat | https://neatline.dev | Telegram: @hazratummar`;
 
       const docData = {
         title: `${qualified?.category || post.categoryHint} · ${
