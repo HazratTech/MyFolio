@@ -59,7 +59,7 @@ const COMMERCIAL_CASE_STUDIES = [
         tech: "Kotlin Multiplatform · Jetpack Compose · SQLDelight · RevenueCat",
         problem: "Field service contractors working in remote job sites, basements, and rural locations suffered constant data loss with cloud-only web forms, unable to generate compliant invoices.",
         solution: "Engineered a zero-server, 100% offline-first architecture utilizing SQLDelight schemas that snapshot material prices locally and compile vector-sharp PDF invoices in under 60 seconds without network connectivity.",
-        impact: "Zero data loss across 100% offline job sites. Shared KMP repository layers ready for seamless iOS native deployment."
+        impact: "Reliable offline job & PDF invoice flow across low-signal job sites. Shared KMP core ready for dual-platform iOS rollout."
     },
     {
         title: "OneDrop Blood Donation Network",

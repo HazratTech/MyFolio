@@ -365,10 +365,10 @@ export const Contact = () => {
                                             className="flex h-10 w-full items-center justify-between rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-800 shadow-2xs focus:outline-none focus:ring-1 focus:ring-blue-600"
                                         >
                                             <option value="Mobile App Development">Native Mobile (Android &amp; KMP)</option>
-                                            <option value="AI Assistant Development">AI Chatbot &amp; Deterministic Agents</option>
+                                            <option value="AI Assistant Development">AI Chatbot &amp; Docs-Grounded Agents</option>
                                             <option value="Discord Bot Architecture">Custom Discord Bot &amp; Automation</option>
-                                            <option value="Backend APIs">Cloud Backend &amp; Microservices (Spring/FastAPI)</option>
-                                            <option value="Architecture Audit">Architecture Review &amp; Refactoring</option>
+                                            <option value="Backend APIs">Backend APIs (FastAPI / Ktor)</option>
+                                            <option value="Architecture Audit">System Integration Blueprint</option>
                                         </select>
                                     </div>
 

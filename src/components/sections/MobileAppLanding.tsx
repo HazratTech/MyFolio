@@ -190,7 +190,7 @@ export const MobileAppLanding = () => {
 
                         {/* Main Headline */}
                         <h1 className="text-4xl sm:text-5xl md:text-6xl font-black font-heading tracking-tight text-slate-950 max-w-4xl leading-[1.14] mb-6">
-                            Mobile apps engineered for <span style={{ color: "#2563eb" }}>zero-data-loss offline operations</span> and fluid 60FPS UI.
+                            Mobile apps built for <span style={{ color: "#2563eb" }}>offline-first reliability</span> and smooth 60FPS UI.
                         </h1>
 
                         {/* Authentic Subheadline */}
@@ -272,10 +272,10 @@ export const MobileAppLanding = () => {
                                 <span>Live Interactive Architecture Demonstration</span>
                             </div>
                             <h2 className="text-3xl md:text-4xl font-black font-heading text-slate-950 mb-4">
-                                Experience how our Local-First Delta Sync protects user data.
+                                Experience how my Local-First Delta Sync protects user data.
                             </h2>
                             <p className="text-slate-600 text-sm md:text-base leading-relaxed">
-                                Most apps freeze or wipe unsaved entries when the network drops. In our architecture, every mutation writes immediately to the local device database (Room / SQLDelight) and syncs in the background upon reconnection. Test it below:
+                                Most apps freeze or lose unsaved entries when signal drops. With local-first Room / SQLDelight persistence, actions save immediately on-device and sync cleanly when connectivity returns. Test it below:
                             </p>
                         </div>
 
@@ -376,7 +376,7 @@ export const MobileAppLanding = () => {
                                 Real mobile products running in production with verified code.
                             </h3>
                             <p className="text-slate-600 text-sm md:text-base leading-relaxed">
-                                Explore how we solve real commercial challenges across offline field workforce tools, native Android utilities, and high-concurrency medical systems.
+                                Explore how I solve practical problems across offline field tools, Android utilities, and real-time donor matching.
                             </p>
                         </div>
 
@@ -564,7 +564,7 @@ export const MobileAppLanding = () => {
                                 Predictable sprint scoping with zero runaway hourly billing.
                             </h3>
                             <p className="text-slate-600 text-sm md:text-base leading-relaxed mb-8">
-                                We structure projects into focused, milestone-based sprints. Every sprint produces working, testable builds with 100% source code ownership and direct builder communication.
+                                I structure projects into focused, milestone-based sprints. Every sprint produces working, testable builds with 100% source code ownership and direct 1-on-1 communication.
                             </p>
 
                             {/* Currency Switcher */}
@@ -768,7 +768,7 @@ export const MobileAppLanding = () => {
                             {[
                                 {
                                     q: "Why use Kotlin Multiplatform (KMP/CMP) + SwiftUI instead of Flutter or React Native?",
-                                    a: "Flutter uses an artificial canvas renderer that does not look or feel native to iOS, while React Native relies on bridge serialization that can cause frame drops on complex lists. Kotlin Multiplatform allows us to write 100% native UI in Jetpack Compose on Android and SwiftUI on iOS while sharing 80% of business logic, database queries, and network sync in pure Kotlin without runtime performance penalties."
+                                    a: "Flutter draws its own custom UI canvas while React Native bridges JS calls at runtime. Kotlin Multiplatform lets me write 100% native UI in Jetpack Compose (Android) and SwiftUI (iOS) while sharing business logic, database queries, and network sync in clean Kotlin."
                                 },
                                 {
                                     q: "I see your public showcase apps are on Google Play. How do you handle our iOS app?",
@@ -776,19 +776,19 @@ export const MobileAppLanding = () => {
                                 },
                                 {
                                     q: "How does the offline-first architecture handle data sync conflicts?",
-                                    a: "We implement local-first SQLite/Room storage where user actions are recorded immediately with local timestamps and mutation logs. When the device reconnects to network, a background Delta Sync worker pushes atomic batches to our Spring Boot/PostgreSQL backend with automated field-level conflict resolution, guaranteeing zero data loss."
+                                    a: "I use local-first SQLite/Room storage where entries save immediately with local timestamps and mutation logs. Once connectivity returns, a background Delta Sync worker pushes updates to the backend with field-level conflict rules so field entries aren't lost."
                                 },
                                 {
                                     q: "Do you guarantee Apple App Store and Google Play Store approval?",
-                                    a: "Yes. Every mobile contract includes complete store submission support, privacy policy compliance, app icon asset bundling, signing key configuration, and direct resolution of any store review feedback until your application is live in production."
+                                    a: "Apple's and Google's review teams make the final approval decision. Every mobile build includes full store submission prep (privacy manifests, icons, signing keys) plus free code revisions and resubmissions to resolve any technical review feedback."
                                 },
                                 {
                                     q: "Do I receive 100% ownership of the source code and IP?",
-                                    a: "Yes, completely. Upon final milestone completion, full source code repositories (Android, iOS, and Backend) are transferred to your organization GitHub/GitLab account along with CI/CD deployment scripts and zero vendor lock-in."
+                                    a: "Yes, completely. Upon milestone completion, source repositories (Android, iOS, and Backend) and CI/CD setup transfer directly to your organization's GitHub/GitLab account."
                                 },
                                 {
-                                    q: "Can you build the backend microservices as well as the mobile apps?",
-                                    a: "Yes. We specialize in full-stack mobile systems using Kotlin Spring Boot, PostgreSQL, MongoDB, and Docker. This ensures your mobile client and backend API are engineered by the same senior builder, eliminating communication friction between frontend and server developers."
+                                    q: "Can you build the backend APIs as well as the mobile apps?",
+                                    a: "Yes. I build full-stack mobile backends using Kotlin Ktor, Python FastAPI, Spring Boot, PostgreSQL/MongoDB, and Docker—so your client and API are built cleanly by the same engineer."
                                 },
                                 {
                                     q: "How are project milestones and payments structured?",
@@ -827,7 +827,7 @@ export const MobileAppLanding = () => {
                                 Specify your mobile application scope.
                             </h3>
                             <p className="text-slate-600 text-sm leading-relaxed max-w-xl mx-auto">
-                                Receive an architectural evaluation and sprint scope directly from our senior lead engineer within 24 hours.
+                                Receive an architectural evaluation and sprint scope directly from Hazrat Ummar Shaikh within 24 hours.
                             </p>
                         </div>
 
@@ -840,7 +840,7 @@ export const MobileAppLanding = () => {
                                     </div>
                                     <h4 className="text-2xl font-black font-heading text-slate-950 mb-2">Scope Specification Received</h4>
                                     <p className="text-slate-600 text-sm max-w-md mx-auto mb-6">
-                                        Thank you. Our senior lead engineer will review your platform requirements and respond with a structured technical breakdown within 24 hours.
+                                        Thank you. Hazrat will review your platform requirements and respond with a structured technical breakdown within 24 hours.
                                     </p>
                                     <Button
                                         onClick={() => setFormStatus("idle")}

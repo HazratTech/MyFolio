@@ -887,7 +887,7 @@ export const LandingPage = () => {
                             <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-600">
                                 <Clock className="w-5 h-5" />
                             </div>
-                            <h3 className="text-lg font-bold text-slate-950 font-heading">30–60 Day Post-Launch Warranty</h3>
+                            <h3 className="text-lg font-bold text-slate-950 font-heading">14–60 Day Post-Launch Warranty</h3>
                             <p className="text-sm text-slate-600 leading-relaxed">
                                 Every sprint ships with post-launch bug-fix coverage plus transparent ongoing hosting math ($4/mo VPS or direct client LLM API keys—zero middleman markup).
                             </p>

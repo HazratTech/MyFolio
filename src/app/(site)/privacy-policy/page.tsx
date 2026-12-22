@@ -14,14 +14,12 @@ export default function PrivacyPolicy() {
         <main className="container mx-auto px-6 py-24 max-w-4xl">
             <h1 className="text-4xl font-bold mb-8 font-heading">Privacy Policy</h1>
             <div className="prose prose-invert max-w-none space-y-6 text-muted-foreground">
-                <p>Last updated: {new Date().toLocaleDateString()}</p>
+                <p>Last updated: December 22, 2026</p>
 
                 <section>
                     <h2 className="text-2xl font-bold text-foreground mb-4">1. Introduction</h2>
                     <p>
-                        Welcome to the Neatline website. We respect your privacy and are committed to protecting your personal data.
-                        This privacy policy will inform you as to how we look after your personal data when you visit our website
-                        and tell you about your privacy rights and how the law protects you.
+                        Welcome to Neatline (`neatline.dev`), operated independently by software engineer Hazrat Ummar Shaikh in India. I respect your privacy and collect only the information needed to respond to project inquiries and measure overall site traffic.
                     </p>
                 </section>
 
@@ -51,9 +49,9 @@ export default function PrivacyPolicy() {
                 </section>
 
                 <section>
-                    <h2 className="text-2xl font-bold text-foreground mb-4">4. Data Security</h2>
+                    <h2 className="text-2xl font-bold text-foreground mb-4">4. Data Security &amp; Access</h2>
                     <p>
-                        We have put in place appropriate security measures to prevent your personal data from being accidentally lost, used or accessed in an unauthorized way, altered or disclosed. In addition, we limit access to your personal data to those employees, agents, contractors and other third parties who have a business need to know.
+                        Appropriate technical controls are in place to keep inquiry details and project correspondence secure. I do not sell, rent, or distribute visitor contact information to third parties, brokers, or marketing lists.
                     </p>
                 </section>
 

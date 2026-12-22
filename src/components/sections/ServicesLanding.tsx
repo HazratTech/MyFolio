@@ -269,14 +269,14 @@ export const ServicesLanding = () => {
                                     </h4>
                                     
                                     <p className="text-sm text-slate-600 mb-6 leading-relaxed">
-                                        Deterministic retrieval-augmented generation (RAG) assistants for <span className="text-slate-900 font-semibold">web portals and WhatsApp Business</span>. Strictly grounded on your verified business knowledge base with zero hallucinations, CRM lead qualification, and automated booking.
+                                        Retrieval-augmented generation (RAG) assistants for <span className="text-slate-900 font-semibold">web portals and WhatsApp Business</span>—strictly grounded in your verified business docs with out-of-scope handoff, CRM qualification, and calendar booking.
                                     </p>
 
                                     <div className="space-y-2.5 mb-8 border-t border-slate-100 pt-6">
                                         <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Key Technical Standards</div>
                                         {[
-                                            "Sub-3-second streaming responses with hybrid semantic vector chunking",
-                                            "Zero hallucination guardrails with strict out-of-scope escalation rules",
+                                            "Streaming responses backed by semantic document chunking",
+                                            "Docs-grounded guardrails that escalate instead of guessing",
                                             "Direct Cal.com, HubSpot, Google Sheets & custom CRM webhook sync",
                                             "Direct client LLM API billing — no hidden markups ($5–$25/mo typical)"
                                         ].map((item, idx) => (
@@ -639,7 +639,7 @@ export const ServicesLanding = () => {
                                     <span className="text-xs font-bold uppercase tracking-wider text-blue-600 block mb-1">Growth Sprint</span>
                                     <h4 className="text-xl font-bold font-heading text-slate-900 mb-2">Production Multi-Channel</h4>
                                     <p className="text-xs text-slate-600 mb-6 leading-relaxed">
-                                        Multi-channel AI automation (Web + WhatsApp), full SaaS Discord shop with Stripe webhooks, or custom backend portal. (Mobile apps scoped separately below.)
+                                        Multi-channel AI automation (Web + WhatsApp), full SaaS Discord shop with Stripe webhooks, or custom backend portal. Dual-platform mobile suites are scoped on the dedicated Mobile track.
                                     </p>
                                     <div className="text-xs text-slate-400 uppercase tracking-wider mb-1 font-semibold">Starting from</div>
                                     <div className="text-3xl font-black font-heading text-slate-950 mb-1">
@@ -660,7 +660,7 @@ export const ServicesLanding = () => {
                                         </li>
                                         <li className="flex items-center gap-2.5">
                                             <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
-                                            <span>App Store / Play Store or Docker VPS deployment</span>
+                                            <span>Docker VPS deployment &amp; live webhook setup</span>
                                         </li>
                                         <li className="flex items-center gap-2.5">
                                             <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />

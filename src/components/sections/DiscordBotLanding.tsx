@@ -418,7 +418,7 @@ export const DiscordBotLanding = () => {
                         </div>
                         <div className="flex items-center gap-2">
                             <Check className="w-4 h-4 text-emerald-600" />
-                            <span className="text-slate-900 font-bold">160+ Commercial Clients</span> (202+ Orders Delivered)
+                            <span className="text-slate-900 font-bold">200+ Fiverr Orders Delivered</span> (Bots &amp; Server Setups)
                         </div>
                         <div className="flex items-center gap-2 text-slate-700 font-semibold">
                             <span>Clients Across US, Germany, Austria & UK</span>
@@ -546,7 +546,7 @@ export const DiscordBotLanding = () => {
                                             <Clock className="w-3.5 h-3.5 text-blue-600" /> &lt; 2h Response SLA
                                         </span>
                                         <span className="bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-800 flex items-center gap-1.5">
-                                            <Star className="w-3.5 h-3.5 text-amber-500" /> 160+ Verified Projects
+                                            <Star className="w-3.5 h-3.5 text-amber-500" /> 200+ Fiverr Bot Orders
                                         </span>
                                     </div>
                                 </div>
@@ -1011,7 +1011,7 @@ export const DiscordBotLanding = () => {
                                 Why Partner with Neatline for Your Bot?
                             </h2>
                             <p className="text-slate-600 text-sm md:text-base leading-relaxed">
-                                We avoid fragile, unmaintained templates. Every system is engineered in clean, async Python or TypeScript designed to withstand high gateway traffic spikes.
+                                I avoid fragile, unmaintained templates. Every bot is written in clean, async Python or TypeScript designed to handle real community traffic cleanly.
                             </p>
                             <div className="space-y-4">
                                 {[

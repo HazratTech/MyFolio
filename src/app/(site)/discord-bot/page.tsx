@@ -67,7 +67,7 @@ const jsonLd = {
               "name": "Basic Discord Bot",
               "description": "Slash commands, custom welcome cards, basic moderation, and role automation."
             },
-            "price": "149.00",
+            "price": "125.00",
             "priceCurrency": "USD"
           },
           {
@@ -77,7 +77,7 @@ const jsonLd = {
               "name": "Advanced Community / SaaS Discord Bot",
               "description": "Interactive ticket panels, custom verification with external database sync, and dual-currency economy."
             },
-            "price": "349.00",
+            "price": "350.00",
             "priceCurrency": "USD"
           }
         ]

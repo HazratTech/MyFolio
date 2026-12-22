@@ -14,7 +14,7 @@ export default function CookiePolicy() {
         <main className="container mx-auto px-6 py-24 max-w-4xl">
             <h1 className="text-4xl font-bold mb-8 font-heading">Cookie Policy</h1>
             <div className="prose prose-invert max-w-none space-y-6 text-muted-foreground">
-                <p>Last updated: {new Date().toLocaleDateString()}</p>
+                <p>Last updated: December 22, 2026</p>
 
                 <section>
                     <h2 className="text-2xl font-bold text-foreground mb-4">1. What Are Cookies</h2>
@@ -34,7 +34,7 @@ export default function CookiePolicy() {
                     <h2 className="text-2xl font-bold text-foreground mb-4">3. The Cookies We Set</h2>
                     <ul className="list-disc pl-6 space-y-2 mt-2">
                         <li>
-                            <strong>Site preferences cookies:</strong> In order to provide you with a great experience on this site we provide the functionality to set your preferences for how this site runs when you use it. In order to remember your preferences we need to set cookies so that this information can be called whenever you interact with a page is affected by your preferences.
+                            <strong>Site preferences cookies:</strong> To remember your privacy choices and estimator currency settings whenever you visit a page affected by your preferences.
                         </li>
                         <li>
                             <strong>Third Party Cookies:</strong> In some special cases we also use cookies provided by trusted third parties. The following section details which third party cookies you might encounter through this site.
@@ -48,7 +48,7 @@ export default function CookiePolicy() {
                 <section>
                     <h2 className="text-2xl font-bold text-foreground mb-4">4. Disabling Cookies</h2>
                     <p>
-                        You can prevent the setting of cookies by adjusting the settings on your browser (see your browser Help for how to do this). Be aware that disabling cookies will affect the functionality of this and many other websites that you visit. Disabling cookies will usually result in also disabling certain functionality and features of the this site. Therefore it is recommended that you do not disable cookies.
+                        You can disable cookies at any time in your browser settings or via the Manage Cookies link in the footer. Disabling essential preference cookies may reset your currency toggle or cookie consent choice on return visits, while core pages of this site continue working normally.
                     </p>
                 </section>
 

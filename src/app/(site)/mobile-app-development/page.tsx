@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     openGraph: {
         title: "Native Mobile App Development Services (Android, iOS & KMP) | Neatline",
         description:
-            "Custom native mobile applications engineered for offline reliability, 60FPS declarative UI, and zero data loss. Direct senior engineer access.",
+            "Custom native mobile applications built for offline-first reliability and smooth 60FPS UI. Direct 1-on-1 collaboration with Hazrat Ummar Shaikh.",
         url: "https://neatline.dev/mobile-app-development",
         images: [
             {
@@ -70,9 +70,9 @@ const jsonLd = {
                             "@type": "Service",
                             name: "Native Android MVP",
                             description:
-                                "100% Native Kotlin & Jetpack Compose, local Room database offline storage, REST API sync, biometric auth, and Google Play Store approval.",
+                                "100% Native Kotlin & Jetpack Compose, local Room database offline storage, REST API sync, and 14-day bug warranty.",
                         },
-                        price: "1490.00",
+                        price: "350.00",
                         priceCurrency: "USD",
                     },
                     {
@@ -81,9 +81,9 @@ const jsonLd = {
                             "@type": "Service",
                             name: "Android & iOS Native Suite",
                             description:
-                                "Jetpack Compose (Android) + SwiftUI (iOS) powered by Kotlin Multiplatform (KMP/CMP), offline delta sync engine, in-app purchases, and Apple App Store + Google Play Store deployment.",
+                                "Jetpack Compose (Android) + SwiftUI (iOS) powered by Kotlin Multiplatform (KMP/CMP), offline delta sync engine, in-app purchases, and 30-day post-launch warranty.",
                         },
-                        price: "3490.00",
+                        price: "1290.00",
                         priceCurrency: "USD",
                     },
                     {
@@ -92,9 +92,9 @@ const jsonLd = {
                             "@type": "Service",
                             name: "Complete Mobile + Backend System",
                             description:
-                                "Dual-platform mobile client with custom Kotlin Spring Boot backend microservices, PostgreSQL, MongoDB, real-time WebSockets, and Docker/GitHub Actions CI/CD with 60-day SLA.",
+                                "Dual-platform mobile client with custom Kotlin/FastAPI backend APIs, PostgreSQL, MongoDB, WebSockets, Docker CI/CD, and 60-day post-launch warranty.",
                         },
-                        price: "6490.00",
+                        price: "2500.00",
                         priceCurrency: "USD",
                     },
                 ],
@@ -132,7 +132,7 @@ const jsonLd = {
                     name: "Why use Kotlin Multiplatform (KMP/CMP) + SwiftUI instead of Flutter or React Native?",
                     acceptedAnswer: {
                         "@type": "Answer",
-                        text: "Flutter uses an artificial canvas renderer that does not look or feel native to iOS, while React Native relies on bridge serialization that can cause frame drops on complex lists. Kotlin Multiplatform allows us to write 100% native UI in Jetpack Compose on Android and SwiftUI on iOS while sharing 80% of business logic, database queries, and network sync in pure Kotlin without runtime performance penalties.",
+                        text: "Flutter draws its own custom UI canvas while React Native bridges JS calls at runtime. Kotlin Multiplatform lets me write 100% native UI in Jetpack Compose on Android and SwiftUI on iOS while sharing business logic, database queries, and network sync cleanly in Kotlin.",
                     },
                 },
                 {
@@ -140,7 +140,7 @@ const jsonLd = {
                     name: "How does the offline-first architecture handle data sync conflicts?",
                     acceptedAnswer: {
                         "@type": "Answer",
-                        text: "We implement local-first SQLite/Room storage where user actions are recorded immediately with local timestamps and mutation logs. When the device reconnects to network, a background Delta Sync worker pushes atomic batches to our Spring Boot/PostgreSQL backend with automated field-level conflict resolution, guaranteeing zero data loss.",
+                        text: "I use local-first SQLite/Room storage where entries save immediately with local timestamps and mutation logs. Once connectivity returns, a background Delta Sync worker pushes updates to the backend with field-level conflict rules so field entries aren't lost.",
                     },
                 },
                 {
@@ -148,7 +148,7 @@ const jsonLd = {
                     name: "Do you guarantee Apple App Store and Google Play Store approval?",
                     acceptedAnswer: {
                         "@type": "Answer",
-                        text: "Yes. Every mobile contract includes complete store submission support, privacy policy compliance, app icon asset bundling, signing key configuration, and direct resolution of any store review feedback until your application is live in production.",
+                        text: "Apple's and Google's review teams make the final approval decision. Every mobile build includes full store submission prep (privacy manifests, icons, signing keys) plus free code revisions and resubmissions to resolve any technical review feedback.",
                     },
                 },
                 {
@@ -156,15 +156,15 @@ const jsonLd = {
                     name: "Do I receive 100% ownership of the source code and IP?",
                     acceptedAnswer: {
                         "@type": "Answer",
-                        text: "Yes, completely. Upon final milestone completion, full source code repositories (Android, iOS, and Backend) are transferred to your organization GitHub/GitLab account along with CI/CD deployment scripts and zero vendor lock-in.",
+                        text: "Yes, completely. Upon milestone completion, source repositories (Android, iOS, and Backend) and CI/CD scripts transfer directly to your organization's GitHub/GitLab account.",
                     },
                 },
                 {
                     "@type": "Question",
-                    name: "Can you build the backend microservices as well as the mobile apps?",
+                    name: "Can you build the backend APIs as well as the mobile apps?",
                     acceptedAnswer: {
                         "@type": "Answer",
-                        text: "Yes. We specialize in full-stack mobile systems using Kotlin Spring Boot, PostgreSQL, MongoDB, and Docker. This ensures your mobile client and backend API are engineered by the same senior builder, eliminating communication friction between frontend and server developers.",
+                        text: "Yes. I build full-stack mobile backends using Kotlin Ktor, Python FastAPI, Spring Boot, PostgreSQL/MongoDB, and Docker—so your client and API are built cleanly by the same engineer.",
                     },
                 },
                 {

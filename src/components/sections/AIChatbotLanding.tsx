@@ -106,7 +106,7 @@ const sandboxScenarios: SandboxScenario[] = [
         executionLog: {
             intent: "emergency_field_dispatch",
             sourceDoc: "Commercial_Refrigeration_SOP_2026.pdf (Section 4.2)",
-            confidence: "99.6%",
+            confidence: "SOP Match (Demo)",
             actionTaken: "Dispatched tech slot via ServiceTitan Webhook",
             crmPayload: {
                 company: "Evergreen Bakery",
@@ -157,7 +157,7 @@ const sandboxScenarios: SandboxScenario[] = [
         executionLog: {
             intent: "patient_consultation_booking",
             sourceDoc: "Clinical_Insurance_Accepted_2026.pdf (Table 1B)",
-            confidence: "99.8%",
+            confidence: "SOP Match (Demo)",
             actionTaken: "Reserved Cal.com calendar slot for Dr. Aris",
             crmPayload: {
                 patient: "Sarah Jenkins",
@@ -208,7 +208,7 @@ const sandboxScenarios: SandboxScenario[] = [
         executionLog: {
             intent: "high_ticket_buyer_qualification",
             sourceDoc: "Exclusive_Listings_Portfolio_Q3.pdf (Austin Metro)",
-            confidence: "99.5%",
+            confidence: "SOP Match (Demo)",
             actionTaken: "Created Qualified Lead #4091 in HubSpot CRM",
             crmPayload: {
                 buyer: "Alex Vance",
@@ -224,47 +224,47 @@ const sandboxScenarios: SandboxScenario[] = [
 
 const commercialProblems = [
     {
-        title: "The After-Hours Lead Leakage",
-        badge: "Revenue Loss",
-        metric: "62% of Inquiries",
+        title: "After-Hours Lead Leakage",
+        badge: "Missed Leads",
+        metric: "Evenings & Weekends",
         description:
-            "Over 60% of high-intent website visitors reach out after 6:00 PM or during weekends. Without instant qualification, prospects call your competitors on Google. Our AI engages, answers specific questions from your docs, and locks meetings into your calendar immediately.",
+            "High-intent visitors often browse after office hours or over weekends. Without fast automated answers from your docs, many bounce to a competitor instead of waiting until Monday.",
     },
     {
-        title: "Staff Burnout on Repetitive FAQs",
-        badge: "Operational Drag",
-        metric: "20+ Hours / Week",
+        title: "Staff Time Spent on Repetitive FAQs",
+        badge: "Manual Busywork",
+        metric: "Repeated Questions",
         description:
-            "High-salary office managers and sales reps spend hours manually answering repetitive questions regarding pricing, warranty coverage, turnaround times, and service zones. We automate the repetitive 70% with 100% factual accuracy so your team closes deals.",
+            "Team members spend hours answering the same pricing, service-area, and scheduling questions. A grounded assistant handles routine pre-sales answers and routes edge cases to your inbox.",
     },
     {
-        title: "Siloed Inquiries & Lost Data",
-        badge: "Pipeline Decay",
-        metric: "Zero CRM Sync",
+        title: "Disconnected Chats & Lost Context",
+        badge: "Pipeline Gap",
+        metric: "Auto CRM Sync",
         description:
-            "Conversations that happen on fragmented WhatsApp chats or basic live chat widgets rarely make it into your sales pipeline. We engineer bi-directional webhooks that push structured contact data, budgets, and conversation summaries into HubSpot or Salesforce.",
+            "Website widgets and WhatsApp inquiries often sit isolated from your CRM. I wire clean webhooks that send visitor contact details, intent, and summaries directly into HubSpot, Sheets, or Slack.",
     },
     {
-        title: "The Danger of Rogue AI Hallucinations",
-        badge: "Brand Liability",
-        metric: "Strict Guardrails",
+        title: "Risk of Ungrounded Chatbot Guesses",
+        badge: "Accuracy Risk",
+        metric: "Docs-Only Replies",
         description:
-            "Generic, ungrounded ChatGPT wrappers hallucinate incorrect pricing, approve unauthorized discounts, or make embarrassing statements. We build deterministic retrieval-augmented generation (RAG) bounded strictly to your approved business documentation.",
+            "Plain ChatGPT wrappers can invent discounts or wrong policies. I restrict retrieval strictly to your approved docs so the bot escalates instead of guessing.",
     },
 ];
 
 const architectureSteps = [
     {
         number: "01",
-        title: "Document Ingestion & Semantic Indexing",
-        desc: "We parse and vectorize your service menus, SOPs, pricing sheets, PDFs, and website documentation into secure vector databases using semantic embeddings.",
+        title: "Document Ingestion & Indexing",
+        desc: "I parse and index your service menus, SOPs, pricing sheets, PDFs, and help docs into a searchable vector database.",
         tags: ["Vector Embeddings", "PDF Ingestion", "Hybrid Search"],
     },
     {
         number: "02",
-        title: "Context-Bounded Retrieval (RAG)",
-        desc: "When a customer asks a question, our system retrieves only the verified matching paragraphs from your knowledge base, preventing the model from hallucinating or guessing.",
-        tags: ["Cosine Similarity", "Grounded Context", "Zero Guesswork"],
+        title: "Docs-Grounded Retrieval (RAG)",
+        desc: "When a visitor asks a question, the backend fetches matching snippets from your verified docs first so responses stay tied to your real policies.",
+        tags: ["Semantic Search", "Source Grounding", "Fallback Handoff"],
     },
     {
         number: "03",
@@ -399,7 +399,7 @@ const sprintPricing = [
             "User Authentication & Account-Specific Data Isolation",
             "Private Self-Hosted LLM Deployment (Ollama / vLLM) or Azure Enterprise",
             "Custom Admin Analytics Dashboard & Conversation Auditing",
-            "HIPAA / GDPR Data Privacy Compliance Architecture",
+            "Private Data Access Controls & Conversation Audit Logs",
             "60-Day Extended Warranty & Priority Engineering Retainer",
         ],
         highlighted: false,
@@ -408,32 +408,32 @@ const sprintPricing = [
 
 const faqs = [
     {
-        q: "How do you ensure the AI chatbot will not hallucinate or quote wrong prices?",
-        a: "We implement strict Retrieval-Augmented Generation (RAG). The LLM is never allowed to guess. Every incoming query triggers a semantic search against your verified company knowledge base (SOPs, price lists, terms). The model is instructed with deterministic system bounds to answer exclusively from the retrieved text. If information is not explicitly present, it politely states it does not know and offers to escalate to your human team.",
+        q: "How do you keep the AI chatbot from inventing fake prices or policies?",
+        a: "I configure Retrieval-Augmented Generation (RAG) with strict out-of-scope rules. Every message searches your verified company docs first (SOPs, pricing tables, FAQs), and the model is instructed to reply only from retrieved context—saying it doesn't know and escalating to your team when a question isn't covered.",
     },
     {
         q: "What are the ongoing running costs after launch?",
-        a: "Because you own the code and deploy it directly on your infrastructure (such as Vercel, Railway, AWS, or your own VPS), you do not pay high $150–$500/mo platform subscription fees. You only pay for actual model token usage directly to OpenAI, Anthropic, or Google. For most service businesses handling 1,000 to 3,000 conversations a month, model API costs typically run between $8 and $25 per month.",
+        a: "Because you own the code and host it on your own account (Vercel, Railway, or a $4–$10/mo VPS), you skip $150–$500/mo SaaS markups. You pay only normal API token usage directly to OpenAI, Anthropic, or Gemini (often $5–$25/month for typical small-business volume).",
     },
     {
         q: "Can the chatbot hand off to a real team member?",
-        a: "Yes, human handoff is built into our core architecture. The system monitors customer sentiment and intent. If a prospect requests a human, asks about a high-value custom contract, or seems confused, the bot triggers an immediate alert to your team's Slack, WhatsApp, or email with the full conversation transcript. A team member can take over seamlessly.",
+        a: "Yes. Human handoff is built into the flow—when a visitor asks for a person or complex custom quote, the backend forwards the transcript to your Slack, WhatsApp, or email so your team can step in immediately.",
     },
     {
         q: "Can you connect it to our WhatsApp Business account?",
-        a: "Yes. We engineer integrations using the official Meta WhatsApp Business Cloud API. We handle webhook registration, template configuration, and message routing so your business can engage leads directly on WhatsApp with interactive buttons, quick replies, and automated CRM sync.",
+        a: "Yes. I integrate the official Meta WhatsApp Business Cloud API—handling webhook setup, approved templates, interactive buttons, and CRM syncing.",
     },
     {
-        q: "How do I update the chatbot's knowledge when our pricing or services change?",
-        a: "We structure the knowledge base cleanly so you can easily update PDFs, markdown documentation, or Notion pages. In our Growth and Enterprise sprints, we configure automated re-indexing so that updating your source documentation automatically updates the assistant's knowledge base without touching any code.",
+        q: "How do I update the chatbot's knowledge when pricing or services change?",
+        a: "I organize your knowledge base around clean markdown/PDF/Notion sources. In Growth and Enterprise sprints, updating your source files automatically refreshes the indexed documents.",
     },
     {
         q: "Do I own the full source code and data?",
-        a: "Yes, 100%. Unlike SaaS chatbot builders that lock your conversation data, prompts, and flows into their proprietary walled garden, Neatline delivers clean, documented source code (TypeScript, Python, FastAPI/Next.js) directly to your GitHub repository. You retain complete ownership and can host anywhere.",
+        a: "Yes, 100%. Unlike SaaS chatbot builders that lock your prompts and history inside a subscription, Neatline pushes clean documented code (TypeScript, Python, FastAPI/Next.js) directly into your GitHub repository.",
     },
     {
         q: "What is your development and delivery process?",
-        a: "We work in focused 1-on-1 engineering sprints. Day 1–2: Discovery and architecture mapping. Day 3–5: Knowledge base ingestion and prompt engineering. Day 6–8: CRM, calendar, and channel webhook integrations. Day 9–11: Rigorous red-teaming and edge-case testing. Day 12–14: Production deployment and staff walkthrough. You receive continuous updates throughout.",
+        a: "I work in direct 1-on-1 sprints: Days 1–2 scope & schema mapping; Days 3–5 doc ingestion & prompt guardrails; Days 6–8 CRM/calendar/WhatsApp webhooks; Days 9–14 edge-case testing, staging review, and launch.",
     },
 ];
 
@@ -684,7 +684,7 @@ export const AIChatbotLanding = () => {
                                     </div>
                                     <div className="flex items-center gap-2">
                                         <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                                        <span>Zero Hallucinations</span>
+                                        <span>Strict Out-of-Scope Fallback</span>
                                     </div>
                                     <div className="flex items-center gap-2">
                                         <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
@@ -844,19 +844,19 @@ export const AIChatbotLanding = () => {
                     <div className="container mx-auto px-6 max-w-7xl">
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-y sm:divide-y-0 sm:divide-x divide-slate-800">
                             <div className="pt-4 sm:pt-0 sm:px-4">
-                                <div className="font-heading text-3xl sm:text-4xl font-extrabold text-blue-400">&lt; 3 Seconds</div>
-                                <div className="text-xs sm:text-sm font-medium text-slate-400 mt-1">Average Response Latency</div>
-                                <p className="text-[11px] text-slate-500 mt-0.5">Captures leads before they click back</p>
+                                <div className="font-heading text-3xl sm:text-4xl font-extrabold text-blue-400">Streaming</div>
+                                <div className="text-xs sm:text-sm font-medium text-slate-400 mt-1">Fast Live Responses</div>
+                                <p className="text-[11px] text-slate-500 mt-0.5">Keeps visitors engaged on page</p>
                             </div>
                             <div className="pt-4 sm:pt-0 sm:px-4">
-                                <div className="font-heading text-3xl sm:text-4xl font-extrabold text-emerald-400">68% Deflection</div>
-                                <div className="text-xs sm:text-sm font-medium text-slate-400 mt-1">Repetitive FAQ Resolution</div>
-                                <p className="text-[11px] text-slate-500 mt-0.5">Saves 20+ hours of team busywork</p>
+                                <div className="font-heading text-3xl sm:text-4xl font-extrabold text-emerald-400">Docs-Grounded</div>
+                                <div className="text-xs sm:text-sm font-medium text-slate-400 mt-1">Verified Policy Answers</div>
+                                <p className="text-[11px] text-slate-500 mt-0.5">Escalates cleanly when unsure</p>
                             </div>
                             <div className="pt-4 sm:pt-0 sm:px-4">
-                                <div className="font-heading text-3xl sm:text-4xl font-extrabold text-cyan-400">24/7/365</div>
-                                <div className="text-xs sm:text-sm font-medium text-slate-400 mt-1">Uninterrupted Lead Capture</div>
-                                <p className="text-[11px] text-slate-500 mt-0.5">Converts after-hours weekend visitors</p>
+                                <div className="font-heading text-3xl sm:text-4xl font-extrabold text-cyan-400">24/7 Automated</div>
+                                <div className="text-xs sm:text-sm font-medium text-slate-400 mt-1">After-Hours Capture</div>
+                                <p className="text-[11px] text-slate-500 mt-0.5">Qualifies evening &amp; weekend leads</p>
                             </div>
                             <div className="pt-4 sm:pt-0 sm:px-4">
                                 <div className="font-heading text-3xl sm:text-4xl font-extrabold text-white">100% Client Owned</div>
@@ -922,10 +922,10 @@ export const AIChatbotLanding = () => {
                                 Deterministic Systems Architecture
                             </div>
                             <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-950 tracking-tight">
-                                How We Engineer Zero-Hallucination AI Agents
+                                How I Build Docs-Grounded AI Assistants
                             </h2>
                             <p className="mt-4 text-base sm:text-lg text-slate-600">
-                                What separates an elite commercial AI system from fragile no-code toys is deterministic architecture, strict safety boundaries, and deep webhook execution.
+                                What separates a dependable business chatbot from fragile wrappers is clean document retrieval, explicit fallback boundaries, and direct webhook execution.
                             </p>
                         </div>
 
@@ -1211,7 +1211,7 @@ export const AIChatbotLanding = () => {
                                         Direct 1-on-1 Engineering. No Agency Overhead.
                                     </h3>
                                     <p className="text-sm sm:text-base leading-relaxed">
-                                        I am <strong>Hazrat Ummar Shaikh</strong>, an independent senior software engineer. Over the past 4 years, I have architected and deployed over 200+ conversational AI systems, custom Discord bots, and backend automations for businesses across the US, UK, Middle East, and India.
+                                        I am <strong>Hazrat Ummar Shaikh</strong>, an independent software engineer. Over the past 4+ years, I have delivered 50+ custom client modules, Discord automation bots, Android apps, and backend workflows across the US, UK, Middle East, and India.
                                     </p>
                                     <p className="text-sm sm:text-base leading-relaxed">
                                         When you hire Neatline, you work directly with me — the engineer writing your system prompts, structuring your vector embeddings, and testing edge cases. There are no junior subcontractors, no account managers playing telephone, and zero agency bloat.

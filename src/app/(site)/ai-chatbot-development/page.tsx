@@ -4,7 +4,7 @@ import { AIChatbotLanding } from "@/components/sections/AIChatbotLanding";
 export const metadata: Metadata = {
     title: "Custom AI Chatbot & Automation Engineering | Neatline",
     description:
-        "Production AI chatbot development and conversational automation for websites, WhatsApp Business, and CRMs. Grounded vector RAG knowledge bases, zero hallucinations, automated calendar scheduling, and 100% full source code ownership.",
+        "Custom AI chatbot development and conversational automation for websites, WhatsApp Business, and CRMs. Docs-grounded vector RAG knowledge bases, automated calendar scheduling, and 100% source code ownership.",
     alternates: {
         canonical: "/ai-chatbot-development",
     },
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     openGraph: {
         title: "AI Chatbot & Conversational Automation Engineering | Neatline",
         description:
-            "Stop losing inbound leads while your office is closed. We engineer production AI assistants for your website and WhatsApp with zero hallucinations, instant calendar booking, and 100% code ownership.",
+            "Stop losing inbound leads after hours. I build AI assistants for your website and WhatsApp grounded strictly in your docs, with instant calendar booking and 100% code ownership.",
         url: "https://neatline.dev/ai-chatbot-development",
         images: [
             {
@@ -60,11 +60,11 @@ const jsonLd = {
             serviceType: "Conversational AI and Business Automation",
             areaServed: "Worldwide",
             description:
-                "Custom AI chatbots and conversational automation for websites, WhatsApp Business, and CRMs. Features grounded vector RAG on verified company documents, zero hallucinations, automated calendar booking, and 100% client source code ownership.",
+                "Custom AI chatbots and conversational automation for websites, WhatsApp Business, and CRMs. Features docs-grounded vector RAG on verified company documents, strict escalation fallback, automated calendar booking, and 100% client source code ownership.",
             offers: {
                 "@type": "AggregateOffer",
                 priceCurrency: "USD",
-                lowPrice: "350",
+                lowPrice: "150",
                 highPrice: "1600",
                 offerCount: "3",
                 url: "https://neatline.dev/ai-chatbot-development",
@@ -78,9 +78,9 @@ const jsonLd = {
                         itemOffered: {
                             "@type": "Service",
                             name: "Starter Assistant Sprint",
-                            description: "Focused single-channel AI assistant for website or WhatsApp with vector RAG knowledge base and lead qualification.",
+                            description: "Focused single-channel AI assistant for website or WhatsApp with vector RAG knowledge base, lead qualification, and 14-day warranty.",
                         },
-                        price: "350",
+                        price: "150",
                         priceCurrency: "USD",
                     },
                     {
@@ -112,10 +112,10 @@ const jsonLd = {
             mainEntity: [
                 {
                     "@type": "Question",
-                    name: "How do you ensure the AI chatbot will not hallucinate or quote wrong prices?",
+                    name: "How do you keep the AI chatbot from inventing fake prices or policies?",
                     acceptedAnswer: {
                         "@type": "Answer",
-                        text: "We implement strict Retrieval-Augmented Generation (RAG). The LLM is never allowed to guess. Every incoming query triggers a semantic search against your verified company knowledge base. The model is instructed with deterministic system bounds to answer exclusively from the retrieved text.",
+                        text: "I configure Retrieval-Augmented Generation (RAG) with strict out-of-scope rules. Every message searches your verified company docs first, and the model is instructed to reply only from retrieved context or escalate cleanly to your human team.",
                     },
                 },
                 {
@@ -123,7 +123,7 @@ const jsonLd = {
                     name: "Can you connect it to our WhatsApp Business account?",
                     acceptedAnswer: {
                         "@type": "Answer",
-                        text: "Yes. We engineer integrations using the official Meta WhatsApp Business Cloud API. We handle webhook registration, template configuration, and message routing so your business can engage leads directly on WhatsApp.",
+                        text: "Yes. I integrate the official Meta WhatsApp Business Cloud API—handling webhook setup, approved templates, interactive buttons, and CRM syncing.",
                     },
                 },
                 {

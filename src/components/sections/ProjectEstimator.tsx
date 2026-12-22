@@ -46,8 +46,8 @@ const SERVICES_META: ServiceMeta[] = [
   },
   {
     id: "mobile",
-    label: "Android / KMP Mobile App",
-    tagline: "Native Kotlin, Jetpack Compose, offline-first SQLDelight & iOS KMP",
+    label: "Android MVP / KMP App",
+    tagline: "Android MVP from baseline (dual-platform iOS/KMP scoped separately)",
     minWeeks: 2,
     maxWeeks: 3,
     monthlyOps: "$0 offline-first · $5–15/mo API",
@@ -428,7 +428,7 @@ ${notes.trim() ? `\nProject Notes: ${notes.trim()}` : ""}`;
                 Transparent Monthly Operating Cost &amp; B2B Safeguards
               </div>
               <div className="text-slate-600 leading-relaxed">
-                {activeService.monthlyOps} · <strong>30 days free bug fixes</strong> after launch · Formal GST / export-ready invoices &amp; NDA-friendly from Day 1.
+                {activeService.monthlyOps} · <strong>14–60 day bug-fix warranty</strong> by tier · Formal GST / export-ready invoices &amp; NDA-friendly from Day 1.
               </div>
             </div>
 
