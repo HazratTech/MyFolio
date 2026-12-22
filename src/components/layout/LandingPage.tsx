@@ -66,7 +66,8 @@ const flagshipProjects: FlagshipProject[] = [
             "Offline subscription entitlements via RevenueCat"
         ],
         techStack: ["Kotlin Multiplatform", "Jetpack Compose", "SQLDelight", "Koin", "RevenueCat"],
-        githubUrl: "https://github.com/ihazratummar/Karigo-App"
+        githubUrl: "https://github.com/ihazratummar/Karigo-App",
+        liveUrl: "https://play.google.com/store/apps/details?id=com.karigojobs.app"
     },
     {
         id: "zeroledger",
@@ -86,7 +87,8 @@ const flagshipProjects: FlagshipProject[] = [
             "Multi-screen Jetpack Compose interface with category budgets and insights",
             "Clean Room DB schema with fast local search and encrypted backup export"
         ],
-        techStack: ["Kotlin", "Jetpack Compose", "Room DB", "Material 3", "WorkManager"]
+        techStack: ["Kotlin", "Jetpack Compose", "Room DB", "Material 3", "WorkManager"],
+        liveUrl: "https://play.google.com/store/apps/details?id=com.zeroledger.expense"
     },
     {
         id: "opshop",

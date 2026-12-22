@@ -78,7 +78,7 @@ const realProjects: RealProject[] = [
         architectureType: "Native Mobile + Ktor / Spring Boot + MongoDB",
         problemSolved: "Urgent medical requests required real-time push broadcasts and atomic reservation locks to eliminate race conditions during concurrent blood donor claims.",
         engineeringDetails: [
-            "Sub-200ms reactive state updates over WebSockets",
+            "Real-time reactive state updates over persistent WebSockets",
             "Atomic transaction processing preventing duplicate donor reservations",
             "Complete server infrastructure built in Kotlin with automated Docker CI/CD"
         ],
@@ -625,6 +625,10 @@ export const MobileAppLanding = () => {
                                             <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
                                             <span>Clean Git Repository & Test APK Delivery</span>
                                         </li>
+                                        <li className="flex items-center gap-2.5">
+                                            <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
+                                            <span>14-day post-launch bug warranty</span>
+                                        </li>
                                     </ul>
                                 </div>
                                 <a href="#quote-form">
@@ -684,7 +688,7 @@ export const MobileAppLanding = () => {
                                         </li>
                                         <li className="flex items-center gap-2.5">
                                             <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
-                                            <span>App Store & Google Play Store Submission</span>
+                                            <span>App Store & Google Play Store Submission (30-day warranty)</span>
                                         </li>
                                     </ul>
                                 </div>
@@ -727,7 +731,7 @@ export const MobileAppLanding = () => {
                                         </li>
                                         <li className="flex items-center gap-2.5">
                                             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                                            <span>Docker & GitHub Actions CI/CD Pipeline</span>
+                                            <span>Docker & GitHub Actions CI/CD (60-day warranty)</span>
                                         </li>
                                     </ul>
                                 </div>

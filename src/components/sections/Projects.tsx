@@ -305,31 +305,23 @@ export const Projects = ({ initialProjects = [] }: { initialProjects?: Project[]
                                                 className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden hover:border-blue-300 hover:shadow-[0_12px_30px_rgba(37,99,235,0.08)] transition-all duration-300 group h-full flex flex-col cursor-pointer"
                                                 onClick={() => openProjectDetails(project)}
                                             >
-                                                {/* Card Image Wrapper */}
-                                                <div className="relative h-52 w-full overflow-hidden bg-slate-100 border-b border-slate-100">
+                                                {/* Card Image Wrapper — Clean 16:9 aspect without text overlap */}
+                                                <div className="relative aspect-video w-full overflow-hidden bg-slate-100 border-b border-slate-100">
                                                     {activeImgSrc ? (
                                                         <>
                                                             <Image
                                                                 src={activeImgSrc}
                                                                 alt={project.title}
                                                                 fill
-                                                                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                                                                className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                                                                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                                                             />
-                                                            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent opacity-60" />
                                                         </>
                                                     ) : (
                                                         <div className="flex items-center justify-center h-full bg-blue-50/60 text-blue-600">
                                                             <Code2 className="w-12 h-12 stroke-[1.5]" />
                                                         </div>
                                                     )}
-
-                                                    {/* Category Badge on Image */}
-                                                    <div className="absolute top-3.5 left-3.5 z-10">
-                                                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/95 text-blue-700 border border-slate-200/80 shadow-xs backdrop-blur-sm">
-                                                            {project.category || "Software"}
-                                                        </span>
-                                                    </div>
 
                                                     {/* Multi-image slider buttons */}
                                                     {imagesList.length > 1 && (
@@ -371,6 +363,11 @@ export const Projects = ({ initialProjects = [] }: { initialProjects?: Project[]
                                                 {/* Card Body & Content with balanced padding */}
                                                 <div className="p-6 flex-grow flex flex-col justify-between">
                                                     <div>
+                                                        <div className="mb-2.5">
+                                                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200/80">
+                                                                {project.category || "Software"}
+                                                            </span>
+                                                        </div>
                                                         <h3 className="text-xl font-bold font-heading text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-1 mb-2">
                                                             {project.title}
                                                         </h3>
@@ -400,10 +397,12 @@ export const Projects = ({ initialProjects = [] }: { initialProjects?: Project[]
                                                     {/* Card Bottom Links Bar */}
                                                     <div className="border-t border-slate-100 pt-4 mt-auto flex items-center justify-between text-xs text-slate-500">
                                                         <div className="flex items-center gap-2">
-                                                            <span className="flex items-center gap-1 text-slate-500">
-                                                                <MessageSquare className="w-3.5 h-3.5 text-slate-400" />
-                                                                <span>{project.commentCount || 0}</span>
-                                                            </span>
+                                                            {(project.commentCount ?? 0) > 0 && (
+                                                                <span className="flex items-center gap-1 text-slate-500">
+                                                                    <MessageSquare className="w-3.5 h-3.5 text-slate-400" />
+                                                                    <span>{project.commentCount}</span>
+                                                                </span>
+                                                            )}
                                                         </div>
 
                                                         <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
@@ -463,7 +462,7 @@ export const Projects = ({ initialProjects = [] }: { initialProjects?: Project[]
                             Commercial Implementation Case Studies
                         </h2>
                         <p className="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl">
-                            Real software engineered for offline durability, sub-second latency, and deterministic multi-platform execution.
+                            Real software built for offline reliability, clean background scheduling, and multi-platform workflows.
                         </p>
                     </div>
 

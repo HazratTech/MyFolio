@@ -107,8 +107,8 @@ export const Footer = async () => {
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/services" className="hover:text-blue-600 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap">
-                                    Cloud Backends & APIs (FastAPI / Spring)
+                                <Link href="/services#disciplines" className="hover:text-blue-600 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap">
+                                    Cloud Backends &amp; APIs (FastAPI / Ktor)
                                 </Link>
                             </li>
                             <li>
@@ -125,8 +125,8 @@ export const Footer = async () => {
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/#services" className="hover:text-blue-600 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap">
-                                    Architecture Audits & Refactoring
+                                <Link href="/services#blueprint" className="hover:text-blue-600 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap">
+                                    System Integration Blueprint
                                 </Link>
                             </li>
                         </ul>

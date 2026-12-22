@@ -1116,7 +1116,7 @@ export const DiscordBotLanding = () => {
                                         "Automated moderation filters",
                                         "Custom slash command suite",
                                         "Welcome canvas image generation",
-                                        "Linux PM2 setup guide"
+                                        "Linux PM2 setup & 14-day bug warranty"
                                     ]
                                 },
                                 {
@@ -1128,7 +1128,7 @@ export const DiscordBotLanding = () => {
                                         "Stripe / PayPal webhook role sync",
                                         "Interactive ticket queue with transcripts",
                                         "OAuth2 captcha verification system",
-                                        "30 days warranty & active support",
+                                        "30-day post-launch warranty & active support",
                                         "100% full source code ownership"
                                     ],
                                     popular: true
@@ -1143,7 +1143,7 @@ export const DiscordBotLanding = () => {
                                         "External REST API / PostgreSQL linking",
                                         "Web-based admin control panel",
                                         "High-throughput load optimization",
-                                        "Turnkey server deployment"
+                                        "Turnkey VPS deployment & 60-day bug warranty"
                                     ]
                                 }
                             ].map((tier, idx) => (

@@ -26,7 +26,7 @@ const architectureNodes = [
         deliverables: [
             "Offline-First Delta Sync: Local Room / SQLDelight database operates without active signal",
             "Declarative UI: 100% native Jetpack Compose (Android) and SwiftUI (iOS)",
-            "Push Notification & Biometric Engine: Sub-200ms background alerts and FaceID/Fingerprint auth"
+            "Push Notification & Biometric Engine: Real-time FCM/APNs alerts and FaceID/Fingerprint auth"
         ]
     },
     {
@@ -607,7 +607,7 @@ export const ServicesLanding = () => {
                                         </li>
                                         <li className="flex items-center gap-2.5">
                                             <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
-                                            <span>30-day post-launch bug warranty</span>
+                                            <span>14-day post-launch bug warranty</span>
                                         </li>
                                     </ul>
                                 </div>
@@ -639,7 +639,7 @@ export const ServicesLanding = () => {
                                     <span className="text-xs font-bold uppercase tracking-wider text-blue-600 block mb-1">Growth Sprint</span>
                                     <h4 className="text-xl font-bold font-heading text-slate-900 mb-2">Production Multi-Channel</h4>
                                     <p className="text-xs text-slate-600 mb-6 leading-relaxed">
-                                        Full native mobile suite, multi-channel AI automation (Web + WhatsApp), or full SaaS shop engine with payment gateway.
+                                        Multi-channel AI automation (Web + WhatsApp), full SaaS Discord shop with Stripe webhooks, or custom backend portal. (Mobile apps scoped separately below.)
                                     </p>
                                     <div className="text-xs text-slate-400 uppercase tracking-wider mb-1 font-semibold">Starting from</div>
                                     <div className="text-3xl font-black font-heading text-slate-950 mb-1">
@@ -664,7 +664,7 @@ export const ServicesLanding = () => {
                                         </li>
                                         <li className="flex items-center gap-2.5">
                                             <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
-                                            <span>60-day SLA bug-fix guarantee & staging walk-through</span>
+                                            <span>30-day post-launch warranty &amp; staging walk-through</span>
                                         </li>
                                     </ul>
                                 </div>
@@ -707,7 +707,7 @@ export const ServicesLanding = () => {
                                         </li>
                                         <li className="flex items-center gap-2.5">
                                             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                                            <span>90-day senior engineer priority support SLA</span>
+                                            <span>60-day post-launch warranty &amp; priority support</span>
                                         </li>
                                     </ul>
                                 </div>
