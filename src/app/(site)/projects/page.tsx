@@ -1,9 +1,14 @@
 import { Projects } from "@/components/sections/Projects";
 import type { Metadata } from "next";
+import dbConnect from "@/lib/db";
+import Project from "@/models/Project";
+import Comment from "@/models/Comment";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
     title: "Shipped Software & Engineering Systems | Neatline",
-    description: "Browse our commercial software portfolio: production native mobile apps (Kotlin/Compose, SwiftUI, KMP), scalable backend microservices, and high-concurrency Discord platform automation by Hazrat Ummar Shaikh.",
+    description: "Browse my software portfolio: native mobile apps (Kotlin/Compose, SwiftUI, KMP), backend APIs, and custom Discord automation by Hazrat Ummar Shaikh.",
     alternates: {
         canonical: "https://neatline.dev/projects",
     },
@@ -68,14 +73,31 @@ const projectsSchema = {
     ]
 };
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+    let initialProjects: any[] = [];
+    try {
+        await dbConnect();
+        const projects = await Project.find({}).sort({ id: 1 }).lean();
+        initialProjects = await Promise.all(
+            projects.map(async (project: any) => {
+                const count = await Comment.countDocuments({ projectId: project._id.toString() });
+                return {
+                    ...JSON.parse(JSON.stringify(project)),
+                    commentCount: count,
+                };
+            })
+        );
+    } catch (error) {
+        console.error("Failed to preload projects:", error);
+    }
+
     return (
         <>
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(projectsSchema) }}
             />
-            <Projects />
+            <Projects initialProjects={initialProjects} />
         </>
     );
 }

@@ -142,7 +142,7 @@ export const Contact = () => {
                         <span className="hidden sm:inline text-slate-300">·</span>
                         <span className="flex items-center gap-1.5">
                             <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" />
-                            <span>Q4 Sprints Available</span>
+                            <span>Booking Active Sprints</span>
                         </span>
                     </div>
                 </div>

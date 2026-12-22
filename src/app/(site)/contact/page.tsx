@@ -2,8 +2,8 @@ import { Contact } from "@/components/sections/Contact";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Contact Our Engineering Team | Neatline",
-    description: "Get in touch directly with lead engineer Hazrat Ummar Shaikh at Neatline. Inquire about custom native mobile apps, backend microservices, and automation sprints.",
+    title: "Contact Hazrat Shaikh | Neatline",
+    description: "Get in touch directly with lead engineer Hazrat Ummar Shaikh at Neatline. Inquire about custom native mobile apps, Discord bots, and API automations.",
     alternates: {
         canonical: "https://neatline.dev/contact",
     },
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     },
     twitter: {
         card: "summary_large_image",
-        title: "Contact Our Engineering Team | Neatline",
+        title: "Contact Hazrat Shaikh | Neatline",
         description: "Get in touch directly with lead engineer Hazrat Ummar Shaikh at Neatline.",
         images: ["https://neatline.dev/og-banner.png"],
     }
@@ -36,7 +36,7 @@ const contactSchema = {
             "@type": "ContactPage",
             "@id": "https://neatline.dev/contact#webpage",
             "url": "https://neatline.dev/contact",
-            "name": "Contact Our Engineering Team | Neatline",
+            "name": "Contact Hazrat Shaikh | Neatline",
             "description": "Direct engineering inquiries for custom mobile applications, cloud backend architectures, and Discord platform automations.",
             "isPartOf": {
                 "@id": "https://neatline.dev/#website"

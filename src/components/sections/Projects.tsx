@@ -63,11 +63,11 @@ const COMMERCIAL_CASE_STUDIES = [
     },
     {
         title: "OneDrop Blood Donation Network",
-        category: "Mission-Critical Healthcare",
+        category: "Real-Time Donor Network",
         tech: "Native Android · Jetpack Compose · Ktor · MongoDB · Redis",
         problem: "Patients and emergency care clinics struggled with critical donor matching delays during urgent blood shortage requests, relying on fragmented social media posts.",
-        solution: "Architected a real-time geo-matching engine and asynchronous push notification pipeline powered by Ktor microservices, Redis caching, and reactive Jetpack Compose UI with one-tap donor dispatch.",
-        impact: "Sub-second emergency donor dispatch routing, published on Google Play with verified production uptime."
+        solution: "Built a real-time geo-matching API and push notification pipeline powered by Ktor, Redis caching, and Jetpack Compose with one-tap donor response.",
+        impact: "Fast geo-matched donor notifications and atomic claim locks, published live on Google Play."
     },
     {
         title: "OP Shop Gaming Marketplace Bot",
@@ -87,15 +87,15 @@ const COMMERCIAL_CASE_STUDIES = [
     }
 ];
 
-export const Projects = () => {
+export const Projects = ({ initialProjects = [] }: { initialProjects?: Project[] }) => {
     // Enforce consistent light theme
     useEffect(() => {
         document.documentElement.classList.remove("dark");
     }, []);
 
     const [activeTab, setActiveTab] = useState("All");
-    const [projects, setProjects] = useState<Project[]>([]);
-    const [loading, setLoading] = useState(true);
+    const [projects, setProjects] = useState<Project[]>(initialProjects);
+    const [loading, setLoading] = useState(initialProjects.length === 0);
     const [currentImageIndices, setCurrentImageIndices] = useState<{ [key: string]: number }>({});
     const [selectedProject, setSelectedProject] = useState<Project | null>(null);
     const [comments, setComments] = useState<Comment[]>([]);
@@ -215,14 +215,14 @@ export const Projects = () => {
                     </h1>
 
                     <p className="text-slate-600 text-base md:text-lg leading-relaxed mb-8">
-                        Production native mobile applications, resilient backend microservices, and high-concurrency Discord platform automations engineered by Hazrat Ummar Shaikh.
+                        Native Android &amp; KMP apps, backend APIs, and custom Discord automation bots built and shipped by Hazrat Ummar Shaikh.
                     </p>
 
                     {/* Credibility Stats Bar */}
                     <div className="inline-flex flex-wrap items-center justify-center gap-4 sm:gap-8 pt-2 pb-2 px-6 rounded-2xl bg-white border border-slate-200 shadow-xs text-xs font-medium text-slate-600">
                         <div className="flex items-center gap-2">
                             <CheckCircle2 className="w-4 h-4 text-blue-600" />
-                            <span><strong className="text-slate-900 font-bold">{projects.length || 6}</strong> Shipped Systems</span>
+                            <span><strong className="text-slate-900 font-bold">{projects.length}</strong> Shipped Systems</span>
                         </div>
                         <div className="hidden sm:block h-3.5 w-px bg-slate-200" />
                         <div className="flex items-center gap-2">
@@ -232,7 +232,7 @@ export const Projects = () => {
                         <div className="hidden sm:block h-3.5 w-px bg-slate-200" />
                         <div className="flex items-center gap-2">
                             <CheckCircle2 className="w-4 h-4 text-blue-600" />
-                            <span><strong className="text-slate-900 font-bold">100%</strong> Source Code Verified</span>
+                            <span><strong className="text-slate-900 font-bold">GitHub</strong> &amp; Google Play Proof</span>
                         </div>
                     </div>
                 </div>

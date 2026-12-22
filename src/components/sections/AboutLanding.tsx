@@ -50,39 +50,39 @@ const technicalArsenal = [
         ]
     },
     {
-        domain: "Backends & High-Throughput APIs",
-        tag: "Microservices",
+        domain: "Backends & APIs",
+        tag: "APIs & Auth",
         skills: [
-            "Kotlin Spring Boot",
             "Python FastAPI & Ktor",
-            "PostgreSQL (ACID Transactions)",
+            "Kotlin Spring Boot",
+            "PostgreSQL (Safe Transactions)",
             "MongoDB Atlas & Redis",
-            "Stripe & Webhook Idempotency",
-            "Asynchronous Reactive Coroutines"
+            "Stripe & Webhook Security",
+            "Async Coroutines & Workers"
         ]
     },
     {
-        domain: "AI & Conversational Automations",
-        tag: "Deterministic RAG",
+        domain: "AI & Chat Automations",
+        tag: "Docs-Grounded AI",
         skills: [
-            "Deterministic Vector RAG",
+            "Docs-Grounded Q&A (RAG)",
             "WhatsApp Business Cloud API",
-            "OpenAI API & Anthropic",
-            "Automated CRM Integration",
-            "Strict Hallucination Guardrails",
+            "OpenAI API & Gemini",
+            "CRM Lead Sync",
+            "Strict Out-of-Scope Fallback",
             "Real-Time Human Escalation"
         ]
     },
     {
-        domain: "Discord Infrastructure & DevOps",
-        tag: "High Concurrency",
+        domain: "Discord Bots & Hosting",
+        tag: "24/7 Operations",
         skills: [
             "Discord.py & Pycord",
-            "Async MatchManager Locks",
-            "Sightengine & Perspective API",
+            "Race-Condition Safe Locks",
+            "Moderation & Auto-Filter APIs",
             "Docker & GitHub Actions CI/CD",
             "Linux VPS & PM2 Process Manager",
-            "VPS + PM2 Managed Hosting Setup"
+            "PM2 Auto-Restart & Health Alerts"
         ]
     }
 ];
@@ -202,7 +202,7 @@ export const AboutLanding = () => {
                                         Lead Engineer & Studio Founder
                                     </div>
                                     <p className="text-xs text-slate-500 mb-4 leading-relaxed">
-                                        Independent builder with 4+ years shipping production native mobile apps, deterministic AI assistants, and high-concurrency bot infrastructure.
+                                        Independent builder with 4+ years shipping native Android apps, Discord bots, and backend API automations.
                                     </p>
 
                                     {/* Social / Developer Links */}
@@ -288,10 +288,10 @@ export const AboutLanding = () => {
 
                                     <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 text-center flex flex-col justify-center">
                                         <div className="text-3xl md:text-4xl font-black font-heading text-slate-950 mb-1">
-                                            200+
+                                            50+
                                         </div>
                                         <div className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-                                            Systems Built
+                                            Modules &amp; Builds
                                         </div>
                                     </div>
 
@@ -306,10 +306,10 @@ export const AboutLanding = () => {
 
                                     <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 text-center flex flex-col justify-center">
                                         <div className="text-3xl md:text-4xl font-black font-heading text-emerald-600 mb-1">
-                                            99.9%
+                                            5.0★
                                         </div>
                                         <div className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-                                            Uptime SLA
+                                            Client Rating
                                         </div>
                                     </div>
                                 </div>
