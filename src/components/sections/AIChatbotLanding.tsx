@@ -645,7 +645,7 @@ export const AIChatbotLanding = () => {
 
                                 {/* Subheadline */}
                                 <p className="text-lg md:text-xl leading-relaxed font-normal" style={{ color: "#334155" }}>
-                                    We engineer intelligent website & WhatsApp conversational assistants that qualify prospects, answer complex domain questions from your verified documentation, and book meetings directly into your calendar 24/7. No generic templates, zero hallucinations, and 100% full source code ownership.
+                                    I build website &amp; WhatsApp AI assistants that qualify prospects, answer questions strictly from your verified docs, and route leads to your inbox or calendar 24/7—with clean handoff and full source code ownership.
                                 </p>
 
                                 {/* Action Buttons - Balanced Heights & Padding */}
@@ -1364,7 +1364,7 @@ export const AIChatbotLanding = () => {
                             Never Miss Another Qualified Customer Inbound.
                         </h2>
                         <p className="mt-4 text-slate-300 max-w-2xl mx-auto text-base sm:text-lg">
-                            Whether you need an emergency repair dispatcher, patient intake assistant, or multi-channel sales agent, we engineer systems that run reliably 24/7.
+                            Whether you need a customer support helper, appointment qualifier, or internal knowledge assistant, I build systems grounded strictly in your docs.
                         </p>
                         <div className="mt-8 flex justify-center">
                             <button

@@ -428,7 +428,7 @@ ${notes.trim() ? `\nProject Notes: ${notes.trim()}` : ""}`;
                 Transparent Monthly Operating Cost &amp; B2B Safeguards
               </div>
               <div className="text-slate-600 leading-relaxed">
-                {activeService.monthlyOps} · <strong>30 days free bug fixes</strong> after launch · Mutual NDA ready &amp; formal GST/Export LUT invoicing included.
+                {activeService.monthlyOps} · <strong>30 days free bug fixes</strong> after launch · Formal GST / export-ready invoices &amp; NDA-friendly from Day 1.
               </div>
             </div>
 

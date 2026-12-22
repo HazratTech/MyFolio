@@ -60,7 +60,7 @@ export const Footer = async () => {
                         </Link>
                         
                         <p className="text-slate-600 text-sm leading-relaxed">
-                            Independent software engineering studio founded by Hazrat Ummar Shaikh. We engineer production native mobile apps, resilient cloud backends, and deterministic AI automations.
+                            Independent engineering practice led by Hazrat Ummar Shaikh. I build Android &amp; KMP apps, custom Discord bots, and FastAPI/Ktor backends directly with clients.
                         </p>
                         
                         {/* Operational Status Pill */}

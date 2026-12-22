@@ -356,16 +356,16 @@ export const DiscordBotLanding = () => {
                                 {/* Simulated Bot Stats Card */}
                                 <div data-ui="bot-stats" className="grid grid-cols-3 gap-3 pt-3">
                                     <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                                        <div className="text-[11px] text-slate-500 font-medium">Uptime SLA</div>
-                                        <div className="text-lg font-black text-emerald-600">99.99%</div>
+                                        <div className="text-[11px] text-slate-500 font-medium">Process Watch</div>
+                                        <div className="text-sm font-black text-emerald-600 mt-0.5">PM2 Auto-Restart</div>
                                     </div>
                                     <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                                        <div className="text-[11px] text-slate-500 font-medium">Gateway Latency</div>
-                                        <div className="text-lg font-black" style={{ color: "#2563eb" }}>14 ms</div>
+                                        <div className="text-[11px] text-slate-500 font-medium">Concurrency</div>
+                                        <div className="text-sm font-black mt-0.5" style={{ color: "#2563eb" }}>Async Locks</div>
                                     </div>
                                     <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                                        <div className="text-[11px] text-slate-500 font-medium">Events Handled</div>
-                                        <div className="text-lg font-black text-slate-900">458,912</div>
+                                        <div className="text-[11px] text-slate-500 font-medium">Persistence</div>
+                                        <div className="text-sm font-black text-slate-900 mt-0.5">Mongo / Postgres</div>
                                     </div>
                                 </div>
 

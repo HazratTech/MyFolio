@@ -21,12 +21,12 @@ const corePrinciples = [
     },
     {
         title: "Production-First Engineering",
-        desc: "We don't build disposable MVPs that crash under concurrency. Every architecture is engineered with ACID transactional safety, offline delta-sync, and strict error boundaries.",
+        desc: "I don't build disposable MVPs that break under real usage. Every system is built with safe database transactions, offline local storage, and clean error handling.",
         icon: ShieldCheck
     },
     {
         title: "100% Source Code & IP Ownership",
-        desc: "You own everything we build. Upon milestone completion, full Git repositories, Docker containers, and CI/CD pipelines are transferred directly to your organization.",
+        desc: "You own everything I build. Upon milestone completion, Git repositories, Docker containers, and CI/CD scripts belong directly to your organization.",
         icon: Code2
     },
     {
@@ -82,7 +82,7 @@ const technicalArsenal = [
             "Sightengine & Perspective API",
             "Docker & GitHub Actions CI/CD",
             "Linux VPS & PM2 Process Manager",
-            "99.99% High Availability Hosting"
+            "VPS + PM2 Managed Hosting Setup"
         ]
     }
 ];
@@ -351,7 +351,7 @@ export const AboutLanding = () => {
                                 Why founders choose an independent builder over a bloated agency.
                             </h3>
                             <p className="text-slate-600 text-sm md:text-base leading-relaxed">
-                                Most agencies sell you on their senior partners, then secretly hand off your architecture to junior subcontractors while charging you hourly markups. Here is how we operate differently:
+                                Most agencies sell you on their senior partners, then secretly hand off your code to junior subcontractors while charging hourly markups. Here is how I operate differently:
                             </p>
                         </div>
 
@@ -389,10 +389,10 @@ export const AboutLanding = () => {
                         <div className="text-left max-w-3xl mb-14">
                             <h2 className="text-xs font-bold uppercase tracking-widest text-blue-600 mb-3">Core Technology Stack</h2>
                             <h3 className="text-3xl md:text-4xl font-black font-heading text-slate-950 mb-4">
-                                Battle-tested tools we engineer and ship with.
+                                Battle-tested tools I engineer and ship with.
                             </h3>
                             <p className="text-slate-600 text-sm md:text-base leading-relaxed">
-                                We select languages and frameworks based on operational longevity, concurrency performance, and strong type safety — not fleeting hype.
+                                I pick languages and frameworks for long-term maintainability and strong type safety—not fleeting hype.
                             </p>
                         </div>
 

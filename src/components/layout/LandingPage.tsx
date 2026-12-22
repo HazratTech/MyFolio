@@ -23,6 +23,7 @@ import {
     Cpu,
     Terminal,
     Zap,
+    ChevronLeft,
     ChevronRight,
     MoveUpRight,
     Send,
@@ -39,12 +40,12 @@ interface FlagshipProject {
     title: string;
     tagline: string;
     category: string;
-    image: string;
+    images: string[];
     architectureType: string;
     problemSolved: string;
     highlights: string[];
     techStack: string[];
-    githubUrl: string;
+    githubUrl?: string;
     liveUrl?: string;
 }
 
@@ -53,49 +54,93 @@ const flagshipProjects: FlagshipProject[] = [
         id: "karigo",
         title: "KarigoJobs",
         tagline: "Local-First Field Operations & PDF Invoicing Suite",
-        category: "Field Operations & Mobile SaaS",
-        image: "https://minio-api.hazratdev.top/692ad2d770e2d6c86034e690-myfolio-38e4028f/uploads/2026/07/d70e8058-4b5e-407b-bff7-1a74d78b9921",
-        architectureType: "Kotlin Multiplatform + SQLDelight + RevenueCat",
-        problemSolved: "Field contractors in basements and low-signal job sites faced constant data loss with web tools. Engineered a zero-server, 100% offline mobile app that snapshots material rates and renders crisp client invoices in under 60 seconds without internet.",
+        category: "Mobile SaaS",
+        images: [
+            "https://minio-api.hazratdev.top/692ad2d770e2d6c86034e690-myfolio-38e4028f/uploads/2026/07/d70e8058-4b5e-407b-bff7-1a74d78b9921"
+        ],
+        architectureType: "Kotlin Multiplatform + SQLDelight",
+        problemSolved: "Contractors working in basements and low-signal job sites kept losing entries in cloud web forms. I built an offline-first mobile app that stores rate snapshots locally and renders crisp PDF client invoices in under a minute without internet.",
         highlights: [
-            "100% local-first SQLDelight schema snapshotting material rates at invoice creation",
-            "Shared KMP business logic (models, repositories, ViewModels) architected for iOS",
-            "RevenueCat in-app subscriptions with offline entitlement verification"
+            "Local-first SQLDelight database that snapshots material rates at invoice time",
+            "Shared Kotlin Multiplatform business logic ready for iOS SwiftUI + TestFlight",
+            "Offline subscription entitlements via RevenueCat"
         ],
         techStack: ["Kotlin Multiplatform", "Jetpack Compose", "SQLDelight", "Koin", "RevenueCat"],
         githubUrl: "https://github.com/ihazratummar/Karigo-App"
     },
     {
+        id: "zeroledger",
+        title: "ZeroLedger",
+        tagline: "Offline Android Finance Tracker & Local SMS Parser",
+        category: "Android App",
+        images: [
+            "https://minio-api.hazratdev.top/692ad2d770e2d6c86034e690-myfolio-38e4028f/uploads/2026/11/3dd054b1-246f-4fa6-b75a-2087ea403fe6.png",
+            "https://minio-api.hazratdev.top/692ad2d770e2d6c86034e690-myfolio-38e4028f/uploads/2026/11/8f01dba8-5b7e-40c6-bbf6-443f04615f21.png",
+            "https://minio-api.hazratdev.top/692ad2d770e2d6c86034e690-myfolio-38e4028f/uploads/2026/11/7cfdc97a-c1ea-4902-bbcb-2d0f0d85bf0e.png",
+            "https://minio-api.hazratdev.top/692ad2d770e2d6c86034e690-myfolio-38e4028f/uploads/2026/11/3f1898d5-724c-4f56-9d7d-e00676b199b3.png"
+        ],
+        architectureType: "Native Android + Compose + Room",
+        problemSolved: "Users wanted automatic expense tracking without uploading bank alerts to third-party servers. I engineered an on-device Android ledger that parses transaction SMS locally and organizes budgets with zero cloud data collection.",
+        highlights: [
+            "On-device bank SMS parser running completely offline for privacy",
+            "Multi-screen Jetpack Compose interface with category budgets and insights",
+            "Clean Room DB schema with fast local search and encrypted backup export"
+        ],
+        techStack: ["Kotlin", "Jetpack Compose", "Room DB", "Material 3", "WorkManager"]
+    },
+    {
+        id: "opshop",
+        title: "OPShop Bot",
+        tagline: "Discord Virtual Economy, Storefront & Ticket Automation",
+        category: "Discord Bot",
+        images: [
+            "https://minio-api.hazratdev.top/692ad2d770e2d6c86034e690-myfolio-38e4028f/uploads/2026/04/45fa26fb-df59-4731-a248-3ce3d2836048"
+        ],
+        architectureType: "Python + discord.py + MongoDB",
+        problemSolved: "Large gaming communities struggled with manual DM orders, trade disputes, and inconsistent item pricing. I built a Discord-native shop and dual-currency economy with interactive buttons, purchase ticket rooms, and in-Discord admin controls.",
+        highlights: [
+            "Dynamic shop inventory and pricing managed via live slash commands",
+            "Automated purchase ticket rooms with logging and scam-prevention checks",
+            "Thread-safe balance updates backed by MongoDB and PM2 auto-restart"
+        ],
+        techStack: ["Python", "discord.py", "MongoDB", "AsyncIO", "Docker"],
+        githubUrl: "https://github.com/ihazratummar/OPShop-Discord-Bot"
+    },
+    {
         id: "islam24",
         title: "Islam24",
-        tagline: "Ultra-Low Battery Native Android Background Engine",
-        category: "Native Android Consumer Application",
-        image: "https://minio-api.hazratdev.top/692ad2d770e2d6c86034e690-myfolio-38e4028f/uploads/2026/04/22489aef-762f-4386-b35d-374a02ba286b",
-        architectureType: "Native Android + Jetpack Compose + FusedLocation",
-        problemSolved: "Aggressive Android OEM background task killers (Samsung, Xiaomi) were dropping critical timed alerts and draining battery. Built a pure native background engine using exact AlarmManager scheduling with sub-1.5% daily battery consumption.",
-        highlights: [
-            "Hardware sensor fusion for orientation with zero drift and minimal battery footprint",
-            "Exact alarm scheduling resilient against aggressive manufacturer process killers",
-            "Live in production on Google Play Store with thousands of active installs"
+        tagline: "Battery-Efficient Native Android Prayer & Location Utility",
+        category: "Google Play",
+        images: [
+            "https://minio-api.hazratdev.top/692ad2d770e2d6c86034e690-myfolio-38e4028f/uploads/2026/04/22489aef-762f-4386-b35d-374a02ba286b"
         ],
-        techStack: ["Kotlin", "Jetpack Compose", "Room Database", "FusedLocationProvider", "Clean Architecture"],
+        architectureType: "Native Android + Compose + Room",
+        problemSolved: "Aggressive Android OEM battery savers (Samsung, Xiaomi) routinely kill background prayer alarms. I built a lightweight native scheduler using exact AlarmManager hooks and FusedLocation with minimal battery draw.",
+        highlights: [
+            "Reliable exact-time notifications across strict manufacturer power modes",
+            "Smooth sensor-based Qibla compass and local offline calendar calculations",
+            "Published live on Google Play Store with public open-source code"
+        ],
+        techStack: ["Kotlin", "Jetpack Compose", "Room DB", "FusedLocation", "AlarmManager"],
         githubUrl: "https://github.com/ihazratummar/Islam24",
         liveUrl: "https://play.google.com/store/apps/details?id=com.hazrat.islam24"
     },
     {
         id: "onedrop",
         title: "OneDrop",
-        tagline: "Reactive Real-Time Healthcare & Blood Donor Network",
-        category: "High-Throughput Mobile & Microservice System",
-        image: "https://minio-api.hazratdev.top/692ad2d770e2d6c86034e690-myfolio-38e4028f/uploads/2026/04/c7cf4eb4-dacb-4880-853f-d7e6505bc403",
-        architectureType: "Native Mobile + Ktor / Spring Boot + MongoDB",
-        problemSolved: "Urgent medical requests required real-time push broadcasts and atomic reservation locks to eliminate race conditions during concurrent blood donor claims.",
-        highlights: [
-            "Sub-200ms reactive state updates over persistent WebSockets",
-            "Atomic transaction processing preventing duplicate donor reservations",
-            "Complete server infrastructure built in Kotlin with automated Docker CI/CD"
+        tagline: "Real-Time Blood Donor Request App & Kotlin Backend",
+        category: "Full-Stack",
+        images: [
+            "https://minio-api.hazratdev.top/692ad2d770e2d6c86034e690-myfolio-38e4028f/uploads/2026/04/c7cf4eb4-dacb-4880-853f-d7e6505bc403"
         ],
-        techStack: ["Kotlin", "Jetpack Compose", "Ktor / Spring Boot", "MongoDB", "WebSockets", "Docker"],
+        architectureType: "Android Compose + Ktor + MongoDB",
+        problemSolved: "Emergency blood requests on social feeds get buried fast and create duplicate responses. I paired a live Android client with a Kotlin backend to route nearby requests and lock donor commitments cleanly.",
+        highlights: [
+            "Full-stack system built end-to-end: Android client + Ktor API + MongoDB",
+            "Atomic claim locking so two donors aren't dispatched to the same filled request",
+            "Live on Google Play Store alongside public mobile & backend repositories"
+        ],
+        techStack: ["Kotlin", "Jetpack Compose", "Ktor", "MongoDB", "Docker"],
         githubUrl: "https://github.com/ihazratummar/OneDrop",
         liveUrl: "https://play.google.com/store/apps/details?id=com.hazrat.onedrop"
     }
@@ -104,46 +149,46 @@ const flagshipProjects: FlagshipProject[] = [
 const serviceTracks = [
     {
         number: "01",
-        title: "Native & Multiplatform Mobile Apps",
-        headline: "60FPS fluid UI and zero-data-loss offline architecture.",
-        description: "Production Native Android apps built in Kotlin & Jetpack Compose, iOS in SwiftUI, and unified multiplatform suites in Kotlin Multiplatform (KMP). Engineered with local-first databases (Room/SQLDelight) so field teams never lose data in low-signal environments.",
+        title: "Android & Multiplatform Mobile Apps",
+        headline: "Smooth native UI and offline-first storage that never loses data.",
+        description: "I build Native Android apps in Kotlin & Jetpack Compose and shared iOS/Android cores in Kotlin Multiplatform (KMP) with SwiftUI UI—backed by local Room/SQLDelight storage for field teams and consumer utilities.",
         href: "/mobile-app-development",
-        badge: "Core Discipline",
+        badge: "Core Focus",
         badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
-        tech: ["Kotlin", "Jetpack Compose", "SwiftUI", "KMP", "Room DB", "SQLDelight"],
+        tech: ["Kotlin", "Jetpack Compose", "KMP", "SwiftUI", "Room DB", "SQLDelight"],
         sprint: "1–2 week MVP sprints"
     },
     {
         number: "02",
-        title: "High-Throughput Backends & APIs",
-        headline: "Production microservices that handle real business concurrency.",
-        description: "Scalable REST and WebSocket backends engineered in Kotlin Spring Boot, Ktor, and FastAPI. Backed by PostgreSQL and MongoDB with containerized Docker deployments, automated GitHub Actions CI/CD, and sub-100ms response times.",
-        href: "/services",
-        badge: "Cloud Infrastructure",
-        badgeColor: "bg-slate-100 text-slate-800 border-slate-200",
-        tech: ["Kotlin Spring Boot", "FastAPI", "Ktor", "PostgreSQL", "MongoDB", "Docker"],
-        sprint: "Milestone-based architecture"
+        title: "Custom Discord Bots & Platform Automation",
+        headline: "Community bots, virtual shops, and paid role automation.",
+        description: "I engineer modular Discord bots in Python for moderation, multi-server economy shops, Stripe and crypto payment webhooks, interactive ticket workflows, and leaderboard systems.",
+        href: "/discord-bot",
+        badge: "Proven Track",
+        badgeColor: "bg-blue-50 text-blue-700 border-blue-200",
+        tech: ["Python", "discord.py", "MongoDB", "Stripe API", "WebSockets", "PM2"],
+        sprint: "Delivered in 3–7 days"
     },
     {
         number: "03",
-        title: "Custom Discord Bots & Platform Automation",
-        headline: "High-concurrency community automation and revenue engines.",
-        description: "Modular Discord bots supporting automated moderation, multi-server economy systems, Stripe and crypto checkout flows, ticket lifecycles, and webhook integrations with zero downtime.",
-        href: "/discord-bot",
-        badge: "High Conversion",
-        badgeColor: "bg-blue-50 text-blue-700 border-blue-200",
-        tech: ["Python", "discord.py", "MongoDB", "Stripe API", "WebSockets", "Docker"],
-        sprint: "Delivered in 3-7 days"
+        title: "FastAPI / Ktor Backends & APIs",
+        headline: "Clean REST and webhook backends built for real traffic.",
+        description: "I design and deploy maintainable REST & WebSocket APIs using Python FastAPI and Kotlin Ktor, backed by PostgreSQL, MongoDB, Docker containers, and automated GitHub Actions workflows.",
+        href: "/services",
+        badge: "Backend Systems",
+        badgeColor: "bg-slate-100 text-slate-800 border-slate-200",
+        tech: ["FastAPI", "Ktor", "PostgreSQL", "MongoDB", "Docker", "REST APIs"],
+        sprint: "Milestone-based architecture"
     },
     {
         number: "04",
         title: "AI Assistants & Business Workflows",
-        headline: "Context-aware assistants connected to real business pipelines.",
-        description: "Targeted web and WhatsApp assistants that ingest your proprietary knowledge base, qualify inbound prospects, schedule appointments, and push contextual lead data straight to your CRM.",
+        headline: "Support chatbots grounded strictly in your company docs.",
+        description: "Targeted web and WhatsApp assistants that index your help docs and product catalogs, answer user questions without guessing, qualify leads, and push structured data to your inbox or CRM.",
         href: "/ai-chatbot-development",
         badge: "AI Automation",
         badgeColor: "bg-cyan-50 text-cyan-700 border-cyan-200",
-        tech: ["FastAPI", "OpenAI / Claude", "Vector Search", "WhatsApp API", "CRM Sync"],
+        tech: ["FastAPI", "OpenAI / Gemini", "Vector Search", "WhatsApp API", "CRM Sync"],
         sprint: "Scope via 30s Estimator"
     }
 ];
@@ -174,12 +219,20 @@ const testimonials = [
 
 export const LandingPage = () => {
     const [selectedProject, setSelectedProject] = useState<string>("karigo");
+    const [activeImageIdx, setActiveImageIdx] = useState<number>(0);
 
     useEffect(() => {
         document.documentElement.classList.remove("dark");
     }, []);
 
     const activeProject = flagshipProjects.find(p => p.id === selectedProject) || flagshipProjects[0];
+    const projectImages = activeProject.images;
+    const safeImageIdx = activeImageIdx < projectImages.length ? activeImageIdx : 0;
+
+    const handleSelectProject = (id: string) => {
+        setSelectedProject(id);
+        setActiveImageIdx(0);
+    };
 
     return (
         <div className="min-h-screen bg-[#fafaf9] text-slate-900 selection:bg-blue-600 selection:text-white">
@@ -212,12 +265,12 @@ export const LandingPage = () => {
 
                     {/* Main Headline */}
                     <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold font-heading tracking-tight text-slate-950 max-w-5xl leading-[1.08] mb-6">
-                        We engineer <span style={{ color: "#2563eb" }}>mobile apps, backends & automation</span> that run businesses.
+                        I build <span style={{ color: "#2563eb" }}>Android apps, Discord bots &amp; API automations</span> cleanly.
                     </h1>
 
                     {/* Subheadline */}
                     <p className="text-lg md:text-xl leading-relaxed mb-8 font-normal max-w-3xl" style={{ color: "#334155" }}>
-                        Direct 1-on-1 collaboration with a senior engineer. Production Native Android (<span className="text-slate-950 font-semibold">Kotlin & Compose</span>), iOS (<span className="text-slate-950 font-semibold">SwiftUI</span>), <span className="text-slate-950 font-semibold">Kotlin Multiplatform (KMP)</span>, fault-tolerant <span className="text-slate-950 font-semibold">Spring Boot & FastAPI</span> backends, and custom automation. Zero agency bureaucracy.
+                        Work directly 1-on-1 with the engineer writing your code. I ship Native Android (<span className="text-slate-950 font-semibold">Kotlin &amp; Compose</span>), dual-platform <span className="text-slate-950 font-semibold">KMP + SwiftUI</span> apps, custom <span className="text-slate-950 font-semibold">Discord bots</span>, and <span className="text-slate-950 font-semibold">FastAPI / Ktor</span> workflows—without agency layers.
                     </p>
 
                     {/* Primary CTAs */}
@@ -330,7 +383,7 @@ export const LandingPage = () => {
                             Real software running in production with verified code.
                         </h2>
                         <p className="text-slate-600 text-base md:text-lg mt-3 max-w-2xl leading-relaxed">
-                            We don&apos;t build disposable templates. Explore our commercial implementations across offline-first field suites, native mobile consumer apps, and real-time backend microservices.
+                            Explore real apps, offline utilities, and automation bots I&apos;ve built and shipped—with screenshots, public repositories, and live Google Play links.
                         </p>
                     </div>
 
@@ -339,14 +392,14 @@ export const LandingPage = () => {
                         {flagshipProjects.map((p) => (
                             <button
                                 key={p.id}
-                                onClick={() => setSelectedProject(p.id)}
+                                onClick={() => handleSelectProject(p.id)}
                                 style={
                                     selectedProject === p.id
                                         ? { backgroundColor: "#ffffff", color: "#1d4ed8", borderColor: "#cbd5e1" }
                                         : { color: "#475569" }
                                 }
                                 className={cn(
-                                    "px-5 py-3 rounded-xl text-sm font-semibold transition-all flex items-center gap-2.5 border cursor-pointer",
+                                    "px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 border cursor-pointer",
                                     selectedProject === p.id
                                         ? "shadow-sm border-slate-300"
                                         : "border-transparent hover:text-slate-900 hover:bg-white/60"
@@ -357,7 +410,7 @@ export const LandingPage = () => {
                                     "text-[10px] px-2 py-0.5 rounded-full font-bold",
                                     selectedProject === p.id ? "bg-blue-50 text-blue-700 border border-blue-200" : "bg-slate-100 text-slate-600"
                                 )}>
-                                    {p.category.split(" ")[0]}
+                                    {p.category}
                                 </span>
                             </button>
                         ))}
@@ -368,14 +421,14 @@ export const LandingPage = () => {
                         <BorderBeam size={160} duration={12} colorFrom="#3b82f6" colorTo="#8b5cf6" />
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 sm:p-8 lg:p-10 items-center relative z-10">
 
-                            {/* Visual App Mockup with 3D Perspective Tilt */}
-                            <div className="lg:col-span-6 w-full">
+                            {/* Visual App Mockup with 3D Perspective Tilt & Multi-Screenshot Controls */}
+                            <div className="lg:col-span-6 w-full space-y-3">
                                 <CardContainer className="w-full" containerClassName="w-full py-0">
                                     <CardBody className="relative group/card rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 aspect-video flex items-center justify-center shadow-md hover:shadow-2xl transition-all duration-300">
                                         <CardItem translateZ={30} className="w-full h-full relative">
                                             <Image
-                                                src={activeProject.image}
-                                                alt={activeProject.title}
+                                                src={projectImages[safeImageIdx]}
+                                                alt={`${activeProject.title} screenshot ${safeImageIdx + 1}`}
                                                 fill
                                                 sizes="(min-width: 1024px) 50vw, 100vw"
                                                 className="object-cover group-hover/card:scale-105 transition-transform duration-500"
@@ -386,18 +439,60 @@ export const LandingPage = () => {
                                         {/* Overlay Badges Floating with translateZ */}
                                         <CardItem 
                                             translateZ={60} 
-                                            className="absolute bottom-3 left-3 right-3 flex flex-wrap gap-2 pointer-events-none z-20"
+                                            className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none z-20"
                                         >
-                                            <span className="px-2.5 py-1 rounded-lg bg-slate-950/85 backdrop-blur-md text-white text-[11px] font-mono font-bold border border-white/20 shadow-md flex items-center gap-1.5">
-                                                <Sparkles className="w-3 h-3 text-emerald-400" />
-                                                <span>Production Verified</span>
-                                            </span>
-                                            <span className="px-2.5 py-1 rounded-lg bg-blue-950/85 backdrop-blur-md text-blue-200 text-[11px] font-mono font-bold border border-blue-500/30 shadow-md">
-                                                {activeProject.architectureType.split("+")[0].trim()}
-                                            </span>
+                                            <div className="flex flex-wrap gap-2">
+                                                <span className="px-2.5 py-1 rounded-lg bg-slate-950/85 backdrop-blur-md text-white text-[11px] font-mono font-bold border border-white/20 shadow-md flex items-center gap-1.5">
+                                                    <Sparkles className="w-3 h-3 text-emerald-400" />
+                                                    <span>Shipped Project</span>
+                                                </span>
+                                                <span className="px-2.5 py-1 rounded-lg bg-blue-950/85 backdrop-blur-md text-blue-200 text-[11px] font-mono font-bold border border-blue-500/30 shadow-md">
+                                                    {activeProject.architectureType.split("+")[0].trim()}
+                                                </span>
+                                            </div>
+                                            {projectImages.length > 1 && (
+                                                <span className="px-2.5 py-1 rounded-lg bg-slate-950/85 text-white text-[11px] font-mono font-bold border border-white/20">
+                                                    {safeImageIdx + 1} / {projectImages.length}
+                                                </span>
+                                            )}
                                         </CardItem>
                                     </CardBody>
                                 </CardContainer>
+
+                                {projectImages.length > 1 && (
+                                    <div className="flex items-center justify-between px-1">
+                                        <button
+                                            type="button"
+                                            onClick={() => setActiveImageIdx((prev) => (prev - 1 + projectImages.length) % projectImages.length)}
+                                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 cursor-pointer transition-colors"
+                                        >
+                                            <ChevronLeft className="w-3.5 h-3.5" />
+                                            <span>Prev Screen</span>
+                                        </button>
+                                        <div className="flex items-center gap-1.5">
+                                            {projectImages.map((_, i) => (
+                                                <button
+                                                    key={i}
+                                                    type="button"
+                                                    onClick={() => setActiveImageIdx(i)}
+                                                    aria-label={`View screenshot ${i + 1}`}
+                                                    className={cn(
+                                                        "h-2 rounded-full transition-all cursor-pointer",
+                                                        safeImageIdx === i ? "w-6 bg-blue-600" : "w-2 bg-slate-300 hover:bg-slate-400"
+                                                    )}
+                                                />
+                                            ))}
+                                        </div>
+                                        <button
+                                            type="button"
+                                            onClick={() => setActiveImageIdx((prev) => (prev + 1) % projectImages.length)}
+                                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 cursor-pointer transition-colors"
+                                        >
+                                            <span>Next Screen</span>
+                                            <ChevronRight className="w-3.5 h-3.5" />
+                                        </button>
+                                    </div>
+                                )}
                             </div>
 
                             {/* Project Breakdown */}
@@ -469,16 +564,25 @@ export const LandingPage = () => {
                                             <span>View on Google Play</span>
                                         </a>
                                     )}
-                                    <a
-                                        href={activeProject.githubUrl}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        style={{ backgroundColor: "#ffffff", color: "#0f172a", borderColor: "#cbd5e1" }}
-                                        className="px-4 py-2.5 rounded-xl border text-slate-800 text-xs font-semibold flex items-center gap-2 transition-colors shadow-sm hover:bg-slate-50"
+                                    {activeProject.githubUrl && (
+                                        <a
+                                            href={activeProject.githubUrl}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            style={{ backgroundColor: "#ffffff", color: "#0f172a", borderColor: "#cbd5e1" }}
+                                            className="px-4 py-2.5 rounded-xl border text-slate-800 text-xs font-semibold flex items-center gap-2 transition-colors shadow-sm hover:bg-slate-50"
+                                        >
+                                            <Github className="w-3.5 h-3.5" />
+                                            <span>View GitHub Repo</span>
+                                        </a>
+                                    )}
+                                    <Link
+                                        href="/projects"
+                                        className="px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-colors"
                                     >
-                                        <Github className="w-3.5 h-3.5" />
-                                        <span>View GitHub Repository</span>
-                                    </a>
+                                        <span>All Projects &amp; Case Studies</span>
+                                        <ArrowRight className="w-3.5 h-3.5" />
+                                    </Link>
                                 </div>
 
                             </div>
@@ -495,10 +599,10 @@ export const LandingPage = () => {
                                     <span>Dual-Platform Delivery Protocol</span>
                                 </div>
                                 <h3 className="text-2xl sm:text-3xl font-black font-heading text-slate-950">
-                                    Building for iPhone / iPad? Here is How We Safeguard Your Release.
+                                    Building for iPhone / iPad? Here is How I Safeguard Your Release.
                                 </h3>
                                 <p className="text-slate-600 text-sm leading-relaxed">
-                                    Our public showcase apps feature live Google Play Store applications and open-source GitHub repositories. If your business requires an iOS client, we eliminate 100% of your risk before you spend a single dollar:
+                                    My public showcase apps are live on Google Play and GitHub. If your project needs an iOS build, you don&apos;t take a blind leap—you verify real progress directly on your iPhone:
                                 </p>
                             </div>
                             <div className="flex flex-wrap lg:flex-col gap-2.5 shrink-0">
@@ -530,7 +634,7 @@ export const LandingPage = () => {
                                 </div>
                                 <h4 className="font-bold text-slate-900 text-sm">100% Native SwiftUI Interface</h4>
                                 <p className="text-slate-600 text-xs leading-relaxed">
-                                    Zero webviews or laggy wrapper bridges. 80% of business logic &amp; offline DB are shared in Kotlin (KMP), while the UI is written in pure native SwiftUI with 120Hz smooth scrolling.
+                                    No webviews or laggy wrapper bridges. Shared business logic &amp; offline storage live in Kotlin (KMP), while the iOS screens run in pure native SwiftUI.
                                 </p>
                             </div>
 
@@ -540,7 +644,7 @@ export const LandingPage = () => {
                                 </div>
                                 <h4 className="font-bold text-slate-900 text-sm">Apple TestFlight Milestone Verification</h4>
                                 <p className="text-slate-600 text-xs leading-relaxed">
-                                    We deploy test builds directly to your personal iPhone or iPad via Apple TestFlight. You physically verify and test the native iOS build in your hands before releasing milestone funds.
+                                    I ship test builds straight to your personal iPhone or iPad via Apple TestFlight so you test the native app in your hands before releasing milestone payments.
                                 </p>
                             </div>
 
@@ -548,9 +652,9 @@ export const LandingPage = () => {
                                 <div className="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-600 font-bold text-xs">
                                     03
                                 </div>
-                                <h4 className="font-bold text-slate-900 text-sm">100% App Store Approval Guarantee</h4>
+                                <h4 className="font-bold text-slate-900 text-sm">Free App Store Review Fixes</h4>
                                 <p className="text-slate-600 text-xs leading-relaxed">
-                                    Apple Review Guidelines (2.1, 4.0, 5.1.1) are strict. We manage all certificates, privacy manifests, and reviewer inquiries. If Apple requests changes, we resolve 100% of notes at zero extra cost.
+                                    Apple&apos;s review team makes the final call. I configure privacy manifests, entitlements, and metadata—and resolve any technical reviewer notes and resubmissions at zero extra cost.
                                 </p>
                             </div>
                         </div>
@@ -734,7 +838,7 @@ export const LandingPage = () => {
                                 Built for founders, operators, and engineering teams.
                             </h2>
                             <p className="text-slate-600 text-base mt-3 max-w-2xl">
-                                Whether you&apos;re an individual creator launching a fast automation or a business commissioning dual-platform software, every build follows clear milestone safeguards—with transparent rates inside our Estimator and Service Tracks.
+                                Whether you&apos;re an individual creator launching a bot or a business commissioning dual-platform software, every build follows clear milestone safeguards—with transparent rates inside my Estimator and Service Tracks.
                             </p>
                         </div>
 
@@ -771,9 +875,9 @@ export const LandingPage = () => {
                             <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600">
                                 <ShieldCheck className="w-5 h-5" />
                             </div>
-                            <h3 className="text-lg font-bold text-slate-950 font-heading">Milestone Verification &amp; NDA Ready</h3>
+                            <h3 className="text-lg font-bold text-slate-950 font-heading">Milestone Verification &amp; Clear Invoicing</h3>
                             <p className="text-sm text-slate-600 leading-relaxed">
-                                Mutual NDA before discovery, staged milestones (test APK / TestFlight / staging preview first), and formal GST / Export LUT invoicing with SHA-256 verification.
+                                NDA-ready from Day 1, staged milestones (test APK / TestFlight / staging preview first), and clear formal GST / export-ready invoices for your accounts team.
                             </p>
                         </div>
 

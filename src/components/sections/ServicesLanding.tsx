@@ -33,7 +33,7 @@ const architectureNodes = [
         id: "api",
         label: "High-Throughput API Gateway",
         badge: "Core Routing & Logic",
-        desc: "The transaction backbone engineered in Kotlin Spring Boot or Python FastAPI. Handles checkout security, idempotent order processing, and sub-100ms REST and WebSocket streams.",
+        desc: "The transaction backbone built in Python FastAPI or Kotlin Ktor—handling checkout security, idempotent webhooks, and async REST/WebSocket routes.",
         icon: Server,
         accentColor: "text-indigo-600",
         pillColor: "bg-indigo-50 text-indigo-700 border-indigo-200",
@@ -54,7 +54,7 @@ const architectureNodes = [
         deliverables: [
             "Instant Operational Alerts: Staff channels notified the millisecond an anomaly occurs",
             "Deterministic AI Assistants: Grounded RAG chatbots routing qualified leads to CRM",
-            "High-Concurrency Discord Bots: 99.99% uptime with thread-safe async locks"
+            "Reliable Discord Bots: PM2 auto-restart with thread-safe async locks"
         ]
     },
     {
@@ -114,7 +114,7 @@ export const ServicesLanding = () => {
 
                         {/* Subheadline */}
                         <p className="text-lg md:text-xl text-slate-600 max-w-3xl leading-relaxed mb-8 font-normal">
-                            Direct senior engineer collaboration with zero agency overhead. We architect and ship high-performance native mobile apps, deterministic AI chatbots, custom Discord bot infrastructure, and high-throughput backend APIs with 100% source code ownership.
+                            Direct 1-on-1 collaboration with zero agency overhead. I architect and ship native Android &amp; KMP mobile apps, custom Discord bots, grounded AI chatbots, and FastAPI/Ktor APIs with full source code ownership.
                         </p>
 
                         {/* Primary CTAs */}
@@ -191,7 +191,7 @@ export const ServicesLanding = () => {
                                 Deep technical execution across four core verticals.
                             </h3>
                             <p className="text-slate-600 text-sm md:text-base leading-relaxed">
-                                We do not build cookie-cutter templates. Every discipline represents battle-tested architecture designed for uptime, clean maintainability, and measurable commercial return.
+                                I don&apos;t ship cookie-cutter templates. Every track uses proven architecture designed for maintainability, clean handoff, and measurable return.
                             </p>
                         </div>
 
@@ -222,8 +222,8 @@ export const ServicesLanding = () => {
                                         {[
                                             "100% offline-first SQLDelight / Room schema with local mutation snapshotting",
                                             "Shared KMP business models and ViewModels ready for dual-platform scale",
-                                            "Guaranteed Apple App Store & Google Play Store submission approval",
-                                            "Sub-1.5% daily background sensor & AlarmManager battery consumption"
+                                            "Pre-submission store checks & free App Store review fixes",
+                                            "Battery-conscious AlarmManager & WorkManager background scheduling"
                                         ].map((item, idx) => (
                                             <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-700">
                                                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
@@ -333,7 +333,7 @@ export const ServicesLanding = () => {
                                             "Async MatchManager with thread-safe concurrency locks preventing race conditions",
                                             "Dynamic CRUD shop engine managed entirely live via Discord admin slash commands",
                                             "Perspective API real-time toxicity scoring and Sightengine image filters",
-                                            "Containerized Docker setup with 99.99% uptime and zero-restart config updates"
+                                            "Containerized Docker / PM2 setup with zero-restart config updates"
                                         ].map((item, idx) => (
                                             <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-700">
                                                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
@@ -385,7 +385,7 @@ export const ServicesLanding = () => {
                                     <div className="space-y-2.5 mb-8 border-t border-slate-100 pt-6">
                                         <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Key Technical Standards</div>
                                         {[
-                                            "Sub-100ms API endpoints with non-blocking reactive coroutines",
+                                            "Fast non-blocking API endpoints using async Python / Kotlin coroutines",
                                             "Idempotent Stripe / Razorpay webhook processing with cryptographic validation",
                                             "Automated Docker container builds and GitHub Actions deploy scripts",
                                             "Redis caching layer with sub-10ms session and state invalidation"

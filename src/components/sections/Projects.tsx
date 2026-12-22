@@ -75,7 +75,7 @@ const COMMERCIAL_CASE_STUDIES = [
         tech: "Python · discord.py · MongoDB · Docker · AsyncIO",
         problem: "High-volume Discord gaming communities suffered from manual transaction disputes, trade scams, and unverified in-game currency exchanges.",
         solution: "Engineered an asynchronous Discord event engine featuring dual-currency economy transactions, automated purchase ticket escrow, role verification, and full in-Discord admin panels.",
-        impact: "Over 55 production modules running 24/7 with zero downtime and automated escrow handling thousands of transactions."
+        impact: "Over 55 modular bot commands and automated escrow rooms handling active community trades cleanly 24/7."
     },
     {
         title: "Clipping Club Campaign Engine",

@@ -490,10 +490,10 @@ export const MobileAppLanding = () => {
                                         <span>Dual-Platform Delivery Protocol</span>
                                     </div>
                                     <h3 className="text-2xl sm:text-3xl font-black font-heading text-slate-950">
-                                        Building for iPhone / iPad? Here is How We Safeguard Your Release.
+                                        Building for iPhone / iPad? Here is How I Safeguard Your Release.
                                     </h3>
                                     <p className="text-slate-600 text-sm leading-relaxed">
-                                        Our public showcase apps feature live Google Play Store applications and open-source repositories. If your business requires an iOS client, we eliminate 100% of your risk before you spend a single dollar:
+                                        My public showcase apps live on Google Play and GitHub. If your business needs an iOS build, you don&apos;t take a blind leap—you verify real builds on your device before final sign-off:
                                     </p>
                                 </div>
                                 <div className="flex flex-wrap lg:flex-col gap-2.5 shrink-0">
@@ -535,7 +535,7 @@ export const MobileAppLanding = () => {
                                     </div>
                                     <h4 className="font-bold text-slate-900 text-sm">Apple TestFlight Milestone Verification</h4>
                                     <p className="text-slate-600 text-xs leading-relaxed">
-                                        We deploy test builds directly to your personal iPhone or iPad via Apple TestFlight. You physically verify and test the native iOS build in your hands before releasing milestone funds.
+                                        I push test builds straight to your personal iPhone or iPad via Apple TestFlight so you test the native iOS app in your hands before releasing milestone funds.
                                     </p>
                                 </div>
 
@@ -543,9 +543,9 @@ export const MobileAppLanding = () => {
                                     <div className="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-600 font-bold text-xs">
                                         03
                                     </div>
-                                    <h4 className="font-bold text-slate-900 text-sm">100% App Store Approval Guarantee</h4>
+                                    <h4 className="font-bold text-slate-900 text-sm">Free App Store Review Fixes</h4>
                                     <p className="text-slate-600 text-xs leading-relaxed">
-                                        Apple Review Guidelines (2.1, 4.0, 5.1.1) are strict. We manage all certificates, privacy manifests, and reviewer inquiries. If Apple requests changes, we resolve 100% of notes at zero extra cost.
+                                        Apple&apos;s review team makes the final call. I configure your privacy manifests, certificates, and store assets—and resolve any technical reviewer notes and resubmissions at zero extra cost.
                                     </p>
                                 </div>
                             </div>
@@ -767,8 +767,8 @@ export const MobileAppLanding = () => {
                                     a: "Flutter uses an artificial canvas renderer that does not look or feel native to iOS, while React Native relies on bridge serialization that can cause frame drops on complex lists. Kotlin Multiplatform allows us to write 100% native UI in Jetpack Compose on Android and SwiftUI on iOS while sharing 80% of business logic, database queries, and network sync in pure Kotlin without runtime performance penalties."
                                 },
                                 {
-                                    q: "I see your public showcase apps are on Google Play. How do you guarantee delivery for our iOS app?",
-                                    a: "Past client apps were internal enterprise tools or Android-first MVPs. Because we build with Kotlin Multiplatform (KMP), 80% of your codebase (offline SQLDelight database, network synchronization, business logic) is shared, while the iOS UI is pure native SwiftUI. We eliminate all client risk: (1) You receive TestFlight beta builds directly to your personal iPhone to test and approve before releasing milestone funds, and (2) We include a 100% Apple App Store Approval Guarantee—if Apple reviewers request any code or guideline changes, we resolve them at zero additional cost until approved."
+                                    q: "I see your public showcase apps are on Google Play. How do you handle our iOS app?",
+                                    a: "Past client apps were internal tools or Android-first MVPs. With Kotlin Multiplatform (KMP), core business logic and SQLDelight offline storage are shared in Kotlin while the iOS screens run in pure SwiftUI. You verify live builds on your own iPhone via TestFlight before milestone payments, and I handle any technical App Store review feedback at zero extra cost."
                                 },
                                 {
                                     q: "How does the offline-first architecture handle data sync conflicts?",
